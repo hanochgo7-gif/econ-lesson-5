@@ -8,6 +8,72 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
+<!--narr:css--><style>/* narr: lesson narration players (shared by all lesson pages; injected inline by each page's build) */
+.narr{--n-acc:var(--accent,#2340d0);--n-acc-soft:var(--accent-soft,#e7ecff);--n-surf:var(--surface,#fff);--n-ink:var(--ink,#141a2c);
+  --n-mut:var(--muted,#566079);--n-line:var(--line,#dce2ec);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:4px 0 6px;scroll-margin-top:16px;max-width:100%;min-width:0}
+.narr-btn,.narr-all-btn,.narr-tr>summary,.narr-speed button{font:inherit;font-size:.95rem;font-weight:600;min-height:44px;border-radius:999px;
+  border:1.5px solid var(--n-acc);background:var(--n-surf);color:var(--n-acc);cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;line-height:1.3;text-align:start}
+.narr-btn{display:none}
+.narr-js .narr-btn{display:inline-flex}
+.narr-btn[aria-expanded="true"],.narr-all-btn[aria-pressed="true"]{background:var(--n-acc);color:var(--n-surf)}
+.narr-btn .narr-d,.narr-all-btn .narr-d{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.narr-tr{min-width:0;flex:0 1 auto}
+.narr-tr[open]{flex:1 1 100%}
+.narr-tr>summary{list-style:none;color:var(--n-mut);border-color:var(--n-line);width:max-content}
+.narr-tr>summary::-webkit-details-marker{display:none}
+.narr-tr>summary::after{content:"▾";font-size:.8em}
+.narr-tr[open]>summary::after{content:"▴"}
+.narr-lines{margin:8px 0 0;padding:10px 14px;padding-inline-start:30px;background:var(--n-surf);border:1px solid var(--n-line);border-radius:12px;
+  display:flex;flex-direction:column;gap:4px;font-size:1rem;line-height:1.65}
+.narr .narr-lines li bdi.m{white-space:normal!important;overflow-wrap:anywhere}
+.narr-tr:not([open])>.narr-lines{display:none}
+.narr-lines li{border-radius:6px;padding:1px 6px;margin-inline-start:-6px;transition:background-color .2s}
+.narr-lines li.is-on{background:var(--n-acc-soft);box-shadow:inset 3px 0 0 var(--n-acc)}
+.narr-lines li.narr-gap{margin-top:6px}
+.narr-panel{flex:1 1 100%;display:flex;flex-direction:column;gap:8px;background:var(--n-surf);border:1px solid var(--n-line);border-radius:14px;padding:10px 12px;min-width:0}
+.narr-js .narr-panel:not(.is-open){display:none}
+.narr-nojs{margin:0;font-weight:600;color:var(--n-acc);font-size:.95rem}
+.narr-js .narr-nojs{display:none}
+.narr audio{width:100%;max-width:100%;min-height:44px;display:block}
+.narr-tools{display:none;flex-wrap:wrap;gap:6px;align-items:center}
+.narr-js .narr-tools{display:flex}
+.narr-speed{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.narr-speed .lbl{font-size:.875rem;color:var(--n-mut)}
+.narr-speed button{min-width:56px;justify-content:center;padding:6px 10px;border-color:var(--n-line);color:var(--n-ink);font-variant-numeric:tabular-nums}
+.narr-speed button[aria-pressed="true"]{border-color:var(--n-acc);background:var(--n-acc-soft);color:var(--n-acc)}
+.narr-cap{margin:0;min-height:3.3em;font-size:1rem;line-height:1.65;color:var(--n-ink)}
+.narr-all{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}
+.narr-js .narr-all{display:flex}
+.narr-all-btn{--n-acc:var(--accent,#2340d0);--n-surf:var(--surface,#fff);border-color:var(--n-acc);color:var(--n-acc);background:var(--n-surf)}
+.narr-all-status{font-size:.9rem;color:var(--muted,#566079);min-height:1.4em}
+.narr-all-restart[data-off]{display:none}
+.narr-all-restart{font:inherit;font-size:.875rem;background:none;border:0;color:var(--accent,#2340d0);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
+.narr :focus-visible,.narr-all :focus-visible{outline:3px solid var(--n-acc,var(--accent,#2340d0));outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.narr-lines li{transition:none}}
+/* the dock: fixed at the bottom, always there */
+.narr-dock{--n-acc:var(--accent,#2340d0);--n-acc-soft:var(--accent-soft,#e7ecff);--n-surf:var(--surface,#fff);--n-ink:var(--ink,#141a2c);
+  --n-mut:var(--muted,#566079);--n-line:var(--line,#dce2ec);
+  position:fixed;z-index:40;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+  width:min(560px,calc(100% - 16px));box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:6px 8px;
+  background:var(--n-surf);color:var(--n-ink);border:1px solid var(--n-line);border-radius:16px;
+  box-shadow:0 6px 24px rgba(10,20,50,.18);font-size:.95rem}
+.narr-dock.is-on{border-color:var(--n-acc)}
+.narr-dock button{font:inherit;min-width:44px;min-height:44px;border-radius:12px;border:0;background:none;color:var(--n-acc);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;padding:0}
+.narr-dock button:disabled{color:var(--n-line);cursor:default}
+.narr-dock .narr-dock-play{background:var(--n-acc);color:var(--n-surf);border-radius:999px;min-width:48px;min-height:48px}
+.narr-dock-ctl{display:flex;gap:2px;align-items:center;flex:0 0 auto}
+.narr-dock .narr-dock-where{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;
+  color:var(--n-ink);padding:2px 6px;text-align:start;line-height:1.3}
+.narr-dock-t{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:.9rem}
+.narr-dock-time{font-size:.8rem;color:var(--n-mut);font-variant-numeric:tabular-nums;min-height:1.2em}
+.narr-dock-sp{height:76px}
+.narr-dock :focus-visible{outline:3px solid var(--n-acc);outline-offset:2px}
+@media (max-width:360px){.narr-dock{gap:2px;padding:5px 6px}.narr-dock-ctl{gap:0}}
+@media print{.narr,.narr-all,.narr-dock,.narr-dock-sp{display:none!important}}
+</style><script>document.documentElement.classList.add("narr-js")</script><!--/narr:css-->
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -401,11 +467,14 @@ ol.steps .calc{display:block;margin-top:4px;background:var(--paper);border-radiu
   <div class="sec-head">
     <div class="eyebrow">שיעור 1 · 18/10/26</div>
     <h2 id="h-d1">מה זה כלכלה: מחסור, בחירה וגורמי ייצור</h2>
+    <!--narr:all--><div class="narr-all" role="group" aria-label="האזנה לשיעור 1"><button type="button" class="narr-all-btn" aria-pressed="false"><span aria-hidden="true">🎧</span><span class="narr-all-lbl">האזנה לכל שיעור 1</span> <span class="narr-d">(≈ 7 דקות)</span></button><button type="button" class="narr-all-restart" data-off>מההתחלה</button><span class="narr-all-status" role="status"></span></div><!--/narr:all-->
+    <!--narr:d1-brief--><div class="narr" id="narr-d1-brief" data-key="d1-brief" data-title="שיעור 1 בקצרה"><button type="button" class="narr-btn" aria-expanded="false" aria-controls="narr-p-d1-brief"><span aria-hidden="true">🎧</span><span>האזנה לתקציר</span> <span class="narr-d">(0:33)</span></button><div class="narr-panel" id="narr-p-d1-brief"><p class="narr-nojs"><span aria-hidden="true">🎧</span> האזנה לתקציר (0:33)</p><audio controls preload="none" src="audio/d1-brief.m4a" aria-label="האזנה לתקציר: שיעור 1 בקצרה"><track kind="captions" srclang="he" label="עברית" src="audio/d1-brief.he.vtt" default></audio><div class="narr-tools"><div class="narr-speed" role="group" aria-label="מהירות ההקראה"><span class="lbl">מהירות:</span><button type="button" data-rate="0.9" aria-pressed="false" aria-label="מהירות 0.9"><span dir="ltr">0.9×</span></button><button type="button" data-rate="1" aria-pressed="true" aria-label="מהירות 1"><span dir="ltr">1×</span></button><button type="button" data-rate="1.15" aria-pressed="false" aria-label="מהירות 1.15"><span dir="ltr">1.15×</span></button></div></div><p class="narr-cap" aria-hidden="true"></p></div><details class="narr-tr"><summary>תמליל</summary><ol class="narr-lines"><li data-n="1">שלום לכולם. אני מתחילה בשיעור הראשון במחברת.</li><li data-n="2">הנושא: מה זה כלכלה, מחסור, בחירה וגורמי ייצור.</li><li data-n="3" class="narr-gap">קודם, כל השיעור בשתי שורות.</li><li data-n="4">רוצים הכול, ויש מעט.</li><li data-n="5">לכן חייבים לבחור ולוותר.</li><li data-n="6" class="narr-gap">וכל משק עונה על 3 שאלות: מה וכמה לייצר, איך ולמי.</li><li data-n="7" class="narr-gap">בקיצור: יש מחסור, ולכן בוחרים.</li></ol></details></div><!--/narr:d1-brief-->
   </div>
   <p class="brief"><span class="lbl">בקצרה</span>רוצים הכול, ויש מעט. לכן חייבים לבחור ולוותר. כל משק עונה על שלוש שאלות: מה וכמה לייצר, איך, ולמי.</p>
 
   <div class="box" id="d1-econ">
     <h3>מה זה כלכלה</h3>
+    <!--narr:d1-econ--><div class="narr" id="narr-d1-econ" data-key="d1-econ" data-title="מה זה כלכלה"><button type="button" class="narr-btn" aria-expanded="false" aria-controls="narr-p-d1-econ"><span aria-hidden="true">🎧</span><span>האזנה לנושא</span> <span class="narr-d">(1:14)</span></button><div class="narr-panel" id="narr-p-d1-econ"><p class="narr-nojs"><span aria-hidden="true">🎧</span> האזנה לנושא (1:14)</p><audio controls preload="none" src="audio/d1-econ.m4a" aria-label="האזנה לנושא: מה זה כלכלה"><track kind="captions" srclang="he" label="עברית" src="audio/d1-econ.he.vtt" default></audio><div class="narr-tools"><div class="narr-speed" role="group" aria-label="מהירות ההקראה"><span class="lbl">מהירות:</span><button type="button" data-rate="0.9" aria-pressed="false" aria-label="מהירות 0.9"><span dir="ltr">0.9×</span></button><button type="button" data-rate="1" aria-pressed="true" aria-label="מהירות 1"><span dir="ltr">1×</span></button><button type="button" data-rate="1.15" aria-pressed="false" aria-label="מהירות 1.15"><span dir="ltr">1.15×</span></button></div></div><p class="narr-cap" aria-hidden="true"></p></div><details class="narr-tr"><summary>תמליל</summary><ol class="narr-lines"><li data-n="1">הנושא הראשון: מה זה כלכלה.</li><li data-n="2">מילת המפתח בכלכלה היא בחירה.</li><li data-n="3" class="narr-gap">כלכלה היא תחום במדעי החברה.</li><li data-n="4">היא בודקת איך שחקנים מקבלים החלטות, כשאין מספיק מכל דבר.</li><li data-n="5">השחקנים הם צרכנים, יצרנים וממשלה.</li><li data-n="6" class="narr-gap">ולמה צריך לבחור?</li><li data-n="7">כי הרצונות של בני אדם הם בלי גבול.</li><li data-n="8">אבל הזמן, הכסף והמשאבים מוגבלים.</li><li data-n="9">לכן יש מחסור. ובגלל המחסור, צריך לוותר.</li><li data-n="10">זו הבעיה הכלכלית: מחסור, ולכן ויתור.</li><li data-n="11" class="narr-gap">בכלכלה יש שני תחומים: מיקרו ומאקרו.</li><li data-n="12">מיקרו־כלכלה עוסקת בהחלטות של היחידות הקטנות.</li><li data-n="13">למשל משפחה אחת, עסק אחד, או שוק של מוצר אחד.</li><li data-n="14">מאקרו־כלכלה עוסקת בתמונה הרחבה של כל המשק.</li><li data-n="15">למשל אבטלה, אינפלציה וצמיחה של כל המדינה.</li><li data-n="16" class="narr-gap">בקיצור: יש מחסור, ולכן בוחרים ומוותרים. זו כלכלה.</li></ol></details></div><!--/narr:d1-econ-->
     <p>כלכלה היא תחום במדעי החברה. היא בודקת איך <strong>שחקנים</strong> מקבלים החלטות כשאין מספיק מכל דבר. השחקנים הם צרכנים, יצרנים וממשלה.</p>
     <p>מילת המפתח היא <strong>בחירה</strong>. הרצונות של בני אדם בלי גבול. הזמן, הכסף והמשאבים מוגבלים. לכן יש <strong>מחסור</strong>, ובגלל המחסור צריך לוותר.</p>
     <p class="formula">הבעיה הכלכלית: מחסור, ולכן ויתור.</p>
@@ -418,6 +487,7 @@ ol.steps .calc{display:block;margin-top:4px;background:var(--paper);border-radiu
 
   <div class="box" id="d1-factors">
     <h3>מוצר, גורמי ייצור, תשומות ותפוקות</h3>
+    <!--narr:d1-factors--><div class="narr" id="narr-d1-factors" data-key="d1-factors" data-title="מוצר, גורמי ייצור, תשומות ותפוקות"><button type="button" class="narr-btn" aria-expanded="false" aria-controls="narr-p-d1-factors"><span aria-hidden="true">🎧</span><span>האזנה לנושא</span> <span class="narr-d">(1:25)</span></button><div class="narr-panel" id="narr-p-d1-factors"><p class="narr-nojs"><span aria-hidden="true">🎧</span> האזנה לנושא (1:25)</p><audio controls preload="none" src="audio/d1-factors.m4a" aria-label="האזנה לנושא: מוצר, גורמי ייצור, תשומות ותפוקות"><track kind="captions" srclang="he" label="עברית" src="audio/d1-factors.he.vtt" default></audio><div class="narr-tools"><div class="narr-speed" role="group" aria-label="מהירות ההקראה"><span class="lbl">מהירות:</span><button type="button" data-rate="0.9" aria-pressed="false" aria-label="מהירות 0.9"><span dir="ltr">0.9×</span></button><button type="button" data-rate="1" aria-pressed="true" aria-label="מהירות 1"><span dir="ltr">1×</span></button><button type="button" data-rate="1.15" aria-pressed="false" aria-label="מהירות 1.15"><span dir="ltr">1.15×</span></button></div></div><p class="narr-cap" aria-hidden="true"></p></div><details class="narr-tr"><summary>תמליל</summary><ol class="narr-lines"><li data-n="1">הנושא השני: מוצר, גורמי ייצור, תשומות ותפוקות.</li><li data-n="2">הרעיון המרכזי: בעזרת גורמי ייצור, מייצרים מוצרים.</li><li data-n="3" class="narr-gap">מוצר הוא סחורה או שירות, שנועד לספק רצון של אדם.</li><li data-n="4">גורם ייצור הוא כל דבר שבעזרתו מייצרים מוצרים.</li><li data-n="5">במחברת יש 3 גורמי ייצור.</li><li data-n="6" class="narr-gap">הראשון: גורמים טבעיים, כלומר מה שיש בטבע.</li><li data-n="7">למשל נפט, גז, יהלומים וקרקע.</li><li data-n="8" class="narr-gap">השני: הגורם האנושי, כלומר עבודה.</li><li data-n="9">זה כל מאמץ של אדם, בגוף או בראש, שקשור לייצור.</li><li data-n="10">הידע והכישורים של העובדים נקראים הון אנושי.</li><li data-n="11" class="narr-gap">השלישי: הון פיזי.</li><li data-n="12">אלה דברים שבני אדם בנו, כדי לייצר.</li><li data-n="13">למשל מכונות, פסי רכבת ופסי ייצור.</li><li data-n="14" class="narr-gap">ועוד שתי מילים שחוזרות כל הזמן.</li><li data-n="15">לגורמי הייצור קוראים גם תשומות, כי הם מה שנכנס.</li><li data-n="16">ולמוצרים קוראים תפוקות, כי הם מה שיוצא.</li><li data-n="17" class="narr-gap">בקיצור: נכנסים גורמי ייצור, כלומר תשומות, ויוצאים מוצרים, כלומר תפוקות.</li></ol></details></div><!--/narr:d1-factors-->
     <p><strong>מוצר</strong> הוא סחורה או שירות שנועד לספק רצון של אדם.</p>
     <p><strong>גורם ייצור</strong> הוא כל דבר שבעזרתו מייצרים מוצרים. במחברת יש שלושה:</p>
     <ul class="clean">
@@ -431,6 +501,7 @@ ol.steps .calc{display:block;margin-top:4px;background:var(--paper);border-radiu
 
   <div class="box" id="d1-goods">
     <h3>מוצר חופשי ומוצר כלכלי</h3>
+    <!--narr:d1-goods--><div class="narr" id="narr-d1-goods" data-key="d1-goods" data-title="מוצר חופשי ומוצר כלכלי"><button type="button" class="narr-btn" aria-expanded="false" aria-controls="narr-p-d1-goods"><span aria-hidden="true">🎧</span><span>האזנה לנושא</span> <span class="narr-d">(1:21)</span></button><div class="narr-panel" id="narr-p-d1-goods"><p class="narr-nojs"><span aria-hidden="true">🎧</span> האזנה לנושא (1:21)</p><audio controls preload="none" src="audio/d1-goods.m4a" aria-label="האזנה לנושא: מוצר חופשי ומוצר כלכלי"><track kind="captions" srclang="he" label="עברית" src="audio/d1-goods.he.vtt" default></audio><div class="narr-tools"><div class="narr-speed" role="group" aria-label="מהירות ההקראה"><span class="lbl">מהירות:</span><button type="button" data-rate="0.9" aria-pressed="false" aria-label="מהירות 0.9"><span dir="ltr">0.9×</span></button><button type="button" data-rate="1" aria-pressed="true" aria-label="מהירות 1"><span dir="ltr">1×</span></button><button type="button" data-rate="1.15" aria-pressed="false" aria-label="מהירות 1.15"><span dir="ltr">1.15×</span></button></div></div><p class="narr-cap" aria-hidden="true"></p></div><details class="narr-tr"><summary>תמליל</summary><ol class="narr-lines"><li data-n="1">הנושא השלישי: מוצר חופשי ומוצר כלכלי.</li><li data-n="2">ההבדל ביניהם הוא שאלה אחת: האם צריך לוותר על משהו אחר?</li><li data-n="3" class="narr-gap">מוצר חופשי: כשצורכים אותו, לא מוותרים על שום דבר אחר.</li><li data-n="4">יש ממנו כמה שרוצים.</li><li data-n="5" class="narr-gap">מוצר כלכלי: הצריכה או הייצור שלו באים על חשבון משהו אחר.</li><li data-n="6">מילת המפתח של מוצר כלכלי היא מחסור.</li><li data-n="7" class="narr-gap">הדוגמה מהמחברת היא תותים.</li><li data-n="8">אם מייצרים תותים, אי אפשר להשתמש באותם עובדים ובאותה קרקע, כדי לייצר חשמל.</li><li data-n="9">לכן תותים הם מוצר כלכלי.</li><li data-n="10" class="narr-gap">ושימו לב, אני רוצה לתקן משהו במחברת.</li><li data-n="11">במחברת, הדוגמה למוצר חופשי היא &quot;מים&quot;.</li><li data-n="12">זה נכון רק למים בטבע, שיש מהם כמה שרוצים.</li><li data-n="13">מים מותפלים, או מים בבקבוק, עולים כסף ומשאבים.</li><li data-n="14">ולכן הם מוצר כלכלי.</li><li data-n="15">הדוגמה הבטוחה למבחן היא אוויר לנשימה.</li><li data-n="16" class="narr-gap">בקיצור: אם צריך לוותר על משהו, זה מוצר כלכלי.</li><li data-n="17">ואם לא מוותרים על כלום, זה מוצר חופשי.</li></ol></details></div><!--/narr:d1-goods-->
     <div class="two">
       <div class="kv"><b>מוצר חופשי</b><span>כשצורכים אותו, לא מוותרים על שום דבר אחר. יש ממנו כמה שרוצים.</span></div>
       <div class="kv"><b>מוצר כלכלי</b><span>הצריכה או הייצור שלו באים על חשבון משהו אחר. מילת המפתח: מחסור.</span></div>
@@ -441,6 +512,7 @@ ol.steps .calc{display:block;margin-top:4px;background:var(--paper);border-radiu
 
   <div class="box" id="d1-three">
     <h3>שלוש שאלות היסוד</h3>
+    <!--narr:d1-three--><div class="narr" id="narr-d1-three" data-key="d1-three" data-title="שלוש שאלות היסוד"><button type="button" class="narr-btn" aria-expanded="false" aria-controls="narr-p-d1-three"><span aria-hidden="true">🎧</span><span>האזנה לנושא</span> <span class="narr-d">(0:44)</span></button><div class="narr-panel" id="narr-p-d1-three"><p class="narr-nojs"><span aria-hidden="true">🎧</span> האזנה לנושא (0:44)</p><audio controls preload="none" src="audio/d1-three.m4a" aria-label="האזנה לנושא: שלוש שאלות היסוד"><track kind="captions" srclang="he" label="עברית" src="audio/d1-three.he.vtt" default></audio><div class="narr-tools"><div class="narr-speed" role="group" aria-label="מהירות ההקראה"><span class="lbl">מהירות:</span><button type="button" data-rate="0.9" aria-pressed="false" aria-label="מהירות 0.9"><span dir="ltr">0.9×</span></button><button type="button" data-rate="1" aria-pressed="true" aria-label="מהירות 1"><span dir="ltr">1×</span></button><button type="button" data-rate="1.15" aria-pressed="false" aria-label="מהירות 1.15"><span dir="ltr">1.15×</span></button></div></div><p class="narr-cap" aria-hidden="true"></p></div><details class="narr-tr"><summary>תמליל</summary><ol class="narr-lines"><li data-n="1">הנושא הרביעי: שלוש שאלות היסוד.</li><li data-n="2">בגלל המחסור, כל משק חייב לענות על 3 שאלות.</li><li data-n="3" class="narr-gap">השאלה הראשונה: מה וכמה?</li><li data-n="4">כלומר, אילו מוצרים לייצר, ובאיזו כמות.</li><li data-n="5" class="narr-gap">השאלה השנייה: איך?</li><li data-n="6">האם לייצר רק עם עובדים, או עם עובדים ומכונות?</li><li data-n="7">ומה הדרך היעילה ביותר?</li><li data-n="8" class="narr-gap">השאלה השלישית: למי?</li><li data-n="9">לכל התושבים, או רק לחלק מהם?</li><li data-n="10">ואיך מחלקים את מה שמייצרים?</li><li data-n="11" class="narr-gap">בקיצור: מה וכמה לייצר, איך ולמי.</li></ol></details></div><!--/narr:d1-three-->
     <p>בגלל המחסור, כל משק חייב לענות על שלוש שאלות:</p>
     <ol class="clean num">
       <li><b>מה וכמה?</b> אילו מוצרים לייצר, ובאיזו כמות.</li>
@@ -452,6 +524,7 @@ ol.steps .calc{display:block;margin-top:4px;background:var(--paper);border-radiu
 
   <div class="box" id="d1-ppf">
     <h3>עקומת התמורה: שלושה אזורים, ואבטלה חיכוכית</h3>
+    <!--narr:d1-ppf--><div class="narr" id="narr-d1-ppf" data-key="d1-ppf" data-title="עקומת התמורה: שלושה אזורים, ואבטלה חיכוכית"><button type="button" class="narr-btn" aria-expanded="false" aria-controls="narr-p-d1-ppf"><span aria-hidden="true">🎧</span><span>האזנה לנושא</span> <span class="narr-d">(1:41)</span></button><div class="narr-panel" id="narr-p-d1-ppf"><p class="narr-nojs"><span aria-hidden="true">🎧</span> האזנה לנושא (1:41)</p><audio controls preload="none" src="audio/d1-ppf.m4a" aria-label="האזנה לנושא: עקומת התמורה: שלושה אזורים, ואבטלה חיכוכית"><track kind="captions" srclang="he" label="עברית" src="audio/d1-ppf.he.vtt" default></audio><div class="narr-tools"><div class="narr-speed" role="group" aria-label="מהירות ההקראה"><span class="lbl">מהירות:</span><button type="button" data-rate="0.9" aria-pressed="false" aria-label="מהירות 0.9"><span dir="ltr">0.9×</span></button><button type="button" data-rate="1" aria-pressed="true" aria-label="מהירות 1"><span dir="ltr">1×</span></button><button type="button" data-rate="1.15" aria-pressed="false" aria-label="מהירות 1.15"><span dir="ltr">1.15×</span></button></div></div><p class="narr-cap" aria-hidden="true"></p></div><details class="narr-tr"><summary>תמליל</summary><ol class="narr-lines"><li data-n="1">הנושא האחרון: עקומת התמורה, שלושה אזורים ואבטלה חיכוכית.</li><li data-n="2">הרעיון המרכזי: המקום של המשק ביחס לעקומה אומר אם הייצור אפשרי, ואם הוא יעיל.</li><li data-n="3" class="narr-gap">בגרף של עקומת התמורה יש שני צירים.</li><li data-n="4">על כל ציר יש כמות של מוצר אחד.</li><li data-n="5">העקומה עצמה היא הגבול של מה שהמשק יכול לייצר.</li><li data-n="6" class="narr-gap">את הגרף מחלקים ל־3 אזורים.</li><li data-n="7">אזור 1 הוא מתחת לעקומה.</li><li data-n="8">נקודה מתחת לעקומה אפשרית, אבל לא יעילה.</li><li data-n="9">אזור 2 הוא על העקומה עצמה.</li><li data-n="10">נקודה על העקומה אפשרית, וגם יעילה.</li><li data-n="11">אזור 3 הוא מעל העקומה.</li><li data-n="12">נקודה מעל העקומה לא אפשרית.</li><li data-n="13" class="narr-gap">במציאות, משקים כמעט תמיד נמצאים באזור 1.</li><li data-n="14">כי תמיד יש קצת בזבוז.</li><li data-n="15" class="narr-gap">ועכשיו אני רוצה להוסיף מושג חדש, שלא מופיע במצגת: אבטלה חיכוכית.</li><li data-n="16">אלה אנשים שנמצאים בין עבודה לעבודה.</li><li data-n="17">הם עזבו מקום אחד, ועוד לא התחילו בחדש.</li><li data-n="18">זה נחשב תעסוקה מלאה.</li><li data-n="19">כי זה חלק רגיל משוק עבודה בריא.</li><li data-n="20">לכן משק עם אבטלה חיכוכית בלבד יכול להיות על העקומה.</li><li data-n="21" class="narr-gap">בקיצור: מתחת לעקומה יש בזבוז, על העקומה הייצור יעיל, ומעליה אי אפשר לייצר.</li><li data-n="22">ואבטלה חיכוכית נחשבת תעסוקה מלאה.</li></ol></details></div><!--/narr:d1-ppf-->
     <p>מחלקים את הגרף לשלושה אזורים: <b>1</b> מתחת לעקומה (אפשרי, לא יעיל). <b>2</b> על העקומה (אפשרי ויעיל). <b>3</b> מעל העקומה (לא אפשרי).</p>
     <p>במציאות משקים כמעט תמיד באזור 1. תמיד יש קצת בזבוז.</p>
     <p><span class="newtag">חדש</span> <strong>אבטלה חיכוכית</strong> (לא מופיעה במצגת): אנשים שנמצאים בין עבודה לעבודה. עזבו מקום אחד ועוד לא התחילו בחדש. זה נחשב <strong>תעסוקה מלאה</strong>, כי זה חלק רגיל משוק עבודה בריא. לכן משק עם אבטלה חיכוכית בלבד יכול להיות <strong>על</strong> העקומה.</p>
@@ -1261,5 +1334,251 @@ ol.steps .calc{display:block;margin-top:4px;background:var(--paper);border-radiu
 <footer class="foot"><a href="#top">חזרה למעלה</a> · <a href="../">לכל השיעורים והמילון</a></footer>
 </div>
 
+<!--narr:js--><script>/* narr: lesson narration players. Per section: .narr (button, panel with <audio>, speed, live caption, transcript).
+   Per lesson: .narr-all plays every section in order, scrolls each into view, remembers the place (localStorage).
+   Only one audio/video plays at a time. Without JS the plain <audio controls> and the transcript still work. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('narr-js');
+  var players = [].slice.call(document.querySelectorAll('.narr'));
+  if (!players.length) return;
+  var KEY = 'narr:' + location.pathname, RKEY = 'narr:rate';
+  function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  function del(k) { try { localStorage.removeItem(k); } catch (e) { } }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rate = +get(RKEY) || 1;
+  var allBox = document.querySelector('.narr-all');
+  var allBtn = allBox && allBox.querySelector('.narr-all-btn');
+  var allStatus = allBox && allBox.querySelector('.narr-all-status');
+  var allRestart = allBox && allBox.querySelector('.narr-all-restart');
+  var allMode = false, cur = -1, lastSave = 0;
+
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+
+  // ---- one audio at a time (narration and the page's videos) ----
+  document.addEventListener('play', function (e) {
+    var t = e.target;
+    if (t.muted) return;   // a silent looping clip (autoplays when scrolled into view) never stops the narration
+    [].forEach.call(document.querySelectorAll('audio, video'), function (m) { if (m !== t && !m.paused && !m.muted) m.pause(); });
+    // a page may also have the device's read-aloud (speechSynthesis): stop it while media plays
+    try { if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel(); } catch (x) { }
+    [].forEach.call(document.querySelectorAll('.say[aria-pressed="true"]'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+  }, true);
+  document.addEventListener('click', function (e) {   // the page's own read-aloud button pauses the narration
+    if (e.target.closest && e.target.closest('.say')) players.forEach(function (p) { if (p.audio && !p.audio.paused) p.audio.pause(); });
+  }, true);
+
+  function open(p, yes) {
+    p.panel.classList.toggle('is-open', yes);
+    p.btn.setAttribute('aria-expanded', yes ? 'true' : 'false');
+  }
+
+  function setRate(r) {
+    rate = r; set(RKEY, r);
+    players.forEach(function (p) {
+      p.audio.defaultPlaybackRate = r; p.audio.playbackRate = r;
+      [].forEach.call(p.speed, function (b) { b.setAttribute('aria-pressed', +b.dataset.rate === r ? 'true' : 'false'); });
+    });
+  }
+
+  function showCue(p) {
+    var tr = p.track, c = tr && tr.activeCues && tr.activeCues[0];
+    var id = c ? c.id : null;
+    if (id === p.on) return;
+    p.on = id;
+    [].forEach.call(p.lines, function (li) {
+      var on = li.dataset.n === id;
+      li.classList.toggle('is-on', on);
+      if (on) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current');
+    });
+    if (c) p.cap.textContent = c.text.replace(/^‏/, '');
+  }
+
+  players.forEach(function (el, i) {
+    var p = { el: el, i: i, btn: el.querySelector('.narr-btn'), panel: el.querySelector('.narr-panel'), audio: el.querySelector('audio'),
+      speed: el.querySelectorAll('.narr-speed button'), cap: el.querySelector('.narr-cap'), lines: el.querySelectorAll('.narr-lines li'),
+      title: el.dataset.title || '', on: null };
+    players[i] = p;
+    var tEl = p.audio.querySelector('track');
+    p.track = tEl ? tEl.track : (p.audio.textTracks && p.audio.textTracks[0]);
+    if (p.track) {
+      p.track.mode = 'hidden';
+      p.track.addEventListener('cuechange', function () { showCue(p); });
+    }
+    p.btn.addEventListener('click', function () {
+      var willOpen = p.btn.getAttribute('aria-expanded') !== 'true';
+      open(p, willOpen);
+      if (willOpen) { stopAll(false); play(p); } else { p.audio.pause(); }
+    });
+    [].forEach.call(p.speed, function (b) { b.addEventListener('click', function () { setRate(+b.dataset.rate); }); });
+    p.audio.addEventListener('play', function () {
+      open(p, true); p.audio.playbackRate = rate;
+      if (allMode && cur !== i) { cur = i; status(); }
+      if (allMode) allUI();
+    });
+    p.audio.addEventListener('pause', function () { save(p); if (allMode) allUI(); });
+    p.audio.addEventListener('timeupdate', function () {
+      if (Date.now() - lastSave > 2000) save(p);
+      if (p.track && p.track.mode === 'disabled') p.track.mode = 'hidden';
+    });
+    p.audio.addEventListener('ended', function () {
+      [].forEach.call(p.lines, function (li) { li.classList.remove('is-on'); li.removeAttribute('aria-current'); });
+      p.on = null;
+      if (allMode && cur === i) next(); else save(p, true);
+    });
+  });
+  setRate(rate);
+
+  function play(p, at) {
+    var a = p.audio;
+    function go() { if (at) { try { a.currentTime = at; } catch (e) { } } var r = a.play(); if (r && r.catch) r.catch(function () { allUI(); }); }
+    if (at && a.readyState < 1) { a.preload = 'auto'; a.addEventListener('loadedmetadata', function h() { a.removeEventListener('loadedmetadata', h); go(); }); a.load(); }
+    else go();
+  }
+
+  function save(p, done) {
+    lastSave = Date.now();
+    if (done) { set(KEY, { i: Math.min(p.i + 1, players.length - 1), t: 0 }); if (p.i === players.length - 1) del(KEY); return; }
+    if (p.audio.currentTime > 0.5) set(KEY, { i: p.i, t: Math.round(p.audio.currentTime * 10) / 10 });
+  }
+
+  // ---- whole lesson ----
+  function scrollTo(p) {
+    var r = p.el.getBoundingClientRect();
+    if (r.top >= 0 && r.top <= innerHeight * 0.6) return;
+    // show the section (or topic) heading with its player; fall back to the player when the section is taller than the screen
+    var t = p.el.parentElement && p.el.parentElement.closest('[id]');
+    if (!t || p.el.getBoundingClientRect().top - t.getBoundingClientRect().top > innerHeight * 0.5) t = p.el;
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  function status(msg) {
+    if (!allStatus) return;
+    allStatus.textContent = msg || (allMode && cur >= 0 ? 'חלק ' + (cur + 1) + ' מתוך ' + players.length + ': ' + players[cur].title : '');
+  }
+  function allUI() {
+    if (!allBtn) return;
+    var playing = allMode && cur >= 0 && !players[cur].audio.paused;
+    allBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    allBtn.querySelector('.narr-all-lbl').textContent = playing ? 'עצירת ההאזנה לשיעור' : (allMode || get(KEY) ? 'המשך האזנה לשיעור' : 'האזנה לכל השיעור');
+    if (allRestart) allRestart.toggleAttribute('data-off', !(get(KEY) || allMode));
+  }
+  function start(i, t) {
+    allMode = true; cur = i; var p = players[i];
+    players.forEach(function (q) { if (q !== p) open(q, false); });
+    open(p, true); scrollTo(p); status(); play(p, t); allUI();
+  }
+  function next() {
+    if (cur + 1 < players.length) start(cur + 1, 0);
+    else { allMode = false; cur = -1; del(KEY); status('סוף השיעור. כל הכבוד!'); allUI(); }
+  }
+  function lessonToggle() {
+    if (allMode && cur >= 0 && !players[cur].audio.paused) { players[cur].audio.pause(); status('ההאזנה נעצרה. אפשר להמשיך מאותו מקום.'); return; }
+    if (allMode && cur >= 0) { play(players[cur]); return; }
+    var s = get(KEY) || { i: 0, t: 0 };
+    var i = Math.max(0, Math.min(players.length - 1, s.i | 0));
+    start(i, +s.t || 0);
+  }
+  function stopAll(clear) { if (allMode) { allMode = false; allUI(); status(''); } if (clear) del(KEY); }
+  if (allBtn) {
+    allBtn.addEventListener('click', lessonToggle);
+    if (allRestart) allRestart.addEventListener('click', function () {
+      players.forEach(function (q) { q.audio.pause(); });
+      del(KEY); allMode = false; start(0, 0);
+    });
+    allUI();
+  }
+
+  // ---- the dock: a small bar fixed at the bottom of the screen, so stop / play is always one tap away ----
+  var last = -1;   // the section that played last (the one the dock controls)
+  var SVG = function (d) { return '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + d + '</svg>'; };
+  var I_PLAY = SVG('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>');
+  var I_PAUSE = SVG('<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/>');
+  var I_PREV = SVG('<path d="M6 5h2.4v14H6zM19 5.5v13L9.6 12z" fill="currentColor"/>');
+  var I_NEXT = SVG('<path d="M15.6 5H18v14h-2.4zM5 5.5v13L14.4 12z" fill="currentColor"/>');
+  var I_BACK = SVG('<path d="M12 4.5V1.8L7.6 5.6 12 9.4V6.6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8.1z" fill="currentColor"/><text x="12" y="16.2" text-anchor="middle" font-size="7.2" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">10</text>');
+  var dock = document.createElement('div');
+  dock.className = 'narr-dock'; dock.setAttribute('role', 'region'); dock.setAttribute('aria-label', 'נגן ההקראה'); dock.dir = 'rtl';
+  dock.innerHTML =
+    '<button type="button" class="narr-dock-where" aria-label="מעבר לנושא שמתנגן"><span class="narr-dock-t"></span>' +
+    '<bdi dir="ltr" class="narr-dock-time"></bdi></button>' +
+    '<div class="narr-dock-ctl" dir="ltr">' +
+    '<button type="button" class="narr-dock-prev" aria-label="לנושא הקודם">' + I_PREV + '</button>' +
+    '<button type="button" class="narr-dock-back" aria-label="עשר שניות אחורה">' + I_BACK + '</button>' +
+    '<button type="button" class="narr-dock-play" aria-label="המשך ההאזנה">' + I_PLAY + '</button>' +
+    '<button type="button" class="narr-dock-next" aria-label="לנושא הבא">' + I_NEXT + '</button></div>';
+  var sp = document.createElement('div'); sp.className = 'narr-dock-sp'; sp.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(sp); document.body.appendChild(dock);
+  var dPlay = dock.querySelector('.narr-dock-play'), dT = dock.querySelector('.narr-dock-t'), dTime = dock.querySelector('.narr-dock-time');
+  var dPrev = dock.querySelector('.narr-dock-prev'), dNext = dock.querySelector('.narr-dock-next'), dBack = dock.querySelector('.narr-dock-back');
+  function curP() { return last >= 0 ? players[last] : null; }
+  function dockUI() {
+    var p = curP(), on = !!(p && !p.audio.paused && !p.audio.ended);
+    dPlay.innerHTML = on ? I_PAUSE : I_PLAY;
+    dPlay.setAttribute('aria-label', on ? 'עצירת ההקראה' : (p ? 'המשך ההקראה' : 'האזנה לשיעור'));
+    dock.classList.toggle('is-on', on);
+    if (p) {
+      dT.textContent = (last + 1) + '. ' + p.title;
+      var d = p.audio.duration;
+      dTime.textContent = fmt(p.audio.currentTime) + ' / ' + (isFinite(d) ? fmt(d) : '');
+    } else {
+      var s = get(KEY);
+      dT.textContent = s && players[s.i] ? 'המשך מנושא ' + (s.i + 1) + ': ' + players[s.i].title : 'האזנה לכל השיעור';
+      dTime.textContent = '';
+    }
+    var i = p ? last : -1;
+    dPrev.disabled = i <= 0; dNext.disabled = i >= players.length - 1;
+    dBack.disabled = !p;
+    meta(p);
+  }
+  function dockToggle() {
+    var p = curP();
+    if (!p) { lessonToggle(); return; }
+    if (!p.audio.paused && !p.audio.ended) { p.audio.pause(); return; }
+    if (p.audio.ended && last < players.length - 1) { start(last + 1, 0); return; }   // a section finished: go on to the next
+    open(p, true); play(p);
+  }
+  function go(d) {
+    var i = (last < 0 ? 0 : last) + d;
+    if (i < 0 || i >= players.length) return;
+    players.forEach(function (q) { if (!q.audio.paused) q.audio.pause(); });
+    start(i, 0);
+  }
+  function back() { var p = curP(); if (!p) return; try { p.audio.currentTime = Math.max(0, p.audio.currentTime - 10); } catch (e) { } dockUI(); }
+  dPlay.addEventListener('click', dockToggle);
+  dPrev.addEventListener('click', function () { go(-1); });
+  dNext.addEventListener('click', function () { go(1); });
+  dBack.addEventListener('click', back);
+  dock.querySelector('.narr-dock-where').addEventListener('click', function () {
+    var p = curP(); if (!p) { var s = get(KEY); p = players[s && players[s.i] ? s.i : 0]; }
+    p.el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+  var lastTick = 0;
+  players.forEach(function (p, i) {
+    p.audio.addEventListener('play', function () { last = i; dockUI(); });
+    ['pause', 'ended', 'loadedmetadata', 'seeked'].forEach(function (ev) { p.audio.addEventListener(ev, function () { if (last === i) dockUI(); }); });
+    p.audio.addEventListener('timeupdate', function () {
+      if (last !== i || Date.now() - lastTick < 500) return;
+      lastTick = Date.now(); var d = p.audio.duration;
+      dTime.textContent = fmt(p.audio.currentTime) + ' / ' + (isFinite(d) ? fmt(d) : '');
+    });
+  });
+  // phone lock screen and headphone buttons
+  var ms = navigator.mediaSession, metaFor = null;
+  function meta(p) {
+    if (!ms || !window.MediaMetadata || metaFor === p) return;
+    metaFor = p;
+    try { ms.metadata = new MediaMetadata({ title: p ? p.title : 'האזנה לכל השיעור', artist: document.title }); } catch (e) { }
+  }
+  if (ms) {
+    [['play', dockToggle], ['pause', function () { var p = curP(); if (p) p.audio.pause(); }],
+     ['previoustrack', function () { go(-1); }], ['nexttrack', function () { go(1); }], ['seekbackward', back]
+    ].forEach(function (h) { try { ms.setActionHandler(h[0], h[1]); } catch (e) { } });
+  }
+  dockUI();
+  window.__narr = { players: players, next: next, start: start, dock: dock, state: function () { return { allMode: allMode, cur: cur, last: last }; } };
+})();
+</script><!--/narr:js--><!--narr:relabel--><script>(function(){var M={"האזנה לכל השיעור": "האזנה לכל שיעור 1", "המשך האזנה לשיעור": "המשך האזנה לשיעור 1", "עצירת ההאזנה לשיעור": "עצירת ההאזנה לשיעור 1", "סוף השיעור. כל הכבוד!": "סוף שיעור 1. כל הכבוד!"};function fix(el){if(!el)return;var t=el.textContent;if(Object.prototype.hasOwnProperty.call(M,t))el.textContent=M[t];}var box=document.querySelector(".narr-all");if(!box)return;[".narr-all-lbl",".narr-all-status"].forEach(function(s){var el=box.querySelector(s);if(!el)return;fix(el);new MutationObserver(function(){fix(el);}).observe(el,{childList:true,characterData:true,subtree:true});});})();</script><!--/narr:relabel-->
 </body>
 </html>
