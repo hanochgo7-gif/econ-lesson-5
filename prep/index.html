@@ -1472,9 +1472,10 @@ html.js:not(.narr-used) .narr-dock,html.js:not(.narr-used) .narr-dock-sp{display
 @media (max-width:600px){.tooldlg,.tooldlg.wide{margin:auto 0 0;width:100%;max-width:100%;max-height:92svh;border-radius:var(--r-lg) var(--r-lg) 0 0}.tool-body{padding:10px 14px 22px}.tools-grid{grid-template-columns:1fr}}
 @media print{.tooldlg,.prog-tools,.hero-tools{display:none!important}}
 
-/* 05-learn · מסלול הלימוד: a full-screen view over the document (fixed, its own scroll), in the page's own language:
-   the navy grid hero, Secular One headings, IBM Plex Sans Hebrew / Mono, chapter colours (--ch), squared number tags,
-   notebook pages and exam sheets. Site tokens only, so light, dark and the display settings all work. */
+/* 05-learn · לוח הלימוד: a full-screen view over the document (fixed, its own scroll) in the page's own language:
+   the navy grid hero, Secular One headings, IBM Plex Sans Hebrew / Mono, chapter colours (--ch), squared number tags.
+   Three views: the study board (plan, calendar, contents), a chapter (one long reading page) and a worksheet (exam paper).
+   Site tokens only, so light, dark and the display settings all work. */
 /* until the app has decided (a moment after load), the document waits hidden; it shows anyway after 2.5s if the script fails */
 html.js:not(.la-ready) .lesson>:not(#learn-app):not(dialog){animation:la-wait 2.5s linear both}
 @keyframes la-wait{0%,99%{visibility:hidden}100%{visibility:visible}}
@@ -1482,122 +1483,99 @@ html.la-on{overflow:hidden}
 #learn-app.la{position:fixed;inset:0;z-index:35;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6;padding-top:env(safe-area-inset-top,0px);--la-dock:0px}
 .la *,.la *::before,.la *::after{box-sizing:border-box}
-.la-v{max-width:720px;margin:0 auto;padding:0 16px calc(28px + var(--la-dock) + env(safe-area-inset-bottom,0px))}
+.la-v{max-width:760px;margin:0 auto;padding:0 16px calc(32px + var(--la-dock) + env(safe-area-inset-bottom,0px))}
 .la h1,.la h2,.la h3{margin:0}
 .la a{color:var(--accent)}
-.la :is(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.la :is(a,button,input,summary,video,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .la [tabindex="-1"]:focus{outline:none}
 .la-kick{margin:0;color:var(--muted);font-size:.86rem;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.la-sub{color:var(--muted);margin:4px 0 0;font-size:1rem}
-.la-art[hidden]{display:none!important}
-/* the squared number tag ("03"), like the topic headings' number, in Mono */
+.la-art[hidden],.la figure[hidden]{display:none!important}
+.la-h2{font:400 1.4rem/1.3 var(--font-display);margin-bottom:10px!important}
+/* the squared number tag ("03"), in Mono */
 .la-tag{display:inline-block;min-width:2.3em;padding:1px 6px;border-radius:5px;background:var(--ch,var(--accent));color:var(--surface);font:600 .8rem/1.5 var(--font-mono);text-align:center;font-variant-numeric:tabular-nums;vertical-align:.1em}
 
-/* ---------- buttons: squared, flat, quiet ---------- */
-.la-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:8px;border:1.5px solid var(--control);
+/* ---------- buttons and links ---------- */
+.la-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--control);
   background:var(--surface);color:var(--ink);font:700 1rem/1.3 var(--font-body);text-decoration:none;cursor:pointer;text-align:center}
 .la .la-btn{color:var(--ink)}
 .la .la-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .la-btn:hover{border-color:var(--accent)}
-.la-btn:disabled{opacity:.45;cursor:default}
-.la .la-btn.la-quiet{background:transparent;border-color:transparent;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
-.la-btn small{font-weight:600}
-.la-wide{width:100%}
-.la-link{background:none;border:0;color:var(--accent);font:600 1rem var(--font-body);text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:8px 6px;cursor:pointer}
+.la-link{background:none;border:0;color:var(--accent);font:600 .95rem var(--font-body);text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:8px 6px;cursor:pointer}
 .la-ib{flex:none;width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.15rem;line-height:1;display:grid;place-items:center;cursor:pointer}
-.la-ib:hover{border-color:var(--accent)}
-.la-ib:disabled{opacity:.4;cursor:default}
-.la-ib[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.la-lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:0;border-radius:6px;background:none;color:var(--accent);font:600 .95rem var(--font-body);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.la-lk-n{font:600 .8rem/1.5 var(--font-mono);padding:0 7px;border-radius:5px;background:var(--pen-soft);color:var(--pen);text-decoration:none}
+.la-top{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:6px 0;background:var(--paper);border-bottom:1.5px solid var(--line)}
+.la .la-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.la-crumb{margin:0 auto 0 0;color:var(--muted);font:600 .86rem var(--font-mono)}
 
-/* ---------- home: the syllabus board ---------- */
-.la-wrap{padding-top:0}
-.la-strip{position:relative;isolation:isolate;overflow:hidden;margin:0 -16px;padding:20px 16px 16px;background:#0c1631;color:#fff;border-radius:0 0 16px 16px}
+/* ---------- board ---------- */
+.la-strip{position:relative;isolation:isolate;overflow:hidden;margin:0 -16px;padding:20px 16px 18px;background:#0c1631;color:#fff;border-radius:0 0 16px 16px}
 .la-strip::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
   linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/30px 30px,
   linear-gradient(160deg,#101d44 0%,#1a2b6d 60%,#253a8f 100%)}
-.la-art-hero{position:absolute;z-index:-1;top:12px;left:6px;width:min(40%,420px);height:auto;pointer-events:none}
-.la-strip-in{display:flex;flex-direction:column;gap:12px}
-.la-strip-t,.la-cd{max-width:60%}
-.la-strip-k{align-self:flex-start;margin:0 0 6px;display:inline-block;padding:2px 12px;border-radius:999px;font-size:.84rem;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
+.la-art-hero{position:absolute;z-index:-1;top:10px;left:6px;width:min(40%,420px);height:auto;pointer-events:none}
+.la-strip-in{display:flex;flex-direction:column;gap:10px}
+.la-strip-t,.la-cd,.la-strip-p{max-width:60%}
+.la-strip-k{display:inline-block;margin:0 0 6px;padding:2px 12px;border-radius:999px;font-size:.84rem;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
 .la-strip h1{font:400 clamp(1.7rem,6vw,2.3rem)/1.15 var(--font-display);color:#fff}
 .la-cd{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;color:#fff;font-weight:600}
 .la-cd-n{font:600 clamp(2.5rem,10vw,3.4rem)/1 var(--font-mono);color:#ffd27a;font-variant-numeric:tabular-nums}
-.la .la-go{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:10px 16px;border-radius:10px;background:#ffd27a;color:#0c1631;text-decoration:none}
-.la .la-go:focus-visible{outline-color:#fff}
-.la-go-x{display:flex;flex-direction:column;min-width:0}
-.la-go-k{font-weight:700;font-size:.88rem}
-.la-go-t{font-weight:700;font-size:1.08rem;line-height:1.35}
-.la-go .la-tag{background:#0c1631;color:#ffd27a}
-.la-go-a{flex:none;font-size:1.4rem;line-height:1}
-.la-go:hover .la-go-a{transform:translateX(-3px)}
-@media (max-width:379px){.la-art-hero{display:none}.la-strip-t,.la-cd{max-width:none}}
-.la-links{margin:14px 0 0}
-.la-links ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.la-lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:600 .95rem var(--font-body);cursor:pointer}
-.la-lk:hover{border-color:var(--accent)}
-.la-lk-n{font:600 .82rem/1.5 var(--font-mono);padding:0 7px;border-radius:5px;background:var(--pen-soft);color:var(--pen)}
-.la-before{margin-top:26px;padding-top:14px;border-top:1.5px dashed var(--line)}
-.la-before h2{font:700 .95rem var(--font-body);color:var(--muted);margin-bottom:8px}
-/* today's plan as a ticket: a date stub, a perforation, the plan */
-.la-ticket{position:relative;display:grid;grid-template-columns:auto 1fr;margin-top:16px;background:var(--surface);border:2px dashed var(--control);border-radius:12px}
-.la-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:84px;padding:12px 10px;
-  background:var(--accent-soft);color:var(--ink);border-inline-end:2px dashed var(--control);border-radius:0 10px 10px 0;text-align:center}
-.la-stub span{font-size:.8rem;font-weight:700;color:var(--muted)}
-.la-stub b{font:600 1.35rem/1.2 var(--font-mono);color:var(--ink)}
-.la-stub::before,.la-stub::after{content:"";position:absolute;inset-inline-end:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
-.la-stub::before{top:-11px}.la-stub::after{bottom:-11px}
-.la-tk{padding:12px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.la-tk p{margin:0}
-.la-tk-h{font:700 .82rem var(--font-body);color:var(--muted)}
-.la-tk-w{font-size:1rem;line-height:1.55}
-.la-tk-m{color:var(--muted);font-size:.9rem}
-.la-tk a{font-weight:600}
-/* topics: unit tabs (a segmented control), then a list of rows */
-.la-syl{margin-top:24px}
-.la-syl-h{font:400 1.5rem/1.3 var(--font-display);margin-bottom:10px}
-.la-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:10px 10px 0 0;overflow:hidden;background:var(--surface)}
-.la-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:60px;padding:8px 6px 10px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:center;line-height:1.3}
-.la-tab+.la-tab{border-inline-start:1.5px solid var(--line)}
-.la-tab[aria-selected="true"]{background:var(--ch-soft);box-shadow:inset 0 -3px 0 var(--ch)}
-.la-tab:focus-visible{outline-offset:-4px}
-.la-tab-k{font:700 .8rem var(--font-body);color:var(--ch)}
-.la-tab-n{font-weight:600;font-size:.92rem}
-.la-tab-c{font:500 .76rem var(--font-mono);color:var(--muted)}
-.la-up{background:var(--surface);border:1.5px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
-.la-uhead{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1.5px solid var(--line)}
-.la-uhead p{margin:0}
-.la-art-u{flex:none;width:84px;height:auto}
-.la-uk{font:700 .84rem var(--font-body);color:var(--muted)}
-.la-un{font:400 1.3rem/1.3 var(--font-display)}
-.la-uq{color:var(--muted);font-size:.9rem;line-height:1.45}
-.la-rows{list-style:none;margin:0;padding:0}
-.la-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"tag txt" ". act";gap:4px 12px;padding:12px 14px 14px;border-bottom:1.5px solid var(--line)}
-.la-row:last-child{border-bottom:0}
-.la-row::after{content:"";position:absolute;bottom:-1.5px;inset-inline-start:0;height:3px;width:calc(var(--p,0) * 1%);background:var(--ch)}
-.la-row:last-child::after{bottom:0}
-.la-row>.la-tag{grid-area:tag;margin-top:12px;align-self:start}
-.la-rt{grid-area:txt;min-width:0}
-.la-rt p{margin:0}
-.la-rh{font:inherit}
-.la-rb{display:block;width:100%;min-height:44px;padding:8px 0 2px;border:0;background:none;color:var(--ink);font:700 1.05rem/1.4 var(--font-body);text-align:start;cursor:pointer}
-.la-rb:hover{text-decoration:underline;text-underline-offset:.2em}
-.la-rs{color:var(--muted);font-size:.9rem}
-.la-ra{grid-area:act;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}
-.la-act{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:700 .95rem var(--font-body);text-decoration:none;cursor:pointer}
+.la-strip-p{margin:0;color:#fff;font-size:.92rem}
+@media (max-width:379px){.la-art-hero{display:none}.la-strip-t,.la-cd,.la-strip-p{max-width:none}}
+.la-boardgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}
+/* today: a checklist from the plan's row */
+.la-day{background:var(--surface);border:1.5px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:14px 16px 16px}
+.la-dayhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.la-day h2{font:400 1.4rem/1.3 var(--font-display);margin-top:2px}
+.la-tasks{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column}
+.la-task{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.la-tkl{display:flex;align-items:flex-start;gap:10px;flex:1 1 220px;min-height:44px;padding-top:9px;cursor:pointer;line-height:1.45}
+.la-tkl input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--good)}
+.la-task.is-ck .la-tkl span{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.la-tka{display:flex;flex-wrap:wrap;gap:6px}
+.la-act{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:700 .92rem var(--font-body);text-decoration:none}
 .la .la-act{color:var(--ink)}
-.la .la-act.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .la-act:hover{border-color:var(--accent)}
-.la-ibs{font-size:1.05rem}
-.la-row.is-next{border-inline-start:4px solid var(--ch);background:var(--ch-soft)}
-.la-nextlbl{display:inline-block;margin-top:4px!important;padding:0 6px;border:1.5px solid var(--ch);border-radius:4px;font:700 .76rem/1.6 var(--font-body);color:var(--ink)}
-.la-row.is-done>.la-tag{background:var(--good)}
-.la-row.is-done::after{background:var(--good)}
-.la-row.is-done .la-rs{color:var(--good);font-weight:600}
-@media (min-width:640px){.la-row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"tag txt act";align-items:center}
-  .la-row>.la-tag{margin-top:0}.la-ra{margin-top:0}.la-art-u{width:112px}
-  .la-strip{margin:16px 0 0;border-radius:16px;padding:24px 24px 20px}}
+.la-daynote{margin:10px 0 0;color:var(--muted);font-size:.94rem;line-height:1.55}
+.la-daynote b{color:var(--ink)}
+.la-dayck{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:10px;padding:6px 12px;border:1.5px solid var(--good);border-radius:8px;background:var(--good-soft);color:var(--ink);font-weight:700;cursor:pointer}
+.la-dayck input{width:22px;height:22px;margin:0;accent-color:var(--good)}
+/* the month: 28 plan days. Phones: one column per week; wider: one row per week */
+.la-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:.82rem;color:var(--muted)}
+.la-lg::before{content:"";display:inline-block;width:10px;height:10px;margin-inline-end:5px;border-radius:2px;vertical-align:-.05em;background:var(--line)}
+.la-lg-done::before{background:var(--good)}.la-lg-today::before{background:var(--accent)}.la-lg-missed::before{background:var(--pen)}.la-lg-exam::before{background:var(--sun)}
+.la-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.la-cell{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"w" "d" "m";align-items:baseline;gap:0;min-height:48px;padding:3px 6px 4px;
+  border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.la-cell:hover{border-color:var(--accent)}
+.la-cw{grid-area:w;font-size:.74rem;font-weight:700;color:var(--muted)}
+.la-cell b{grid-area:d;font:600 .9rem var(--font-mono);font-variant-numeric:tabular-nums}
+.la-cm{grid-area:m;font:500 .74rem/1.3 var(--font-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.la-cell.is-done{border-color:var(--good);background:var(--good-soft)}
+.la-cok{position:absolute;top:2px;inset-inline-end:5px;font-style:normal;font-weight:700;color:var(--good);font-size:.85rem}
+.la-cell.is-today{border:2.5px solid var(--accent)}
+.la-cell.is-missed{border-inline-start:4px solid var(--pen)}
+.la-cell.is-exam{background:var(--sun-soft);border-color:var(--sun)}
+.la-cell[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+@media (min-width:560px){.la-cal{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (min-width:1000px){.la-v.la-board{max-width:1100px}.la-boardgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+/* contents: like a textbook, with dotted leaders */
+.la-toc{margin-top:26px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:16px 16px 6px}
+.la-tocu{margin-bottom:12px}
+.la-tocuh{display:flex;align-items:center;gap:10px;font:700 1.02rem var(--font-body);color:var(--ink);padding-bottom:6px;border-bottom:2px solid var(--ch)}
+.la-art-ui{flex:none;width:44px;height:auto}
+.la-tocl{list-style:none;margin:0;padding:0}
+.la-tocr{display:flex;align-items:center;gap:0 6px;padding:2px 0;border-bottom:1px solid var(--grid)}
+.la-toct{flex:0 1 auto;font-weight:600;line-height:1.4;padding:6px 0;min-width:0}
+.la-lead{flex:1 1 12px;min-width:12px;align-self:flex-end;margin-bottom:.75em;border-bottom:2px dotted var(--control)}
+.la-st{flex:none;width:1.4em;text-align:center;font-weight:700}
+.la-st-done{color:var(--good)}.la-st-started{color:var(--accent)}
+.la-tocl-a{flex:none;display:flex;gap:0}
+.la .la-tl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:.2em}
+.la-foot{margin-top:18px;padding-top:10px;border-top:1.5px dashed var(--line)}
+.la-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 10px}
 
-/* ---------- the sheet ---------- */
+/* ---------- the sheet (mock list) ---------- */
 .la-sheet{border:1.5px solid var(--line);padding:0;background:var(--surface);color:var(--ink);border-radius:12px;width:min(480px,calc(100vw - 24px));max-height:90svh;box-shadow:var(--sh-2);font-family:var(--font-body);line-height:1.5}
 .la-sheet::backdrop{background:rgba(var(--scrim,9,15,30),.55)}
 .la-sh-in{padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -1605,149 +1583,110 @@ html.la-on{overflow:hidden}
 .la-sh-head h2{font:400 1.45rem/1.25 var(--font-display);margin-top:2px}
 .la-sh-p{margin:10px 0 0;color:var(--muted)}
 .la-sh-acts{display:flex;flex-direction:column;gap:8px;margin:16px 0 4px}
-.la-big{justify-content:flex-start;text-align:start;gap:14px;padding:10px 14px;min-height:60px;width:100%}
-.la-big>span[aria-hidden]{font-size:1.4rem;line-height:1}
-.la-big b{display:block;font-size:1.06rem}
-.la-big small{display:block;font-weight:500;font-size:.9rem;color:var(--muted)}
-.la .la-big.primary small,.la-sheet .la-big.primary small{color:inherit;opacity:.92}
-.la-mst{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:14px 4px 0;border-top:1.5px solid var(--line);cursor:pointer}
-.la-mst input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--good);flex:none}
-.la-mst b{display:block}
-.la-mst small{display:block;color:var(--muted);font-size:.9rem}
+.la-big{justify-content:flex-start;text-align:start;gap:14px;padding:10px 14px;min-height:56px;width:100%}
 @media (max-width:600px){.la-sheet{margin:auto 0 0;width:100%;max-width:100%;border-radius:14px 14px 0 0}}
 
-/* ---------- learn: a notebook page ---------- */
-.la-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 0;background:var(--paper);border-bottom:1.5px solid var(--line)}
-.la-nbt{flex:1;min-width:0}
-.la-tt{font:700 1.05rem/1.35 var(--font-body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.la-cnt{margin:0;color:var(--muted);font:500 .86rem/1.5 var(--font-mono);font-variant-numeric:tabular-nums}
-.la-stage{padding:14px 0 16px}
-/* the segmented ruler along the page's top edge: one mark per card */
-.la-ruler{display:flex;align-items:flex-end;gap:2px;height:12px;padding:0 6px}
-.la-ruler i{flex:1;height:6px;background:var(--line);border-radius:1px 1px 0 0}
-.la-ruler i.past{background:var(--ch);opacity:.5}
-.la-ruler i.on{height:12px;background:var(--ch)}
-.la-card{position:relative;--mg:30px;display:flex;flex-direction:column;gap:14px;min-width:0;
-  background-color:var(--surface);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;
-  border:1.5px solid var(--line);border-radius:2px 2px 10px 10px;box-shadow:var(--sh-1);padding:20px 16px 24px;padding-inline-start:calc(var(--mg) + 14px);font-size:1.18rem;line-height:1.75}
-.la-card::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:var(--mg);width:2px;background:var(--pen);opacity:.45}
-.la-card .la-body{display:flex;flex-direction:column;gap:14px;min-width:0}
-.la-card .la-body>*,.la-card .la-body>.lead{margin:0;min-width:0;max-width:none}
-.la-card .la-body>.lead{font-size:1.05em;color:var(--ink)}
-.la-card ul,.la-card ol{margin:0;padding-inline-start:1.3em;display:flex;flex-direction:column;gap:8px}
-.la-card .tscroll{font-size:.86em;line-height:1.5;background:var(--surface)}
-.la-card svg.g{max-width:100%;height:auto;align-self:center}
-.la-card p.def,.la-card p.tip,.la-card p.warn,.la-card .exam-ans{font-size:1em}
-.la-ch{font:700 1.02rem/1.4 var(--font-body);color:var(--ch)}
-.la .la-big-h{font:400 clamp(1.7rem,6.5vw,2.1rem)/1.25 var(--font-display);color:var(--ink)}
-.la-art-card{float:left;width:110px;height:auto;margin:0 0 4px 4px}
-.la-open>.la-body,.la-open>.la-btn,.la-open>.la-meta{clear:both}
-.la-meta{margin:0;color:var(--muted);font-weight:600;font-size:1rem}
-.la-note{margin:0;color:var(--muted);font-size:1rem}
-.la-trapbox{background:var(--pen-soft);border-inline-start:4px solid var(--pen);border-radius:0 6px 6px 0;padding:12px 16px}
-.la-trapbox::before{content:"⚠️ "}
-.la-recap{padding:14px 16px;border-radius:6px}
-.la-recap ul{gap:10px}
-.la-endacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-/* the stepper: step numbers sit in the margin column, left of the rule */
-.la-card ol.la-stepol{list-style:none;padding:0;counter-reset:la-st;gap:12px}
-.la-stepol>li{position:relative;counter-increment:la-st}
-.la-stepol>li::before{content:counter(la-st,decimal-leading-zero);position:absolute;top:.15em;inset-inline-start:calc(-1 * (var(--mg) + 14px));width:var(--mg);text-align:center;font:600 .78em/1.6 var(--font-mono);color:var(--pen)}
-.la-stepctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.la-stepn{color:var(--muted);font:600 .9rem var(--font-mono)}
-/* one slim bottom bar: quiet "previous", "back to the list", primary "next" */
-.la-nav{position:sticky;bottom:calc(var(--la-dock) + 8px);z-index:3;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:6px 8px;
-  background:var(--surface);border:1.5px solid var(--line);border-radius:10px;box-shadow:var(--sh-2)}
-.la-nav .la-next{min-width:120px;min-height:44px}
-.la .la-back{justify-self:center;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
-.la-next[hidden]{display:inline-flex!important;visibility:hidden}
-.la-in-l{animation:la-in-l .22s ease-out}
-.la-in-r{animation:la-in-r .22s ease-out}
-@keyframes la-in-l{from{opacity:.3;transform:translateX(-16px)}to{opacity:1;transform:none}}
-@keyframes la-in-r{from{opacity:.3;transform:translateX(16px)}to{opacity:1;transform:none}}
-@media (min-width:700px){.la-card{--mg:52px;padding:26px 28px 30px;padding-inline-start:calc(var(--mg) + 18px);font-size:1.2rem}
-  .la-stepol>li::before{inset-inline-start:calc(-1 * (var(--mg) + 18px))}.la-art-card{width:140px}}
+/* ---------- chapter: one long reading page ---------- */
+.la-v.la-chapter{max-width:1080px}
+.la-cgrid{display:block}
+.la-cidx{position:sticky;top:57px;z-index:3;margin:0 -16px;padding:0 10px;background:var(--paper);border-bottom:1.5px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.la-cidx-h{display:none}
+.la-cidx ol{list-style:none;margin:0;padding:0;display:flex;gap:2px;white-space:nowrap}
+.la .la-cidx a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink);font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:3px solid transparent}
+.la .la-cidx a[aria-current="true"]{border-bottom-color:var(--ch);color:var(--ink)}
+.la-page{position:relative;--mg:24px;margin-top:14px;background-color:var(--surface);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+  border:1.5px solid var(--line);border-radius:4px;box-shadow:var(--sh-1);padding:20px 16px 26px;padding-inline-start:calc(var(--mg) + 14px);font-size:1.12rem;line-height:1.8;min-width:0}
+.la-page::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:var(--mg);width:2px;background:var(--pen);opacity:.45}
+.la-chead{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding-bottom:12px}
+.la-chead h1{font:400 clamp(1.8rem,6.5vw,2.4rem)/1.2 var(--font-display)}
+.la-lead-p .lead{margin:0;font-size:1.05em}
+.la-listen[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.la-sec{padding-top:22px;scroll-margin-top:120px}
+.la-sec>h2{font:400 1.55rem/1.3 var(--font-display);color:var(--ink);padding-bottom:6px;margin-bottom:12px!important;border-bottom:2px solid var(--ch)}
+.la-box{display:flex;flex-direction:column;gap:14px;min-width:0}
+.la-page .la-box{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+.la-box>*{margin:0;min-width:0;max-width:none}
+.la-page ul,.la-page ol{margin:0;padding-inline-start:1.3em;display:flex;flex-direction:column;gap:8px}
+.la-page .tscroll{font-size:.88em;line-height:1.5;background:var(--surface)}
+.la-page svg.g{max-width:100%;height:auto;align-self:center}
+.la-page .traps.la-box li{background:var(--pen-soft);border-radius:6px;padding:8px 12px;list-style-position:inside}
+.la-page .recap.la-box{background:var(--ch-soft)!important;border:1.5px solid var(--ch)!important;border-radius:8px;padding:12px 16px!important}
+.la-slot{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.la-story,.la-video{margin:0;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.la-story img,.la-video video{display:block;width:100%;height:auto;background:var(--grid)}
+.la-story figcaption{padding:12px 16px 14px;font-size:1rem;line-height:1.65}
+.la-story blockquote{margin:6px 0 8px;padding-inline-start:12px;border-inline-start:3px solid var(--ch)}
+.la-story blockquote p{margin:0 0 6px}
+.la-slotk{margin:0;font:700 .86rem var(--font-body);color:var(--muted)}
+.la-video figcaption{padding:10px 16px}
+.la-video>a{display:inline-block;margin:8px 16px 12px;font-size:.95rem;font-weight:600}
+.la-more ul{gap:6px}
+.la-src{color:var(--muted);font-size:.9rem}
+.la-cfoot{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:16px;border-top:3px double var(--control)}
+@media (min-width:900px){.la-cgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+  .la-cidx{top:72px;margin:14px 0 0;padding:12px 0;border:0;background:none;overflow:visible}.la-cidx-h{display:block;margin:0 0 6px;font:700 .86rem var(--font-body);color:var(--muted)}
+  .la-cidx ol{flex-direction:column;white-space:normal}.la .la-cidx a{border-bottom:0;border-inline-start:3px solid var(--line);padding:0 12px}.la .la-cidx a[aria-current="true"]{border-inline-start-color:var(--ch);background:var(--ch-soft)}
+  .la-page{--mg:46px;padding:28px 30px 34px;padding-inline-start:calc(var(--mg) + 22px);font-size:1.16rem}.la-sec{scroll-margin-top:80px}}
 
-/* ---------- practice: an exam sheet ---------- */
-.la-sheetp{margin-top:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:3px;box-shadow:var(--sh-1);padding:12px clamp(14px,4vw,28px) 24px}
-.la-exitrow{margin:0;display:flex;justify-content:flex-end}
-.la .la-exit{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
-.la-exh{margin:0;font:700 1rem/1.6 var(--font-body);color:var(--ink);font-variant-numeric:tabular-nums}
-.la-exh-s{color:var(--muted);font-size:.92rem}
-.la-dot{color:var(--muted)}
-.la-lv.l1{color:var(--good)}.la-lv.l2{color:var(--accent)}.la-lv.l3{color:var(--pen)}
-.la-exsub{margin:2px 0 0;color:var(--muted);font-size:.92rem}
-.la-rule{border:0;border-top:3px double var(--control);margin:12px 0 16px}
-.la-qbox .q{font-size:1.15rem;line-height:1.75;border:1.5px solid var(--ink);border-radius:2px;box-shadow:none;background:var(--surface);padding:16px clamp(12px,3.5vw,20px)}
-.la-qbox .q .tscroll{font-size:.88em;line-height:1.5}
-.la-qbox .q svg.g{max-width:100%;height:auto}
+/* ---------- worksheet: an exam paper ---------- */
+.la-paper{margin-top:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:3px;box-shadow:var(--sh-1);padding:18px clamp(14px,4vw,30px) 22px}
+.la-wshead{display:flex;flex-direction:column;gap:6px;padding-bottom:12px;border-bottom:3px double var(--control)}
+.la-wshead h1{font:400 clamp(1.6rem,6vw,2.1rem)/1.25 var(--font-display)}
+.la-wsmeta{margin:0;font-weight:600;color:var(--ink)}
+.la-wsact{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.la-wsg{display:flex;align-items:center;gap:8px;font:700 1.08rem var(--font-body);margin-top:22px!important;padding-bottom:4px;border-bottom:2px solid var(--ch,var(--line))}
+.la-wol{list-style:none;margin:0;padding:0}
+.la-wq{padding:18px 0 16px;border-bottom:1.5px solid var(--line)}
+.la-wqh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.la-qnum{font:600 1.25rem var(--font-mono);color:var(--ink)}
+.la-lv{font-weight:700;font-size:.86rem}.la-lv.l1{color:var(--good)}.la-lv.l2{color:var(--accent)}.la-lv.l3{color:var(--pen)}
+.la-wqb .q{font-size:1.1rem;line-height:1.75;background:none;box-shadow:none;border:0;padding:0}
+.la-wqb .q .tscroll{font-size:.9em;line-height:1.5}
+.la-wqb .q svg.g{max-width:100%;height:auto}
 .la-qh{margin:0;font-weight:700}
-.la-pbody .la-note{margin:10px 2px 0}
-.la-hints{margin-top:18px}
-.la-hl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-/* hints: yellow sticky notes, slightly turned (straight with reduced motion) */
-.la-hl>li{background:var(--sun-soft);border-top:6px solid var(--sun);border-radius:2px;padding:10px 16px 14px;font-size:1.1rem;line-height:1.7;box-shadow:0 2px 8px rgba(0,0,0,.14);transform:rotate(-.8deg)}
-.la-hl>li:nth-child(even){transform:rotate(.7deg)}
-.la-hk{display:block;font-weight:700;font-size:.84rem;color:var(--ink)}
-.la-ladder{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
-.la-solw{margin-top:18px;border-top:3px double var(--control);padding-top:14px}
-.la-solw h2{font:700 1.1rem var(--font-body);color:var(--good);margin-bottom:10px}
-.la-sol{display:flex;flex-direction:column;gap:12px;font-size:1.1rem;line-height:1.75}
-.la-sol>*{margin:0;min-width:0}
-.la-sol ol,.la-sol ul{margin:0;padding-inline-start:1.4em;display:flex;flex-direction:column;gap:8px}
-.la-sol svg.g{max-width:100%;height:auto}
-.la-grade{margin-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.la-gq{margin:0;font-weight:700;font-size:1.05rem}
-/* grading: one segmented control of three */
-.la-gb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border:1.5px solid var(--control);border-radius:8px;overflow:hidden}
-.la-g{min-height:52px;padding:6px 8px;border:0;background:var(--surface);color:var(--ink);font:700 .98rem/1.3 var(--font-body);cursor:pointer}
-.la-g+.la-g{border-inline-start:1.5px solid var(--control)}
-.la-g:hover{background:var(--accent-soft)}
-.la .la-g:focus-visible{outline-offset:-4px}
-.la .la-gok[aria-pressed="true"]{background:var(--good);color:var(--surface)}
-.la .la-gbad[aria-pressed="true"]{background:var(--bad-soft);color:var(--ink);box-shadow:inset 0 -4px 0 var(--bad)}
-.la .la-gr[aria-pressed="true"]{background:var(--sun-soft);color:var(--ink);box-shadow:inset 0 -4px 0 var(--sun)}
-.la-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 0;padding-top:14px;border-top:1.5px dashed var(--line)}
-.la-tools-k{color:var(--muted);font-size:.9rem;font-weight:600}
-.la-tool{min-height:44px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 12px;font:600 .94rem var(--font-body);cursor:pointer}
-.la-tool:hover{border-color:var(--accent)}
-/* the end: a graded exam cover */
-.la-pend h1,.la-coverx h1{font:400 clamp(1.7rem,6.5vw,2.1rem)/1.25 var(--font-display);margin-top:6px}
-.la-coverhead{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin:10px 0 4px}
-.la-coverx{flex:1 1 150px;min-width:0}
-.la-coverx p{margin:0}
-.la-score{flex:none;width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--pen);
-  border:3px solid var(--pen);border-radius:54% 46% 52% 48% / 46% 55% 45% 54%;transform:rotate(-7deg);margin:6px}
-.la-score b{font:400 2.8rem/1 var(--font-display)}
-.la-score span{font-weight:700;font-size:.9rem}
-.la-sum{font-weight:600;font-size:1.08rem;margin-top:4px!important}
-.la-art-side{flex:none;width:96px;height:auto}
-.la-pend .la-art-side{float:left;margin:0 0 6px 8px}
-.la-offer{margin-top:16px;background:var(--good-soft);border:1.5px solid var(--good);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.la-offer p{margin:0}
-p.la-offer{font-weight:600}
-.la-wscroll{margin-top:18px;overflow-x:auto}
-.la-wtab{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.5}
-.la-wtab caption{text-align:start;font:700 1.08rem var(--font-body);padding-bottom:6px}
-.la-wtab th{text-align:start;padding:6px 8px;border-bottom:2px solid var(--ink);font-size:.88rem;color:var(--ink)}
-.la-wtab td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.la-wtab td:last-child{white-space:nowrap}
-.la-wt{font-weight:700}
-.la-wt-bad{color:var(--bad)}
-.la-wt-r{color:var(--ink)}
-.la-wt-none{color:var(--muted)}
-.la-pend .la-endacts,.la-cover .la-endacts{margin-top:22px}
-@media (min-width:640px){.la-art-side{width:130px}}
-@media (prefers-reduced-motion:reduce){.la-in-l,.la-in-r{animation:none}.la-hl>li,.la-hl>li:nth-child(even),.la-score{transform:none}.la-go:hover .la-go-a{transform:none}}
-:root[data-dsp-motion] :is(.la-hl>li,.la-score){transform:none!important}
+.la-check{margin-top:10px}
+.la-check[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.la-wsol{margin-top:12px;padding:12px 14px;border-inline-start:4px solid var(--good);background:var(--good-soft);border-radius:0 6px 6px 0}
+.la-solb{display:flex;flex-direction:column;gap:10px;font-size:1.05rem;line-height:1.75;color:var(--ink)}
+.la-solb>*{margin:0;min-width:0}
+.la-solb ol,.la-solb ul{margin:0;padding-inline-start:1.4em;display:flex;flex-direction:column;gap:6px}
+.la-solb svg.g{max-width:100%;height:auto}
+.la-marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.la-mk{min-height:44px;padding:4px 12px;border:1.5px solid var(--control);border-radius:6px;background:var(--surface);color:var(--ink);font:600 .92rem var(--font-body);cursor:pointer}
+.la .la-mk-ok[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--surface)}
+.la .la-mk-bad[aria-pressed="true"]{background:var(--bad-soft);border-color:var(--bad);color:var(--ink);box-shadow:inset 0 -3px 0 var(--bad)}
+.la .la-mk-r[aria-pressed="true"]{background:var(--sun-soft);border-color:var(--sun);color:var(--ink);box-shadow:inset 0 -3px 0 var(--sun)}
+.la-wsfoot{margin-top:18px;padding-top:12px;border-top:3px double var(--control)}
+.la-sumrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.la-sum{margin:0;font:600 1rem var(--font-body);font-variant-numeric:tabular-nums}
+.la-art-done{width:72px;height:auto;flex:none}
+.la-offer{margin-top:12px;background:var(--good-soft);border:1.5px solid var(--good);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.la-offer p,p.la-offer{margin:0}
+p.la-offer{font-weight:600;margin-top:12px}
+.la-wsnav{margin:10px 0 0;line-height:2.4}
+.la-wsnav a{font-weight:600}
+.la-empty{text-align:center;padding:20px 0 8px}
+.la-empty p{margin:6px 0}
+.la-art-empty{width:150px;height:auto}
 
-/* ---------- entry points in the document ---------- */
+/* ---------- motion, entry points, print ---------- */
+@media (prefers-reduced-motion:reduce){.la *{scroll-behavior:auto!important}}
 .la-entry-bar .la-eb-s{display:none}
 @media (max-width:640px){.la-entry-bar .la-eb-l{display:none}.la-entry-bar .la-eb-s{display:inline}}
 @media (max-width:420px){.la-entry-bar .la-eb-s{display:none}.la-entry-bar{min-width:44px;justify-content:center}}
-@media print{#learn-app,.la-art{display:none!important}html.la-on{overflow:visible!important}.la-entry,.la-entry-bar{display:none!important}
-  html.js:not(.la-ready) .lesson>*{animation:none!important;visibility:visible!important}}
-@media (max-width:379px){.la-stub{min-width:68px;padding:10px 6px}.la-stub b{font-size:1.1rem}.la-tk{padding:10px 12px}.la-art-u{width:60px}.la-uhead{gap:10px;padding:12px}}
+@media print{
+  html:not(.la-print-app) #learn-app,.la-art,.la-entry,.la-entry-bar{display:none!important}
+  html.la-on{overflow:visible!important}
+  html.js:not(.la-ready) .lesson>*{animation:none!important;visibility:visible!important}
+  /* in a chapter or a worksheet, print that page only */
+  html.la-print-app .lesson>:not(#learn-app),html.la-print-app body>:not(.lesson){display:none!important}
+  html.la-print-app #learn-app{position:static!important;overflow:visible!important;background:none!important;padding:0!important}
+  html.la-print-app :is(.la-top,.la-cidx,.la-wsact,.la-check,.la-marks,.la-cfoot,.la-wsfoot,.la-listen,.la-slot,.la-more,#la-live){display:none!important}
+  html.la-print-app .la-wsol{display:none!important}
+  html.la-print-app :is(.la-page,.la-paper){border:0;box-shadow:none;background:none!important;padding:0}
+  html.la-print-app .la-page::before{display:none}
+  html.la-print-app .la-wq{break-inside:avoid-page}}
+.la .la-wsnav a,.la .la-video>a,.la .la-story figcaption>a,.la .la-more li>a{display:inline-flex;align-items:center;min-height:44px}
 
 /* tools/10-calc: the calculator dialog. Every rule is scoped to #tool-calc (or to .pc-try, the page buttons). */
 #tool-calc{--g1:var(--accent);--g2:var(--pen);--g3:var(--c-floor)}
@@ -6513,22 +6452,9 @@ html.fz-on .fz-cur>h2[tabindex="-1"]:focus{outline:none}
 </dialog>
 
 <div id="learn-app" class="la" hidden>
-  <section class="la-v la-home" id="la-home" hidden aria-labelledby="la-h-h"></section>
-  <section class="la-v la-learn" id="la-learn" hidden aria-labelledby="la-l-h">
-    <header class="la-top la-nbhead">
-      <div class="la-nbt"><h1 class="la-tt" id="la-l-h"></h1><p class="la-cnt" id="la-cnt"></p></div>
-      <button type="button" class="la-ib la-listen" data-la-listen hidden><span aria-hidden="true">🎧</span></button>
-    </header>
-    <div class="la-stage" id="la-stage"></div>
-    <nav class="la-nav" aria-label="מעבר בין הכרטיסים">
-      <button type="button" class="la-ib la-prev" id="la-prev" aria-label="הקודם"><span aria-hidden="true">→</span></button>
-      <a class="la-back" href="#learn">חזרה לרשימה</a>
-      <button type="button" class="la-btn primary la-next" id="la-next">הבא <span aria-hidden="true">←</span></button>
-    </nav>
-  </section>
-  <section class="la-v la-prac" id="la-prac" hidden aria-labelledby="la-p-h">
-    <div class="la-pbody" id="la-pbody"></div>
-  </section>
+  <section class="la-v la-board" id="la-board" hidden aria-labelledby="la-b-h"></section>
+  <section class="la-v la-chapter" id="la-chap" hidden aria-labelledby="la-c-h"></section>
+  <section class="la-v la-worksheet" id="la-ws" hidden aria-labelledby="la-w-h"></section>
   <p class="sr" id="la-live" aria-live="polite"></p>
   <dialog class="la-sheet" id="la-sheet" aria-labelledby="la-sh-h">
     <div class="la-sh-in" id="la-sh-in"></div>
@@ -7005,52 +6931,59 @@ addEventListener('hashchange',()=>{const m=/^#tool-([\w-]+)$/.exec(location.hash
 window.PrepTools={register,open,close,on,emit,store,openLauncher,list:()=>tools.slice()};
 })();
 </script>
-<script>/* 05-learn · מסלול הלימוד (tool id "learn", key l). The page's default landing view: a calm, full-screen app over the document.
-   Routes (hash): #learn = the path (home) · #learn/t-SLUG = learn a topic in short cards · #practice/t-SLUG = practise it,
-   one question per screen · #practice/mix = every question marked ✗ or ↻ (the tracker). Any other hash that is an element id
-   leaves the app and shows the document there (page.js reveals it). Cards and practice lists are cloned from the topic's own DOM
-   (ids stripped) on first use; nothing is built on load except the path.
-   State: PrepTools.store 'tool:learn:route' (last app route), 'tool:learn:t' ({slug:{c,n,m,l}}: card, cards, furthest, learned),
-   'tool:learn:p:KEY' (practice session {ids,i,h,s,g,sub}). Marks go to the tracker (PrepTools.track) like the page's own buttons. */
+<script>/* 05-learn · לוח הלימוד (tool id "learn", key l). The page's default landing view: a study board built on the page's own
+   28-day plan, a textbook-style chapter view per topic, and exam-style worksheets.
+   Routes (hash): #board = the study board · #chapter/t-SLUG = one topic as a continuous chapter · #worksheet/t-SLUG = all of
+   its practice questions on one exam-style page · #worksheet/mix = every question marked ✗ or ↻, grouped by topic.
+   Old routes (#learn, #learn/t-*, #practice/t-*, #practice/mix) are mapped to these. Any other hash that is an element id
+   leaves the app and shows the document there (page.js reveals it). Content is cloned from the page (ids stripped) on use.
+   State (PrepTools.store): 'tool:learn:route' last route · 'tool:learn:read' {slug:{y,s,end}} reading position ·
+   'tool:learn:ws' {key:{open:[qid],y}} worksheet state · 'tool:learn:days' {date:[task index done]}. Day checkboxes are the
+   plan's own [data-key]; self-marks go to the tracker (PrepTools.track) like the page's own buttons. */
 (function(){
 'use strict';
+var pad2=function(n){return (n<10?'0':'')+n;};
 /* ---------- pure logic (unit-tested in node: qa/unit.js) ---------- */
 var core={
-  /* '#learn/t-oc' -> {v:'learn',t:'t-oc'} ; v is home|learn|practice|tool|doc|none */
   parseRoute:function(h){h=String(h||'').replace(/^#/,'');try{h=decodeURIComponent(h);}catch(e){}
     if(!h)return {v:'none'};
-    if(/^learn\/?$/.test(h))return {v:'home'};
-    var m=/^learn\/(t-[\w-]+)\/?$/.exec(h);if(m)return {v:'learn',t:m[1]};
-    m=/^practice\/(t-[\w-]+|mix)\/?$/.exec(h);if(m)return {v:'practice',t:m[1]};
+    if(/^board\/?$/.test(h))return {v:'board'};
+    var m=/^chapter\/(t-[\w-]+)\/?$/.exec(h);if(m)return {v:'chapter',t:m[1]};
+    m=/^worksheet\/(t-[\w-]+|mix)\/?$/.exec(h);if(m)return {v:'worksheet',t:m[1]};
+    /* the earlier routes of this tool */
+    if(/^learn\/?$/.test(h))return {v:'board',old:1};
+    m=/^learn\/(t-[\w-]+)\/?$/.exec(h);if(m)return {v:'chapter',t:m[1],old:1};
+    m=/^practice\/(t-[\w-]+|mix)\/?$/.exec(h);if(m)return {v:'worksheet',t:m[1],old:1};
     if(/^tool-[\w-]+$/.test(h))return {v:'tool',id:h.slice(5)};
     return {v:'doc',id:h};},
-  isApp:function(r){return !!r&&(r.v==='home'||r.v==='learn'||r.v==='practice');},
-  hashOf:function(r){return r.v==='home'?'#learn':r.v==='learn'?'#learn/'+r.t:r.v==='practice'?'#practice/'+r.t:'';},
-  /* split a block list into cards. items: [{k:'h3'|'h4'|'def'|'p'|'list'|'table'|'svg'|'tip'|'warn'|'other', n:text length, h:h4 text, colon:ends with ':'}]
-     -> [{head, cont, idx:[item indexes]}]. A card starts at each h4 and each p.def; a long card (>= max chars) breaks before the
-     next block, but tips, warnings and graphs stay with what precedes them, and so does a block that a ':' introduces. */
-  plan:function(items,max){max=max||420;var cards=[],cur=null,head=null;
-    function open(h,cont){cur={head:h,cont:!!cont,idx:[],len:0,colon:false};cards.push(cur);}
-    for(var i=0;i<items.length;i++){var it=items[i];
-      if(i===0&&it.k==='h3')continue;
-      if(it.k==='h4'){head=it.h||null;open(head,false);continue;}
-      var stick=it.k==='tip'||it.k==='warn'||it.k==='svg';
-      if(!cur)open(head,false);
-      else if(it.k==='def'&&cur.idx.length){head=null;open(null,false);}
-      else if(!stick&&cur.idx.length&&cur.len>=max&&!cur.colon)open(head,true);
-      cur.idx.push(i);cur.len+=it.n||0;cur.colon=!!it.colon;}
-    return cards.filter(function(c){return c.idx.length;}).map(function(c){return {head:c.head,cont:c.cont,idx:c.idx};});},
-  /* the core cards' small headings */
-  titles:function(cards){var k=0;return cards.map(function(c){k++;return c.head?c.head+(c.cont?' · המשך':''):'מה חייבים לדעת · '+k;});},
+  isApp:function(r){return !!r&&(r.v==='board'||r.v==='chapter'||r.v==='worksheet');},
+  hashOf:function(r){return r.v==='board'?'#board':r.v==='chapter'?'#chapter/'+r.t:r.v==='worksheet'?'#worksheet/'+r.t:'';},
   daysLeft:function(now,exam){var a=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),b=Date.UTC(exam[0],exam[1],exam[2]);return Math.round((b-a)/864e5);},
-  daysText:function(d){return d===2?'יומיים למבחן':d>1?d+' ימים למבחן':d===1?'מחר המבחן':d===0?'המבחן היום. בהצלחה!':'המבחן היה ב־27.12';},
-  /* ring percent: half from the cards, half from the practice questions */
-  pct:function(seen,total,learned,done,qs){var a=learned?1:total?Math.min(1,seen/total):0,b=qs?Math.min(1,done/qs):0;return Math.round(50*a+50*b);},
-  /* end of practice: score, and the mastered offer (>= 80% of the exam-level questions right) */
-  score:function(ids,g,lv){var r={ok:0,n:ids.length,eOk:0,eN:0,wrong:[]};
-    ids.forEach(function(id){var x=g[id];if(x==='ok')r.ok++;else r.wrong.push(id);if(lv[id]==='2'){r.eN++;if(x==='ok')r.eOk++;}});
+  daysText:function(d){return d===2?'יומיים עד המבחן':d>1?d+' ימים עד המבחן':d===1?'מחר המבחן':d===0?'המבחן היום. בהצלחה!':'המבחן היה ב־27.12';},
+  dateKey:function(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());},
+  /* a plan day: done (its checkbox), today, missed (past and not done) or upcoming */
+  dayState:function(key,today,done){return done?'done':key===today?'today':key<today?'missed':'upcoming';},
+  /* a plan row -> concrete tasks. r: {kind, topics:[{id,num,title}], learn:{text,links}, prac:{text,links}} */
+  tasks:function(r){var T=[],tp=r&&r.topics||[];if(!r)return T;
+    if(r.kind==='learn'&&tp.length){
+      tp.forEach(function(t){T.push({k:'read',label:'לקרוא את הפרק: '+t.num+' · '+t.title,acts:[{href:'#chapter/'+t.id,text:'לפרק',sr:t.num}]});});
+      if(tp.length<=2)tp.forEach(function(t){T.push({k:'ws',label:'דף עבודה: '+t.num+' · '+t.title,acts:[{href:'#worksheet/'+t.id,text:'לדף העבודה',sr:t.num}]});});
+      else T.push({k:'ws',label:'דפי עבודה: '+tp.map(function(t){return t.num;}).join(' · '),acts:tp.map(function(t){return {href:'#worksheet/'+t.id,text:t.num,sr:'דף עבודה'};})});
+      return T;}
+    [r.learn,r.prac].forEach(function(c){if(!c||!c.text)return;
+      var acts=(c.links||[]).map(function(l){return {href:/^#t-/.test(l.href)?'#chapter/'+l.href.slice(1):l.href,text:l.text};});
+      if(/שטעיתם/.test(c.text))acts.push({href:'#worksheet/mix',text:'דף הטעויות שלי'});
+      T.push({k:r.kind,label:c.text,acts:acts});});
+    return T;},
+  /* a worksheet's footer: how many marked, right, wrong, to review; and the mastered offer (>= 80% of exam-level right) */
+  summary:function(ids,marks,lv){var r={n:ids.length,marked:0,ok:0,bad:0,r:0,eN:0,eOk:0};
+    ids.forEach(function(id){var e=marks[id]||{};if(e.s||e.r)r.marked++;if(e.s==='ok')r.ok++;if(e.s==='bad')r.bad++;if(e.r)r.r++;if(lv[id]==='2'){r.eN++;if(e.s==='ok')r.eOk++;}});
     r.offer=r.eN>0&&r.eOk/r.eN>=0.8;return r;},
-  /* questions for the mixed review: marked wrong or to-review, in page order */
+  sumText:function(r){return 'סימנתם '+r.marked+' מתוך '+r.n+' · ✓ '+r.ok+' · ✗ '+r.bad+(r.r?' · ↻ '+r.r:'');},
+  /* one click on a self-mark: ✓ and ✗ exclude each other, ↻ is independent (as in the tracker) */
+  toggle:function(e,which){var x={s:e&&e.s,r:e&&e.r?1:0};if(which==='r')x.r=x.r?0:1;else x.s=x.s===which?undefined:which;return x;},
+  /* scrollspy: the last section whose top is above the reading line */
+  spy:function(tops,line){var k=0;for(var i=0;i<tops.length;i++){if(tops[i]<=line)k=i;}return tops.length?k:-1;},
   mix:function(marks,order){return order.filter(function(id){var e=marks[id];return e&&(e.s==='bad'||e.r);});},
   fmtNum:function(n,one,many){return n===1?one:n+' '+many;}
 };
@@ -7059,7 +6992,8 @@ var P=window.PrepTools;if(!P||!P.register)return;
 var html=document.documentElement,app=document.getElementById('learn-app');if(!app)return;
 var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
 var byId=function(id){try{return id?document.getElementById(id):null;}catch(e){return null;}};
-var EXAM=[2026,11,27],RK='tool:learn:route',LK='tool:learn:topic',TK='tool:learn:t',MK='tool:mistakes:v1';
+var EXAM=[2026,11,27],RK='tool:learn:route',RDK='tool:learn:read',WSK='tool:learn:ws',DK='tool:learn:days',MK='tool:mistakes:v1';
+var AS=/*ASSETS:BEGIN*/{"t-ppf":{"story":{"src":"img/s1-workers.webp","srcset":"","w":960,"h":645,"alt":"שני עובדים תופרים בגדים ושלושה עובדים מגדלים ירקות","title":"5 עובדים: לבוש ומזון","quote":"5 עובדים: חלק תופרים לבוש (X), חלק מגדלים מזון (Y). כל חלוקה אחרת של העובדים היא נקודה אחרת על העקומה.\nכמו בחיים 5 בני משפחה מכינים ארוחת שישי: סלטים או עוגות. אם אח אחד שוכב על הספה עם הטלפון, זה בזבוז (בתוך העקומה).","href":"../shiur1/#t4"},"video":{"src":"../shiur1-q5/vid/q6_solution.mp4","poster":"../shiur1-q5/img/q6_poster.webp","vtt":"","w":1280,"h":720,"title":"צפו קודם: הפתרון של שאלה 6 בסרטון (הקיבוץ)","href":"../shiur1-q5/#q6video","seg":"","silent":false},"more":[{"title":"תרגיל 1, שאלות 2–4: אמריקאיות על העקומה","href":"../shiur1/#q2","lesson":"שיעור 1"},{"title":"תרגיל 2 · שאלה 1 נכון/לא נכון","href":"../shiur1-q5/#ex2q1","lesson":"תרגילים 1 ו־2"},{"title":"תרגיל 2 · שאלה 5 נקודה A בתוך העקומה","href":"../shiur1-q5/#ex2q5","lesson":"תרגילים 1 ו־2"},{"title":"המבחן לדוגמה, שאלה 1: ייצור לא יעיל שהופך ליעיל","href":"../exam/#sq1","lesson":"מדריך המבחן"}]},"t-problem":{"story":{"src":"img/s1-wallet.webp","srcset":"","w":960,"h":645,"alt":"סטודנט עם ארנק כמעט ריק מול שלוש אפשרויות: סרט, בית קפה ולימודים","title":"ערב חמישי ו־100 ש״ח","quote":"מעט כסף ושלוש אפשרויות. אי אפשר הכול, אז בוחרים. זו כלכלה.\nכמו בחיים יש לך ערב חמישי אחד ו-100 ש״ח: לצאת, ללכת לסרט, או ללמוד? אי אפשר הכול, אז בוחרים.","href":"../shiur1/#t2"},"more":[]},"t-oc":{"story":{"src":"../shiur1-q5/img/bakery.webp","srcset":"","w":1400,"h":554,"alt":"מאפייה קטנה: בצד אחד אופים מכינים עוגות, בצד השני אופים מכינים לחם, ובאמצע תנור עוגות חדש ונוצץ","title":"המאפייה ותנור העוגות החדש","quote":"מאפייה אחת, שני מוצרים: עוגות ולחם. ובאמצע: תנור עוגות חדש.\n👩‍🍳 במאפייה עובדים 100 אופים. כל אופה מכין כל יום רק דבר אחד: עוגות או לחם.","href":"../shiur1-q5/#ex2q7"},"video":{"src":"../shiur1-q5/vid/q7_solution.mp4","poster":"../shiur1-q5/img/q7_poster.webp","vtt":"","w":1280,"h":720,"title":"צפו קודם: שאלה 7 בסרטון (המאפייה)","href":"../shiur1-q5/#q7video","seg":"","silent":false},"more":[{"title":"תרגיל 1, שאלה 1: מכונות וחיטה, שלוש עלויות","href":"../shiur1/#q1","lesson":"שיעור 1"},{"title":"שאלה 5 · כמה מכוניות \"עולה\" טרקטור","href":"../shiur1-q5/#s2","lesson":"תרגילים 1 ו־2"},{"title":"תרגיל 2 · שאלה 7 שיפור של 10% ב־X (המאפייה)","href":"../shiur1-q5/#ex2q7","lesson":"תרגילים 1 ו־2"},{"title":"מחברת תרגיל 2: שאלה 7","href":"../shiur1-q5/notebook2.html#n7","lesson":"תרגילים 1 ו־2"}]},"t-comp":{"story":{"src":"../shiur1-q5/img/kibbutz.webp","srcset":"","w":1200,"h":796,"alt":"קיבוץ עם חמש חלקות שונות, בחלקן חיטה ובחלקן ירקות. חקלאי עם לוח כתיבה מחליט איזו חלקה להעביר לירקות","title":"הקיבוץ וחמש החלקות","quote":"לקיבוץ יש 5 חלקות אדמה. כל חלקה יכולה לגדל ירקות או חיטה, אבל לא את שניהם. כל חלקה טובה במשהו אחר, כי לכל אחת אדמה אחרת.\nחמש חלקות, חמש אדמות שונות. השאלה: אם רוצים יותר ירקות, את איזו חלקה מעבירים קודם?","href":"../shiur1-q5/#q6story"},"video":{"src":"../shiur1-q5/vid/q6_solution.mp4","poster":"../shiur1-q5/img/q6_poster.webp","vtt":"","w":1280,"h":720,"title":"צפו קודם: הפתרון של שאלה 6 בסרטון (הקיבוץ)","href":"../shiur1-q5/#q6video","seg":"","silent":false},"more":[{"title":"תרגיל 1, שאלה 6: הקיבוץ (בדף השיעור)","href":"../shiur1/#q6","lesson":"שיעור 1"},{"title":"שאלה 6 · יתרון מוחלט מול יתרון יחסי","href":"../shiur1-q5/#q6s5","lesson":"תרגילים 1 ו־2"},{"title":"שאלה 6 · התשובה המלאה כמו שמגישים","href":"../shiur1-q5/#q6exam","lesson":"תרגילים 1 ו־2"},{"title":"שאלה תאומה: קיבוץ עם 4 חלקות (בודק אוטומטי)","href":"../shiur1-q5/#q6prac","lesson":"תרגילים 1 ו־2"}]},"t-abs":{"story":{"src":"img/s1-lawyer.webp","srcset":"","w":960,"h":645,"alt":"עורך דין עם לקוחה, ומאחור מזכירה מקלידה","title":"עורך הדין והמזכירה","quote":"עורך הדין עובד עם הלקוחה, והמזכירה מקלידה. כל אחד עושה את מה שהכי \"זול\" לו.\nעורך דין מקליד יותר מהר מהמזכירה שלו. יש לו יתרון מוחלט גם בעריכת דין וגם בהקלדה.","href":"../shiur1/#t8"},"video":{"src":"../shiur1-q5/vid/q6_solution.mp4","poster":"../shiur1-q5/img/q6_poster.webp","vtt":"","w":1280,"h":720,"title":"צפו קודם: הפתרון של שאלה 6 בסרטון (הקיבוץ)","href":"../shiur1-q5/#q6video","seg":"","silent":false},"more":[{"title":"שאלה 6 · יתרון מוחלט מול יתרון יחסי","href":"../shiur1-q5/#q6s5","lesson":"תרגילים 1 ו־2"},{"title":"ארגז כלים: יתרון יחסי ועקומה משותפת (דנה ויואב)","href":"../exam/#comp","lesson":"מדריך המבחן"},{"title":"טענות: יתרון יחסי","href":"../exam/#tf-comp-1","lesson":"מדריך המבחן"}]},"t-constraints":{"story":{"src":"../shiur1-q5/img/factory.webp","srcset":"","w":1200,"h":796,"alt":"מפעל עם שלוש קופסאות: עובדים, מכונות ומקום. קופסת המקום כמעט ריקה ונדלקת בה נורת אזהרה","title":"המפעל ושלוש הקופסאות","quote":"יש מפעל שבונה שני דברים: מכוניות (נקרא להן X) וטרקטורים (Y). כדי לבנות, המפעל לוקח משלוש \"קופסאות\":\nשלוש קופסאות, פס ייצור אחד. ברגע שאחת מהן מתרוקנת, הפס עוצר.\nהכלל היחיד הקופסה שנגמרת ראשונה היא \"הבוס\".","href":"../shiur1-q5/#story"},"more":[{"title":"שאלה 5 · כמה מכוניות \"עולה\" טרקטור","href":"../shiur1-q5/#s2","lesson":"תרגילים 1 ו־2"},{"title":"שאלה 5 · מוסיפים מקום (100 מ״ר) + מחוון","href":"../shiur1-q5/#s3","lesson":"תרגילים 1 ו־2"},{"title":"שאלה 5 · שאלות המשך של המרצה","href":"../shiur1-q5/#beyond","lesson":"תרגילים 1 ו־2"},{"title":"שאלה תאומה: המפעל קנה מכונות (בודק אוטומטי)","href":"../shiur1-q5/#practice","lesson":"תרגילים 1 ו־2"}]},"t-growth":{"story":{"src":"../shiur1-q5/img/bakery.webp","srcset":"","w":1400,"h":554,"alt":"מאפייה קטנה: בצד אחד אופים מכינים עוגות, בצד השני אופים מכינים לחם, ובאמצע תנור עוגות חדש ונוצץ","title":"המאפייה ותנור העוגות החדש","quote":"מאפייה אחת, שני מוצרים: עוגות ולחם. ובאמצע: תנור עוגות חדש.\n👩‍🍳 במאפייה עובדים 100 אופים. כל אופה מכין כל יום רק דבר אחד: עוגות או לחם.","href":"../shiur1-q5/#ex2q7"},"video":{"src":"../shiur1-q5/vid/q7_solution.mp4","poster":"../shiur1-q5/img/q7_poster.webp","vtt":"","w":1280,"h":720,"title":"צפו קודם: שאלה 7 בסרטון (המאפייה)","href":"../shiur1-q5/#q7video","seg":"","silent":false},"more":[{"title":"תרגיל 2 · 5 כללים ומפת התזוזות","href":"../shiur1-q5/#ex2intro","lesson":"תרגילים 1 ו־2"},{"title":"תרגיל 2 · שאלה 2 שיפור בייצור הצבאי","href":"../shiur1-q5/#ex2q2","lesson":"תרגילים 1 ו־2"},{"title":"תרגיל 2 · שאלה 3 שיפור ב־X, ו־Y גדל","href":"../shiur1-q5/#ex2q3","lesson":"תרגילים 1 ו־2"},{"title":"תרגיל 2 · שאלה 4 נסיגה ב־X ושיפור ב־Y","href":"../shiur1-q5/#ex2q4","lesson":"תרגילים 1 ו־2"}]},"t-consumption":{"gap":{"src":"img/gap-consumption.webp","w":960,"h":640},"more":[{"title":"המבחן לדוגמה, שאלה 2 סעיף 4: מענק 2 יחידות מזון","href":"../exam/#sq2d","lesson":"מדריך המבחן"},{"title":"42 טענות נכון/לא נכון: עקומת התמורה","href":"../exam/#tf-ppf-1","lesson":"מדריך המבחן"},{"title":"מבחן תרגול, שאלה 2: מחשבים וחיטה","href":"../exam/#mq2","lesson":"מדריך המבחן"}]},"t-grants":{"gap":{"src":"img/gap-grants.webp","w":960,"h":640},"more":[{"title":"המבחן לדוגמה, שאלה 2 סעיף 4: מענק 2 יחידות מזון","href":"../exam/#sq2d","lesson":"מדריך המבחן"},{"title":"42 טענות נכון/לא נכון: עקומת התמורה","href":"../exam/#tf-ppf-1","lesson":"מדריך המבחן"},{"title":"מבחן תרגול, שאלה 2: מחשבים וחיטה","href":"../exam/#mq2","lesson":"מדריך המבחן"},{"title":"בדקו את עצמכם · שיעור 3","href":"../notes/#d3-quiz","lesson":"המחברת"}]},"t-demand":{"story":{"src":"../img/axes-640.webp","srcset":"../img/axes-640.webp 640w, ../img/axes-1200.webp 1200w","w":640,"h":425,"alt":"גרף כמו פינה: על הקו העומד תגית מחיר מטפסת למעלה, ועל הקו השוכב שורה של שקיות שהולכת ומתארכת.","title":"הציר העומד והציר השוכב","quote":"הציר העומד הוא המחיר P (מהמילה Price): למעלה = יקר יותר. הציר השוכב הוא הכמות Q (מהמילה Quantity): ימינה = יותר כוסות.\nכל נקודה על הקו עונה על שאלה אחת: ״במחיר הזה, כמה כוסות יקנו?״ בכלכלה קוראים לקו הזה עקומת ביקוש, גם כשהוא ישר לגמרי.","href":"../demand/#p1"},"video":{"src":"../vid/water.mp4","poster":"../img/water-640.webp","vtt":"","w":640,"h":362,"title":"המטייל במדבר: הבקבוק הראשון שווה הון","href":"../demand/#mu","seg":"","silent":true},"more":[{"title":"תרגיל 3 · שאלה 1: ביקוש לבשר בקר","href":"../demand/ex3.html#a1","lesson":"ביקוש וגמישות"},{"title":"תרגיל 3 · שאלה 2: גרביים","href":"../demand/ex3.html#a2","lesson":"ביקוש וגמישות"},{"title":"ארגז כלים: ביקוש","href":"../exam/#demand","lesson":"מדריך המבחן"}]},"t-shifts":{"story":{"src":"../demand/img/cafe-shifts-640.webp","srcset":"../demand/img/cafe-shifts-640.webp 640w, ../demand/img/cafe-shifts-1200.webp 1200w","w":640,"h":362,"alt":"ארבע תמונות קטנות מבית הקפה: סטודנט מקבל תלוש משכורת, דוכן תה חדש נפתח ממול, הבריסטה מציגה מאפים בוויטרינה, וקבוצה גדולה של סטודנטים חדשים מגיעה.","title":"ארבעה דברים שמזיזים את הקו של נועה","quote":"ארבעה דברים שמזיזים את הקו של נועה, בלי לגעת במחיר הקפה: משכורת חדשה (הכנסה), דוכן תה ממול (מוצר תחליפי), מאפים ליד הקפה (מוצר משלים), ועוד סטודנטים בקמפוס (יותר קונים, בפרק ה׳).","href":"../demand/#p2"},"more":[{"title":"שאלה 15: מהנוסחה אל העקומה","href":"../demand/#q15","lesson":"ביקוש וגמישות"},{"title":"תרגיל 3 · שאלה 1: ביקוש לבשר בקר","href":"../demand/ex3.html#a1","lesson":"ביקוש וגמישות"},{"title":"תרגיל 3 · אמריקאית 2: הצנון","href":"../demand/ex3.html#c2","lesson":"ביקוש וגמישות"},{"title":"ארגז כלים: ביקוש","href":"../exam/#demand","lesson":"מדריך המבחן"}]},"t-income":{"story":{"src":"../img/income-640.webp","srcset":"../img/income-640.webp 640w, ../img/income-1200.webp 1200w","w":640,"h":425,"alt":"אישה מקבלת העלאה במשכורת ויוצאת מהחנות עם עגלה מלאה.","title":"מלגה: ההכנסה עלתה","quote":"הסטודנטים קיבלו מלגה, וההכנסה עלתה. באותו מחיר, 10 ₪, קונים עכשיו אצל נועה 120 כוסות במקום 100. הקו זז ימינה.\nשלוש דוגמאות נורמלי: הקפה של נועה, ורוב המוצרים. נחות: משה שותה קפה מהמכונה האוטומטית בפקולטה.","href":"../demand/#income"},"more":[{"title":"שאלות 1, 3, 5: גיפן, נחות, סיגריות","href":"../demand/#q1","lesson":"ביקוש וגמישות"},{"title":"שאלה 6: סימנים בפונקציית הביקוש","href":"../demand/#q6","lesson":"ביקוש וגמישות"},{"title":"תרגיל 3 · שאלה 1: ביקוש לבשר בקר","href":"../demand/ex3.html#a1","lesson":"ביקוש וגמישות"},{"title":"תרגיל 3 · שאלה 2: גרביים","href":"../demand/ex3.html#a2","lesson":"ביקוש וגמישות"}]},"t-cross":{"story":{"src":"../img/substitutes-640.webp","srcset":"../img/substitutes-640.webp 640w, ../img/substitutes-1200.webp 1200w","w":640,"h":425,"alt":"נדנדה בין כוס תה לכוס קפה: צד התה עלה, וצד הקפה ירד ומלא.","title":"נדנדת תה וקפה: תחליפיים","quote":"תחליפיים (substitutes): אחד במקום השני. התה התייקר, אנשים שותים פחות תה ועוברים לקפה. הקו של הקפה זז ימינה.","href":"../demand/#related"},"more":[{"title":"שאלה 6: סימנים בפונקציית הביקוש","href":"../demand/#q6","lesson":"ביקוש וגמישות"},{"title":"תרגיל 3 · שאלה 1: ביקוש לבשר בקר","href":"../demand/ex3.html#a1","lesson":"ביקוש וגמישות"},{"title":"תרגיל 3 · שאלה 3: נכון/לא נכון על משלימים","href":"../demand/ex3.html#a3","lesson":"ביקוש וגמישות"},{"title":"טענות: ביקוש","href":"../exam/#tf-dem-1","lesson":"מדריך המבחן"}]},"t-elasticity":{"story":{"src":"../img/insulin-640.webp","srcset":"../img/insulin-640.webp 640w, ../img/insulin-1200.webp 1200w","w":640,"h":425,"alt":"בית מרקחת: שלט המחיר של האינסולין קפץ, והלקוח קונה בדיוק אותה כמות.","title":"אינסולין: הכמות לא זזה","quote":"אינסולין. חולה סוכרת צריך 5 מנות. במחיר 100, 300 או 400 ₪ הוא קונה 5.","href":"../demand/#extZero"},"video":{"src":"../vid/elastic.mp4","poster":"../img/elastic-640.webp","vtt":"","w":640,"h":425,"title":"גומייה מול מוט פלדה: גמיש מול קשיח","href":"../demand/#p3","seg":"","silent":true},"more":[{"title":"ארגז כלים: גמישות ופדיון (Q = 120 − 4P)","href":"../exam/#elast","lesson":"מדריך המבחן"},{"title":"טענות: גמישות ופדיון","href":"../exam/#tf-el-1","lesson":"מדריך המבחן"}]},"t-spending":{"story":{"src":"../img/revenue-640.webp","srcset":"../img/revenue-640.webp 640w, ../img/revenue-1200.webp 1200w","w":640,"h":425,"alt":"מלבן שבנוי ממטבעות: הרוחב שלו הוא כמות הלקוחות, והגובה הוא המחיר.","title":"מלבן של מטבעות: הפדיון","quote":"בגרף, הפדיון הוא שטח המלבן מתחת לנקודה: הגובה הוא המחיר, והרוחב הוא הכמות.\nפדיון (Total Revenue, מסמנים TR) הוא כל הכסף שנכנס לקופה של נועה: TR = P · Q. במחיר 10 ₪ ו־100 כוסות: TR = 10 · 100 = 1,000 ₪.","href":"../demand/#p5"},"more":[{"title":"ארגז כלים: גמישות ופדיון (Q = 120 − 4P)","href":"../exam/#elast","lesson":"מדריך המבחן"},{"title":"טענות: גמישות ופדיון","href":"../exam/#tf-el-1","lesson":"מדריך המבחן"}]},"t-aggregate":{"story":{"src":"../img/market-640.webp","srcset":"../img/market-640.webp 640w, ../img/market-1200.webp 1200w","w":640,"h":425,"alt":"שלושה חברים, וכדורי הגלידה של כולם נערמים לערימה אחת גדולה.","title":"כדורי גלידה בערימה אחת: מחברים כמויות","quote":"כל אחד קונה כמות משלו, באותו מחיר. בשוק מחברים את הכמויות.\nעד עכשיו דיברנו על הקו של בית הקפה כולו. ביקוש מצרפי (במחברת גם: ביקוש שוקי) = בכל מחיר, כמה כל הקונים ביחד רוצים.","href":"../demand/#p6"},"more":[{"title":"שאלות 23–25: ביקוש מצרפי","href":"../demand/#q23","lesson":"ביקוש וגמישות"},{"title":"תרגיל 3 · ביקוש מצרפי שאלה 1: טיסות, פרטיים וועדים","href":"../demand/ex3.html#b1","lesson":"ביקוש וגמישות"},{"title":"תרגיל 3 · ביקוש מצרפי שאלה 3: מזגנים","href":"../demand/ex3.html#b3","lesson":"ביקוש וגמישות"},{"title":"מחברת: תרגיל 3 ביקוש מצרפי שאלה 1","href":"../demand/ex3-b1-notebook.html#sa","lesson":"ביקוש וגמישות"}]},"t-production":{"story":{"src":"../shiur5-production/img/timeline.webp","srcset":"","w":1600,"h":904,"alt":"ציר זמן: עובדים מתחלפים כל יום, מכונות כל שנתיים, ומבנה המפעל רק כל 20 שנה.","title":"ציר הזמן: עובדים, מכונות, מבנה","quote":"טווח קצר הוא תקופה שבה לפחות גורם ייצור אחד קבוע: מוסיפים עובדים, אבל המטבח נשאר אותו מטבח. טווח ארוך הוא תקופה ארוכה מספיק כדי לשנות הכול, גם את המבנה.\nעובדים אפשר להחליף כל יום, מכונות כל שנתיים, ואת המבנה רק כל 20 שנה. לכן כאן כל תקופה קצרה מ־20 שנה היא טווח קצר.","href":"../shiur5-production/#run"},"video":{"src":"../shiur5-production/vid/p5s.mp4#t=0,120","poster":"../shiur5-production/vid/p5s_poster.webp","vtt":"../shiur5-production/vid/p5s.he.vtt","w":1280,"h":720,"title":"צפו קודם: כל שיעור פונקציית הייצור בסרטון","href":"../shiur5-production/#video","seg":"0:00-2:00","silent":false},"more":[{"title":"25 שאלות מבחן בפונקציית הייצור","href":"../shiur5-production/#exam","lesson":"פונקציית הייצור"},{"title":"11 מלכודות (פונקציית ייצור)","href":"../shiur5-production/#traps","lesson":"פונקציית הייצור"},{"title":"ארגז כלים: פונקציית הייצור","href":"../exam/#prod","lesson":"מדריך המבחן"},{"title":"טענות: פונקציית הייצור","href":"../exam/#tf-prod-1","lesson":"מדריך המבחן"}]},"t-allocation":{"story":{"src":"../shiur5-production/img/fields.webp","srcset":"","w":1600,"h":904,"alt":"חקלאי מחליט לאן לשלוח ארבעה עובדים: לשדה ירוק וגדול או לשדה חולי.","title":"שני שדות וארבעה עובדים","quote":"שני שדות (קבועים) ו־4 עובדים (משתנים). לאן לשלוח כל אחד?","href":"../shiur5-production/#fields"},"video":{"src":"../shiur5-production/vid/p5s.mp4#t=120,191","poster":"../shiur5-production/vid/p5s_poster.webp","vtt":"../shiur5-production/vid/p5s.he.vtt","w":1280,"h":720,"title":"צפו קודם: כל שיעור פונקציית הייצור בסרטון","href":"../shiur5-production/#video","seg":"2:00-3:11","silent":false},"more":[{"title":"25 שאלות מבחן בפונקציית הייצור","href":"../shiur5-production/#exam","lesson":"פונקציית הייצור"},{"title":"שאלות 21–23: הקצאה","href":"../shiur5-production/#s21","lesson":"פונקציית הייצור"},{"title":"11 מלכודות (פונקציית ייצור)","href":"../shiur5-production/#traps","lesson":"פונקציית הייצור"}]},"t-costs":{"story":{"src":"../shiur8-costs/img/fixedvar-640.webp","srcset":"../shiur8-costs/img/fixedvar-640.webp 640w, ../shiur8-costs/img/fixedvar-1200.webp 1200w","w":640,"h":362,"alt":"משמאל: אולם עם ציוד כבד ותעודת חוזה שכירות על הקיר. מימין: עובדים בסרבלים נכנסים בדלת, וארגזים של חומרי גלם נפרקים ממשאית.","title":"קבוע מול משתנה","quote":"FC, עלות קבועה: תשלום על גורם ייצור שאי אפשר לשנות מהר, בדרך כלל ההון. התשלום קבוע בחוזה, למשל חוזה שכירות לשנה.\nבגרף: FC היא קו אופקי. TC(0) = FC, ולכן FC קובעת איפה TC מתחילה.","href":"../shiur8-costs/#fixvarMore"},"video":{"src":"../shiur8-costs/vid/p8.mp4#t=0,101","poster":"../shiur8-costs/vid/p8_poster.webp","vtt":"../shiur8-costs/vid/p8.he.vtt","w":1280,"h":720,"title":"סרטון: דוגמת הקסדות מהמצגת","href":"../shiur8-costs/#video","seg":"0:00-1:41","silent":false},"more":[{"title":"שאלה 18: השלימו את שורת 5 העובדים","href":"../shiur8-costs/#s23","lesson":"שיעור 8 · עלויות"},{"title":"13 מלכודות (עלויות)","href":"../shiur8-costs/#traps","lesson":"שיעור 8 · עלויות"},{"title":"שאלה 20: רווח חשבונאי מול כלכלי","href":"../shiur8-costs/#s27","lesson":"שיעור 8 · עלויות"}]},"t-shutdown":{"story":{"src":"../shiur8-costs/img/shutdown-640.webp","srcset":"../shiur8-costs/img/shutdown-640.webp 640w, ../shiur8-costs/img/shutdown-1200.webp 1200w","w":640,"h":362,"alt":"עסק בלילה: השער נעול, האורות כבויים, והבעלים עומד בחוץ וחושב.","title":"העסק נסגר בלילה","quote":"בט״ק סוגרים רק כשהמחיר לא מכסה אפילו את העלות המשתנה הממוצעת.\nעוד מהעולם: בארות נפט. באביב 2020 מחיר הנפט צנח, וחברות נפט בארה״ב סגרו זמנית חלק מהבארות.","href":"../shiur8-costs/#whetherMore"},"video":{"src":"../shiur8-costs/vid/p8.mp4#t=101,127","poster":"../shiur8-costs/vid/p8_poster.webp","vtt":"../shiur8-costs/vid/p8.he.vtt","w":1280,"h":720,"title":"סרטון: דוגמת הקסדות מהמצגת","href":"../shiur8-costs/#video","seg":"1:41-2:07","silent":false},"more":[{"title":"שאלה 19: מחיר הסגירה ומחיר האיזון","href":"../shiur8-costs/#q21w","lesson":"שיעור 8 · עלויות"},{"title":"שאלה 21: ארוחה ב־8 ₪","href":"../shiur8-costs/#q11","lesson":"שיעור 8 · עלויות"},{"title":"13 מלכודות (עלויות)","href":"../shiur8-costs/#traps","lesson":"שיעור 8 · עלויות"}]},"t-breakeven":{"story":{"src":"../shiur8-costs/img/breakeven-640.webp","srcset":"../shiur8-costs/img/breakeven-640.webp 640w, ../shiur8-costs/img/breakeven-1200.webp 1200w","w":640,"h":362,"alt":"בעל עסק רוכן מעל מאזניים מאוזנים: בכף אחת מטבעות ושטרות, ובכף השנייה מבנה קטן, עובד וחומרי גלם.","title":"מאזניים מאוזנים: נקודת האיזון","quote":"נקודת האיזון: הפדיון שווה בדיוק לכל העלויות. רווח 0.","href":"../shiur8-costs/#whetherMore"},"more":[{"title":"שאלה 19: מחיר הסגירה ומחיר האיזון","href":"../shiur8-costs/#q21w","lesson":"שיעור 8 · עלויות"},{"title":"שאלה 21: ארוחה ב־8 ₪","href":"../shiur8-costs/#q11","lesson":"שיעור 8 · עלויות"},{"title":"13 מלכודות (עלויות)","href":"../shiur8-costs/#traps","lesson":"שיעור 8 · עלויות"}]}}/*ASSETS:END*/;
 var lesson=null,sheet=$('#la-sheet',app),live=$('#la-live',app),on=false,cur=null,booted=false;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function txt(el){if(!el)return '';var c=el.cloneNode(true);$$('.sr,.tn,.lvl,.ext,.mk-row',c).forEach(function(x){x.remove();});return c.textContent.replace(/\s+/g,' ').trim();}
@@ -7068,9 +7002,10 @@ function cut(s,n){return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s
 function art(name,w,h,cls){return '<img class="la-art '+(cls||'')+'" src="img/learn-'+name+'.webp" alt="" width="'+w+'" height="'+h+'" decoding="async" '+
   (name==='hero'?'fetchpriority="low"':'loading="lazy"')+' onerror="this.hidden=true">';}
 function say(m){live.textContent='';setTimeout(function(){live.textContent=m;},60);}
-function reduce(){return html.hasAttribute('data-dsp-motion')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);}
+function jget(k){var v=P.store.getJSON(k,{});return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}
+function jset(k,sub,val){var v=jget(k);v[sub]=val;P.store.setJSON(k,v);}
 
-/* ---------- the page's topics and units (cheap: read once) ---------- */
+/* ---------- the page's topics, units and plan (read once) ---------- */
 var TOP=null;
 function topics(){if(TOP)return TOP;TOP=$$('section.topic[id^="t-"]').map(function(s,i){var h=$('h2',s),tn=h&&$('.tn',h);
     var num=tn?tn.textContent.replace(/\D/g,''):String(i+1);
@@ -7085,340 +7020,235 @@ function isMastered(id){var b=master(id);return !!(b&&b.checked);}
 function setMastered(id,v){var b=master(id);if(!b||b.checked===v)return;b.checked=v;b.dispatchEvent(new Event('change',{bubbles:true}));}
 function narrOf(t){return t&&$(':scope > .narr',t.el);}
 function narrLen(t){var n=narrOf(t),d=n&&$('.narr-d',n);return d?d.textContent.replace(/[()\s]/g,''):'';}
+var WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+function planDays(){return $$('tr[id^="d-"]').filter(function(tr){return /^d-\d{4}-\d\d-\d\d$/.test(tr.id);}).map(function(tr){
+  var c=function(l){return $('td[data-l="'+l+'"]',tr);},links=function(td){return td?$$('a[href]',td).map(function(a){return {href:a.getAttribute('href'),text:txt(a)};}):[];};
+  var key=tr.id.slice(2),p=key.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),lc=c('מה לומדים'),pc=c('מה מתרגלים');
+  var tps=$$('a[href^="#t-"]',lc||tr).map(function(a){return topic(a.getAttribute('href').slice(1));}).filter(Boolean);
+  return {key:key,tr:tr,date:d,wd:WD[d.getDay()],dm:d.getDate()+'.'+(d.getMonth()+1),kind:tr.dataset.kind||'',type:txt(c('סוג')),time:txt(c('זמן')),day:txt(c('יום')),
+    box:$('input[data-key]',tr),topics:tps,learnTd:lc,pracTd:pc,learn:{text:txt(lc),links:links(lc).filter(function(l){return !/^#t-/.test(l.href);})},prac:{text:txt(pc),links:links(pc)}};});}
 
-/* ---------- state ---------- */
-function tState(){var s=P.store.getJSON(TK,{});return s&&typeof s==='object'&&!Array.isArray(s)?s:{};}
-function tOne(slug){var s=tState()[slug];return s&&typeof s==='object'?s:{};}
-function tSave(slug,x){var s=tState(),o=s[slug]||{};for(var k in x)o[k]=x[k];s[slug]=o;P.store.setJSON(TK,s);}
-/* the tracker (30-track); without it, the same storage key directly */
+/* ---------- state from the tracker (30-track); without it, the same storage key directly ---------- */
 function marks(){if(P.track&&P.track.all)return P.track.all();var m=P.store.getJSON(MK,{});return m&&typeof m==='object'?m:{};}
 function mark(id,x){if(P.track&&P.track.set){P.track.set(id,x);return;}var m=marks(),e=m[id]||{};for(var k in x)e[k]=x[k];
-  if(!e.s)delete e.s;if(!e.r)delete e.r;e.t=Date.now();m[id]=e;P.store.setJSON(MK,m);P.emit('track:changed',{id:id,state:e});}
+  if(!e.s)delete e.s;if(!e.r)delete e.r;e.t=Date.now();if(e.s||e.r||e.n)m[id]=e;else delete m[id];P.store.setJSON(MK,m);P.emit('track:changed',{id:id,state:e});}
 function qOrder(){return P.track&&P.track.index?P.track.index().map(function(x){return x.id;}):$$('.q[id]').map(function(q){return q.id;});}
 function mixList(){return core.mix(marks(),qOrder()).filter(function(id){var q=byId(id);return q&&q.matches('.q');});}
 
 /* ---------- clones without ids ---------- */
-var DROP='.mk-row,nav.src,.solctl,.gl-pop,.narr,script';
+var DROP='.mk-row,nav.src,.solctl,.gl-pop,.narr,script,.parts-ctl';
 function clean(n){if(n.nodeType!==1)return n;$$(DROP,n).forEach(function(x){x.remove();});
   [n].concat($$('*',n)).forEach(function(x){['id','aria-labelledby','aria-describedby','aria-controls','for','data-master','data-key','name','autofocus'].forEach(function(a){x.removeAttribute(a);});
     if(x.matches('button.gl-t'))x.setAttribute('aria-expanded','false');});
   return n;}
 function cl(el){return clean(el.cloneNode(true));}
-function kind(el){var t=el.tagName.toLowerCase(),c=el.classList;
-  if(t==='h3'||t==='h4')return t;if(t==='svg')return 'svg';
-  if(t==='p'){if(c.contains('def'))return 'def';if(c.contains('tip'))return 'tip';if(c.contains('warn'))return 'warn';return 'p';}
-  if(t==='ul'||t==='ol')return 'list';if(c.contains('tscroll')||t==='table')return 'table';return 'other';}
-function items(els){return els.map(function(el){var s=el.textContent.replace(/\s+/g,' ').trim();return {k:kind(el),n:s.length,h:kind(el)==='h4'?txt(el):'',colon:/:$/.test(s)};});}
-/* the deck of one topic: [{type, kick, head, nodes, ...}] */
-var DECK={};
-function deck(t){var core0=$('div.core',t.el),w=$('.worked',t.el),sig=(core0&&core0.dataset.gl?'g':'')+(w&&$('.pc-try',w)?'p':''),d=DECK[t.id];
-  if(d&&d.sig===sig)return d;d=DECK[t.id]={sig:sig,cards:[]};var C=d.cards;
-  var tr=$$('.traps li',t.el).filter(function(li){return !li.parentElement.closest('li');}),rc=$('.recap',t.el);
-  C.push({type:'open'});
-  if(core0){var els=[].slice.call(core0.children),its=items(els),pl=core.plan(its),hs=core.titles(pl);
-    pl.forEach(function(c,k){C.push({type:'core',head:hs[k],nodes:c.idx.map(function(i){return els[i];})});});}
-  if(w){var we=[].slice.call(w.children).filter(function(x){return x.tagName!=='H3';}),st=$(':scope > ol.steps',w),si=we.indexOf(st),ans=$(':scope > .exam-ans',w);
-    if(si<0){C.push({type:'wq',kick:'דוגמה פתורה',head:'השאלה והפתרון',nodes:we});}
-    else{C.push({type:'wq',kick:'דוגמה פתורה',head:'השאלה',nodes:we.slice(0,si)});
-      C.push({type:'steps',kick:'דוגמה פתורה',head:'הפתרון, צעד אחרי צעד',ol:st});
-      var more=we.slice(si+1).filter(function(x){return x!==ans;});
-      if(more.length){var mp=core.plan(items(more));mp.forEach(function(c){C.push({type:'wmore',kick:'דוגמה פתורה',head:'המשך הפתרון',nodes:c.idx.map(function(i){return more[i];})});});}
-      if(ans)C.push({type:'ans',kick:'דוגמה פתורה',head:'התשובה למבחן',nodes:[ans]});}}
-  tr.forEach(function(li,k){C.push({type:'trap',kick:'מלכודות',head:'מלכודת '+(k+1)+' מתוך '+tr.length,li:li});});
-  if(rc)C.push({type:'recap',kick:'סיכום',head:'בקיצור',ul:$('ul',rc)});
-  d.traps=tr.length;d.worked=!!w;return d;}
+function fixScroll(a){$$('.tscroll',a).forEach(function(x){if(x.scrollWidth>x.clientWidth+1){x.tabIndex=0;x.setAttribute('role','region');if(!x.getAttribute('aria-label'))x.setAttribute('aria-label','טבלה');}else{x.removeAttribute('tabindex');x.removeAttribute('role');}});}
 
 /* ---------- show / hide the app over the document ---------- */
 function setInert(v){if(!lesson)return;[].forEach.call(lesson.children,function(el){if(el===app||el.tagName==='DIALOG'||el.tagName==='SCRIPT'||el.id==='tfloat')return;
   if(v)el.setAttribute('inert','');else el.removeAttribute('inert');});}
 function showApp(){if(!on){on=true;app.hidden=false;html.classList.add('la-on');setInert(true);}measureDock();}
-function showDoc(){if(sheet.open)sheet.close();if(on){on=false;app.hidden=true;html.classList.remove('la-on');}setInert(false);
-  if(cur&&cur.v==='learn')stopTouch();}
+function showDoc(){if(sheet.open)sheet.close();if(on){saveScroll();on=false;app.hidden=true;html.classList.remove('la-on','la-print-app');}setInert(false);}
 function goDoc(id){var t=byId(id);if(!t)return;if(location.hash==='#'+id){showDoc();t.scrollIntoView();focusDoc(t);}else{location.hash='#'+id;}}
 function focusDoc(t){var h=t.matches('section,header,div.chcover')?($('h2,h1',t)||t):t;if(!h.hasAttribute('tabindex'))h.tabIndex=-1;try{h.focus({preventScroll:true});}catch(e){}}
 function go(h){if(location.hash===h)route();else location.hash=h;}
 
 /* ---------- router ---------- */
 function route(){var r=core.parseRoute(location.hash);
-  if(core.isApp(r)){render(r);return;}
+  if(core.isApp(r)){if(r.old){try{history.replaceState(history.state,'',location.pathname+location.search+core.hashOf(r));}catch(e){}}render(r);return;}
   if(r.v==='doc'){var t=byId(r.id);if(t){var fromApp=on&&(app.contains(document.activeElement)||document.activeElement===document.body);showDoc();if(fromApp)focusDoc(t);}}}
-function render(r){if((r.v==='learn'||r.v==='practice')&&r.t!=='mix'&&!topic(r.t))r={v:'home'};
-  if(sheet.open)sheet.close();var same=cur&&cur.v===r.v&&cur.t===r.t;cur=r;showApp();
-  $$('.la-v',app).forEach(function(v){v.hidden=true;});P.store.set(RK,core.hashOf(r));if((r.v==='learn'||r.v==='practice')&&r.t!=='mix')P.store.set(LK,core.hashOf(r));
-  if(r.v!=='learn')stopTouch();
-  if(r.v==='home')renderHome();else if(r.v==='learn')renderLearn(r.t,same);else renderPractice(r.t);
-  if(!same)app.scrollTop=0;}
+function render(r){if((r.v==='chapter'||r.v==='worksheet')&&r.t!=='mix'&&!topic(r.t))r={v:'board'};
+  if(sheet.open)sheet.close();if(on)saveScroll();cur={v:r.v,t:r.t};showApp();
+  $$('.la-v',app).forEach(function(v){v.hidden=true;});P.store.set(RK,core.hashOf(r));
+  html.classList.toggle('la-print-app',r.v!=='board');
+  if(r.v==='board')renderBoard();else if(r.v==='chapter')renderChapter(r.t);else renderWorksheet(r.t);}
+function saveScroll(){if(!cur)return;var y=app.scrollTop;
+  if(cur.v==='chapter'){var t=topic(cur.t);if(t){var o=jget(RDK)[t.slug]||{};o.y=y;o.s=SPY.k;jset(RDK,t.slug,o);}}
+  else if(cur.v==='worksheet'){var w=jget(WSK)[cur.t]||{};w.y=y;jset(WSK,cur.t,w);}}
 
-/* ---------- home: the path ---------- */
-function progress(t){var s=tOne(t.slug),qs=qsOf(t),m=marks(),done=qs.filter(function(q){var e=m[q.id];return e&&e.s;}).length;
-  var seen=s.n?Math.min(s.n,(s.m|0)+1):0,p=core.pct(seen,s.n||0,!!s.l,done,qs.length);
-  return {p:p,mastered:isMastered(t.id),started:p>0||!!s.n,qs:qs.length,done:done};}
-function lastTopic(){var r=core.parseRoute(P.store.get(LK)||'');return (r.v==='learn'||r.v==='practice')&&r.t!=='mix'&&topic(r.t)?r:null;}
-function next(){var r=lastTopic(),T=topics();
-  if(r&&!isMastered(r.t)){var tp=topic(r.t),x=P.store.getJSON(pKey(r.t),null),fin=x&&Array.isArray(x.ids)&&(x.i|0)>=x.ids.length;
-    var learned=!!tOne(tp.slug).l;
-    if(r.v==='learn'&&!learned)return {hash:core.hashOf(r),t:tp,cont:true};
-    if(!fin)return {hash:'#practice/'+tp.id,t:tp,cont:true};}   // learned it, or practising it: practise (a finished session moves on)
-  var i=r?topic(r.t).i:-1,n=T.filter(function(t,k){return k>i&&!isMastered(t.id);})[0]||T.filter(function(t){return !isMastered(t.id);})[0]||T[0];
-  return {hash:'#learn/'+n.id,t:n,cont:!!r};}
-function dayParts(s){var m=/^(.*?),\s*(.+)$/.exec(s||'');return m?{w:m[1],d:m[2]}:{w:'',d:s||''};}
-/* today's row of the plan, as a ticket: a date stub, then what to learn (topic links open their cards) */
-function todayTicket(){var row=$('tr.today');if(!row)return '';var c=function(l){return $('td[data-l="'+l+'"]',row);};
-  var learnC=c('מה לומדים'),prac=c('מה מתרגלים'),what='';
-  if(learnC&&learnC.textContent.trim()){var x=learnC.cloneNode(true);clean(x);$$('a[href^="#t-"]',x).forEach(function(a){if(topic(a.hash.slice(1)))a.setAttribute('href','#learn/'+a.hash.slice(1));});what='<b>לומדים:</b> '+x.innerHTML;}
-  else if(prac&&prac.textContent.trim())what='<b>מתרגלים:</b> '+esc(cut(txt(prac),140));
-  if(!what)return '';var meta=[txt(c('סוג')),txt(c('זמן'))].filter(Boolean).join(' · '),day=txt(c('יום')),dp=dayParts(day);
-  return '<section class="la-ticket" aria-labelledby="la-tk-h"><div class="la-stub" aria-hidden="true"><span>היום</span><b>'+esc(dp.d)+'</b><span>'+esc(dp.w)+'</span></div>'+
-    '<div class="la-tk"><h2 class="la-tk-h" id="la-tk-h">בתוכנית להיום'+(day?'<span class="sr">, '+esc(day)+'</span>':'')+'</h2><p class="la-tk-w">'+what+'</p>'+
-    (meta?'<p class="la-tk-m">'+esc(meta)+' · <a href="#'+esc(row.id)+'">לתוכנית המלאה</a></p>':'')+'</div></section>';}
-/* which unit tab is open: the one you chose, until the next topic moves to another unit */
-var UK='tool:learn:unit';
-function unitNow(nx){var s=P.store.getJSON(UK,null),us=units();
-  return s&&s.n===nx.t.unit&&us.some(function(u){return u.n===s.u;})?s.u:nx.t.unit;}
-function status(t,g){var s=tOne(t.slug),a=[];if(g.mastered)return '✓ שלטתם בנושא';
-  if(s.l)a.push('סיימתם ללמוד');else if(s.n)a.push('כרטיס '+Math.min(s.n,(s.c|0)+1)+' מתוך '+s.n);
-  if(g.done)a.push('עניתם על '+g.done+' מתוך '+g.qs+' שאלות');return a.length?a.join(' · '):'עוד לא התחלתם';}
-function rowsHTML(u,nx){return '<ol class="la-rows">'+u.list.map(function(t){var g=progress(t),isNext=t.id===nx.t.id&&!g.mastered,n=+t.num,len=narrLen(t);
-    return '<li class="la-row'+(g.mastered?' is-done':'')+(isNext?' is-next':'')+'" style="--p:'+(g.mastered?100:g.p)+'">'+
-      '<span class="la-tag" aria-hidden="true">'+esc(t.num)+'</span><div class="la-rt">'+(isNext?'<p class="la-nextlbl">הבא בתור</p>':'')+
-      '<h3 class="la-rh"><button type="button" class="la-rb" data-la-topic="'+t.id+'"><span class="sr">נושא '+n+': </span>'+esc(t.title)+'</button></h3>'+
-      '<p class="la-rs">'+esc(status(t,g))+'</p></div>'+
-      '<div class="la-ra"><a class="la-act'+(isNext?' primary':'')+'" href="#learn/'+t.id+'">ללמוד<span class="sr"> את נושא '+n+'</span></a>'+
-      '<button type="button" class="la-act" data-la-practice="'+t.id+'">לתרגל<span class="sr"> את נושא '+n+'</span></button>'+
-      (narrOf(t)?'<button type="button" class="la-ib la-ibs" data-la-listen="'+t.id+'" data-la-n="'+n+'" aria-label="האזנה לנושא '+n+(len?' ('+len+')':'')+'"><span aria-hidden="true">🎧</span></button>':'')+
-      '</div></li>';}).join('')+'</ol>';}
-function paintUnit(u,nx,focus){var us=units(),v=$('#la-home',app),x=us.filter(function(y){return y.n===u;})[0]||us[0];
-  $$('[role="tab"]',v).forEach(function(b){var on=+b.dataset.laUnit===x.n;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;if(on&&focus)b.focus();});
-  var m=x.list.filter(function(t){return isMastered(t.id);}).length,c=byId('g-u'+x.n),q=c?txt($('.chcover-q',c)):'';
-  var pn=$('#la-up',v);pn.setAttribute('aria-labelledby','la-tab-'+x.n);pn.dataset.ch=x.ch;
-  pn.innerHTML='<div class="la-uhead">'+art('u'+x.n,112,112,'la-art-u')+'<div><p class="la-uk">'+esc(x.kick)+' · '+m+' מתוך '+x.list.length+' שלטתם</p><p class="la-un">'+esc(x.name)+'</p>'+(q?'<p class="la-uq">'+esc(q)+'</p>':'')+'</div></div>'+rowsHTML(x,nx);paintListen();}
-function renderHome(){var v=$('#la-home',app),nMock=$$('main > section[id^="mock"]').length,nx=next(),nMix=mixList().length,d=core.daysLeft(new Date(),EXAM),us=units(),u=unitNow(nx);
-  var lk=function(attr,label,extra){return '<li><button type="button" class="la-lk" '+attr+'>'+label+(extra||'')+'</button></li>';};
-  var h='<div class="la-wrap"><header class="la-strip">'+art('hero',420,238,'la-art-hero')+'<div class="la-strip-in"><div class="la-strip-t"><p class="la-strip-k">מבוא למיקרו · מבחן ב־27.12</p><h1 id="la-h-h" tabindex="-1">מסלול הלימוד</h1></div>'+
-    (d>1?'<p class="la-cd"><b class="la-cd-n">'+d+'</b><span>ימים עד המבחן</span></p>':'<p class="la-cd"><span>'+esc(core.daysText(d))+'</span></p>')+
-    '<a class="la-go" href="'+nx.hash+'"><span class="la-go-x"><span class="la-go-k">'+(nx.cont?'המשך מאיפה שעצרתם':'מתחילים מנושא '+(+nx.t.num))+'</span>'+
-    '<span class="la-go-t"><span class="la-tag">'+esc(nx.t.num)+'</span> '+esc(nx.t.title)+'</span></span><span class="la-go-a" aria-hidden="true">←</span></a></div></header>'+
-    '<nav class="la-links" aria-label="עוד דרכים ללמוד"><ul>'+
-    lk('data-la-go="#practice/mix" data-la-new="mix"','תרגול טעויות',' <span class="la-lk-n">'+nMix+'</span><span class="sr"> '+(nMix===1?'שאלה לחזור עליה':'שאלות לחזור עליהן')+'</span>')+
-    (nMock?lk('data-la-mocks','מבחני תרגול'):'')+lk('data-open-tools','ארגז הכלים')+lk('data-la-doc="top"','כל החומר בדף אחד')+'</ul></nav>'+todayTicket()+
-    '<section class="la-syl" aria-labelledby="la-syl-h"><h2 class="la-syl-h" id="la-syl-h">הנושאים</h2><div class="la-seg" role="tablist" aria-label="היחידות">'+
-    us.map(function(x){var m=x.list.filter(function(t){return isMastered(t.id);}).length;
-      return '<button type="button" role="tab" class="la-tab" id="la-tab-'+x.n+'" data-la-unit="'+x.n+'" data-ch="'+esc(x.ch)+'" aria-controls="la-up" aria-selected="false" tabindex="-1">'+
-        '<span class="la-tab-k">'+esc(x.kick)+'</span><span class="la-tab-n">'+esc(x.name)+'</span><span class="la-tab-c">'+m+' מתוך '+x.list.length+'<span class="sr"> נושאים ששלטתם בהם</span></span></button>';}).join('')+
-    '</div><div class="la-up" id="la-up" role="tabpanel" tabindex="-1"></div></section>'+
-    '<nav class="la-links la-before" aria-labelledby="la-bf"><h2 id="la-bf">לפני המבחן</h2><ul>'+lk('data-la-doc="style"','איך המרצה שואלת')+lk('data-la-doc="past"','מבחנים קודמים')+lk('data-la-doc="sheet"','דף שינון')+'</ul></nav></div>';
-  v.innerHTML=h;$$('[data-la-doc]',v).forEach(function(b){if(!byId(b.dataset.laDoc))b.parentNode.remove();});
-  v._nx=nx;paintUnit(u,nx);v.hidden=false;}
-/* the unit tabs: click, or arrows / Home / End (RTL-aware); the choice is remembered */
-app.addEventListener('click',function(e){var b=e.target.closest('[role="tab"][data-la-unit]');if(!b)return;var v=$('#la-home',app);
-  P.store.setJSON(UK,{u:+b.dataset.laUnit,n:v._nx.t.unit});paintUnit(+b.dataset.laUnit,v._nx);});
-app.addEventListener('keydown',function(e){var b=e.target.closest&&e.target.closest('[role="tab"][data-la-unit]');if(!b)return;
-  var tabs=$$('[role="tab"][data-la-unit]',app),i=tabs.indexOf(b),rtl=getComputedStyle(app).direction!=='ltr',j=-1;
-  if(e.key==='ArrowLeft')j=i+(rtl?1:-1);else if(e.key==='ArrowRight')j=i+(rtl?-1:1);else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;
-  e.preventDefault();j=(j+tabs.length)%tabs.length;var v=$('#la-home',app);P.store.setJSON(UK,{u:+tabs[j].dataset.laUnit,n:v._nx.t.unit});paintUnit(+tabs[j].dataset.laUnit,v._nx,true);});
+/* ---------- board: the plan as a study calendar ---------- */
+var SEL=null;
+function todayKey(){return core.dateKey(new Date());}
+function dayTasksDone(key){var d=jget(DK)[key];return Array.isArray(d)?d:[];}
+function renderBoard(){var v=$('#la-board',app),D=planDays(),tk=todayKey(),d=core.daysLeft(new Date(),EXAM),doneN=D.filter(function(x){return x.box&&x.box.checked;}).length;
+  if(!SEL||!D.some(function(x){return x.key===SEL;}))SEL=(D.filter(function(x){return x.key===tk;})[0]||D.filter(function(x){return x.key>tk;})[0]||D[D.length-1]||{}).key;
+  var h='<div class="la-wrap"><header class="la-strip">'+art('hero',420,238,'la-art-hero')+'<div class="la-strip-in"><div class="la-strip-t"><p class="la-strip-k">מבוא למיקרו · מבחן ב־27.12</p><h1 id="la-b-h" tabindex="-1">לוח הלימוד</h1></div>'+
+    (d>2?'<p class="la-cd"><b class="la-cd-n">'+d+'</b><span>ימים עד המבחן</span></p>':'<p class="la-cd"><span>'+esc(core.daysText(d))+'</span></p>')+
+    (D.length?'<p class="la-strip-p">סיימתם '+doneN+' מתוך '+D.length+' ימים בתוכנית</p>':'')+'</div></header>';
+  if(D.length){h+='<div class="la-boardgrid"><section class="la-day" id="la-day" aria-labelledby="la-day-h"></section>'+
+    '<section class="la-month" aria-labelledby="la-m-h"><h2 id="la-m-h" class="la-h2">התוכנית, יום אחרי יום</h2><p class="la-legend" aria-hidden="true"><span class="la-lg la-lg-done">בוצע</span><span class="la-lg la-lg-today">היום</span><span class="la-lg la-lg-missed">לא סומן</span><span class="la-lg la-lg-exam">המבחן</span></p>'+
+    '<div class="la-cal" role="group" aria-label="28 ימי התוכנית">'+D.map(function(x){var st=core.dayState(x.key,tk,x.box&&x.box.checked),ex=x.kind==='exam';
+      var mk=x.topics.length?x.topics.map(function(t){return t.num;}).join(' '):({review:'חזרה',mock:'מבחן תרגול',light:'יום קל',exam:'המבחן'}[x.kind]||x.type);
+      var lab=WDN[x.date.getDay()]+' '+x.dm+': '+(x.topics.length?(x.topics.length===1?'נושא ':'נושאים ')+x.topics.map(function(t){return +t.num;}).join(', '):x.type)+'. '+({done:'בוצע',today:'היום',missed:'עוד לא סומן',upcoming:''}[st]||'');
+      return '<button type="button" class="la-cell is-'+st+(ex?' is-exam':'')+' k-'+esc(x.kind)+'" data-la-day="'+x.key+'" aria-pressed="'+(x.key===SEL)+'" tabindex="'+(x.key===SEL?0:-1)+'" aria-label="'+esc(lab.trim())+'">'+
+        '<span class="la-cw" aria-hidden="true">'+x.wd+'</span><b aria-hidden="true">'+esc(x.dm)+'</b><span class="la-cm" aria-hidden="true">'+esc(mk)+'</span>'+(st==='done'?'<i class="la-cok" aria-hidden="true">✓</i>':'')+'</button>';}).join('')+'</div></section></div>';}
+  h+=tocHTML()+'<nav class="la-foot" aria-label="עוד"><ul>'+
+    '<li><button type="button" class="la-lk" data-open-tool="mistakes">מחברת הטעויות</button></li>'+
+    '<li><a class="la-lk" href="#worksheet/mix">דף הטעויות שלי <span class="la-lk-n">'+mixList().length+'</span></a></li>'+
+    ($$('main > section[id^="mock"]').length?'<li><button type="button" class="la-lk" data-la-mocks>מבחני תרגול</button></li>':'')+
+    '<li><button type="button" class="la-lk" data-open-tools>ארגז הכלים</button></li><li><button type="button" class="la-lk" data-la-doc="top">כל החומר בדף אחד</button></li></ul></nav></div>';
+  v.innerHTML=h;if(!P.list().some(function(x){return x.id==='mistakes';}))$$('[data-open-tool="mistakes"]',v).forEach(function(b){b.parentNode.remove();});
+  v.hidden=false;paintDay(D);app.scrollTop=0;}
+var WDN=['יום א׳','יום ב׳','יום ג׳','יום ד׳','יום ה׳','יום ו׳','שבת'];
+function paintDay(D,focus){var p=$('#la-day',app);if(!p)return;D=D||planDays();var x=D.filter(function(y){return y.key===SEL;})[0];if(!x){p.innerHTML='';return;}
+  var tk=todayKey(),T=core.tasks({kind:x.kind,topics:x.topics,learn:x.learn,prac:x.prac}),done=dayTasksDone(x.key);
+  var head=x.key===tk?'היום · '+x.day:x.day;
+  var h='<div class="la-dayhead"><div><p class="la-kick">'+esc(x.type)+(x.time?' · '+esc(x.time):'')+(x.kind==='exam'?' · 27.12':'')+'</p><h2 id="la-day-h" tabindex="-1">'+esc(head)+'</h2></div>'+
+    (x.key!==tk&&D.some(function(y){return y.key===tk;})?'<button type="button" class="la-link" data-la-today>חזרה להיום</button>':'')+'</div>'+
+    '<ol class="la-tasks">'+T.map(function(t,i){var id='la-tk-'+i,ck=done.indexOf(i)>=0;
+      return '<li class="la-task'+(ck?' is-ck':'')+'"><label class="la-tkl" for="'+id+'"><input type="checkbox" id="'+id+'" data-la-task="'+i+'"'+(ck?' checked':'')+'><span>'+esc(t.label)+'</span></label>'+
+        (t.acts.length?'<span class="la-tka">'+t.acts.map(function(a){var ext=!/^#/.test(a.href);return '<a class="la-act" href="'+esc(a.href)+'"'+(ext?'':'')+'>'+esc(a.text)+(a.sr?'<span class="sr"> '+esc(a.sr)+'</span>':'')+'</a>';}).join('')+'</span>':'')+'</li>';}).join('')+'</ol>';
+  if(x.kind==='learn'&&x.pracTd&&x.prac.text){var c=x.pracTd.cloneNode(true);clean(c);$$('a[href^="#t-"]',c).forEach(function(a){a.setAttribute('href','#chapter/'+a.getAttribute('href').slice(1));});h+='<p class="la-daynote"><b>ועוד:</b> '+c.innerHTML+'</p>';}
+  if(x.box)h+='<label class="la-dayck" for="la-dayck"><input type="checkbox" id="la-dayck"'+(x.box.checked?' checked':'')+'><span>סיימתי את היום</span></label>';
+  p.innerHTML=h;p.dataset.key=x.key;
+  $$('.la-cell',app).forEach(function(b){var s=b.dataset.laDay===SEL;b.setAttribute('aria-pressed',s?'true':'false');b.tabIndex=s?0:-1;});
+  if(focus)$('#la-day-h',p).focus({preventScroll:false});}
+/* the table of contents: unit heading with its art, rows with dotted leaders and a status glyph */
+function chapterState(t){if(isMastered(t.id))return 'done';var r=jget(RDK)[t.slug],m=marks();
+  return (r&&(r.end||r.y>200))||qsOf(t).some(function(q){var e=m[q.id];return e&&(e.s||e.r);})?'started':'';}
+function tocHTML(){return '<section class="la-toc" aria-labelledby="la-toc-h"><h2 id="la-toc-h" class="la-h2">כל הפרקים</h2>'+units().map(function(u){
+  return '<div class="la-tocu" data-ch="'+esc(u.ch)+'"><h3 class="la-tocuh">'+art('u'+u.n,44,44,'la-art-ui')+'<span>'+esc(u.kick)+' · '+esc(u.name)+'</span></h3><ol class="la-tocl">'+u.list.map(function(t){var st=chapterState(t);
+    return '<li class="la-tocr"><span class="la-tag" aria-hidden="true">'+esc(t.num)+'</span><span class="la-toct"><span class="sr">פרק '+(+t.num)+': </span>'+esc(t.title)+'</span><span class="la-lead" aria-hidden="true"></span>'+
+      '<span class="la-st la-st-'+(st||'none')+'">'+(st==='done'?'<span aria-hidden="true">✓</span><span class="sr">שלטתם</span>':st==='started'?'<span aria-hidden="true">◐</span><span class="sr">התחלתם</span>':'<span class="sr">עוד לא התחלתם</span>')+'</span>'+
+      '<span class="la-tocl-a"><a class="la-tl" href="#chapter/'+t.id+'">פרק<span class="sr"> '+(+t.num)+'</span></a><a class="la-tl" href="#worksheet/'+t.id+'">דף עבודה<span class="sr"> '+(+t.num)+'</span></a></span></li>';}).join('')+'</ol></div>';}).join('')+'</section>';}
+app.addEventListener('click',function(e){var c=e.target.closest('[data-la-day]');if(c){SEL=c.dataset.laDay;paintDay(null,true);return;}
+  if(e.target.closest('[data-la-today]')){SEL=todayKey();paintDay(null,true);}});
+app.addEventListener('keydown',function(e){var c=e.target.closest&&e.target.closest('[data-la-day]');if(!c)return;var cells=$$('[data-la-day]',app),i=cells.indexOf(c),j=-1,rtl=getComputedStyle(app).direction!=='ltr';
+  if(e.key==='ArrowLeft')j=i+(rtl?1:-1);else if(e.key==='ArrowRight')j=i+(rtl?-1:1);else if(e.key==='ArrowDown')j=i+7;else if(e.key==='ArrowUp')j=i-7;else if(e.key==='Home')j=0;else if(e.key==='End')j=cells.length-1;else return;
+  e.preventDefault();j=Math.max(0,Math.min(cells.length-1,j));cells.forEach(function(b,k){b.tabIndex=k===j?0:-1;});cells[j].focus();});
+app.addEventListener('change',function(e){var t=e.target,p=$('#la-day',app);if(!p||!p.contains(t))return;var key=p.dataset.key;
+  if(t.dataset.laTask!=null){var d=dayTasksDone(key).filter(function(i){return i!==+t.dataset.laTask;});if(t.checked)d.push(+t.dataset.laTask);jset(DK,key,d.sort());t.closest('.la-task').classList.toggle('is-ck',t.checked);}
+  else if(t.id==='la-dayck'){var x=planDays().filter(function(y){return y.key===key;})[0];if(x&&x.box){x.box.checked=t.checked;x.box.dispatchEvent(new Event('change',{bubbles:true}));}
+    say(t.checked?'סומן: סיימתי את היום.':'הסימון בוטל.');var keep=key;renderBoard();SEL=keep;paintDay();var n=$('#la-dayck',app);if(n)n.focus();}});
 
-/* ---------- the sheet (a topic, or the mock list) ---------- */
-function openSheet(inner,from){var b=$('#la-sh-in',app);b.innerHTML=inner;sheet._from=from||document.activeElement;sheet.showModal();
-  var f=$('.la-sh-acts .la-btn',b)||$('[data-la-close]',b);if(f)f.focus();}
-sheet.addEventListener('close',function(){var f=sheet._from;if(on&&f&&document.contains(f)&&!app.querySelector('.la-v:not([hidden])').contains(document.activeElement))try{f.focus();}catch(e){}});
+/* ---------- the sheet (the mock list) ---------- */
+function openSheet(inner,from){var b=$('#la-sh-in',app);b.innerHTML=inner;sheet._from=from||document.activeElement;sheet.showModal();var f=$('.la-sh-acts .la-btn',b)||$('[data-la-close]',b);if(f)f.focus();}
+sheet.addEventListener('close',function(){var f=sheet._from;if(on&&f&&document.contains(f)&&!sheet.contains(document.activeElement))try{f.focus();}catch(e){}});
 sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.closest('[data-la-close]'))sheet.close();});
-function sheetHead(k,h){return '<div class="la-sh-head"><div><p class="la-kick">'+k+'</p><h2 id="la-sh-h">'+h+'</h2></div><button type="button" class="la-ib" data-la-close aria-label="סגירה"><span aria-hidden="true">✕</span></button></div>';}
-function topicSheet(id,from){var t=topic(id);if(!t)return;var s=tOne(t.slug),g=progress(t),n=narrOf(t),len=narrLen(t),m=master(id);
-  var lsub=s.l?'סיימתם ללמוד. אפשר לחזור על הכרטיסים':s.n?'כרטיס '+Math.min(s.n,(s.c|0)+1)+' מתוך '+s.n:'כרטיסים קצרים, אחד בכל מסך';
-  var psub=core.fmtNum(g.qs,'שאלה אחת','שאלות')+(g.done?' · עניתם על '+g.done+' מהן':'');
-  openSheet(sheetHead('נושא '+(+t.num)+' · '+esc(units().filter(function(u){return u.n===t.unit;})[0].kick),esc(t.title))+
-    '<div class="la-sh-acts"><a class="la-btn primary la-big" href="#learn/'+id+'"><span aria-hidden="true">📖</span><span><b>ללמוד</b><small>'+lsub+'</small></span></a>'+
-    '<button type="button" class="la-btn la-big" data-la-practice="'+id+'"><span aria-hidden="true">✏️</span><span><b>לתרגל</b><small>'+psub+'</small></span></button>'+
-    (n?'<button type="button" class="la-btn la-big" data-la-listen="'+id+'"><span aria-hidden="true">🎧</span><span><b>'+(playing(t)?'עצירת ההאזנה':'להאזין')+'</b><small>'+(len?'('+len+')':'הקראה של הנושא')+'</small></span></button>':'')+'</div>'+
-    (m?'<label class="la-mst"><input type="checkbox" data-la-master="'+id+'"'+(m.checked?' checked':'')+'><span><b>שלטתי בנושא</b><small>מסמנים אחרי שפתרתם לבד את שאלות רמת המבחן</small></span></label>':''),from);}
 function mockSheet(from){var L=$$('main > section[id^="mock"]').map(function(s){var a=$('#tocBody a[data-id="'+s.id+'"] .tt')||$('.jl a[data-sid="'+s.id+'"] .tt');return {id:s.id,t:a?txt(a):txt($('h2',s))};});
-  openSheet(sheetHead('בתנאי מבחן, עם טיימר','מבחני תרגול')+'<p class="la-sh-p">פותרים לבד, בלי טלפון, ורק בסוף בודקים. המבחן נפתח בדף המלא.</p><div class="la-sh-acts">'+
-    L.map(function(x){return '<button type="button" class="la-btn la-big" data-la-doc="'+x.id+'"><span aria-hidden="true">📝</span><span><b>'+esc(x.t)+'</b></span></button>';}).join('')+'</div>',from);}
-sheet.addEventListener('change',function(e){var b=e.target.closest('[data-la-master]');if(b){setMastered(b.dataset.laMaster,b.checked);say(b.checked?'סומן: שלטתי בנושא.':'הסימון בוטל.');}});
+  openSheet('<div class="la-sh-head"><div><p class="la-kick">בתנאי מבחן, עם טיימר</p><h2 id="la-sh-h">מבחני תרגול</h2></div><button type="button" class="la-ib" data-la-close aria-label="סגירה"><span aria-hidden="true">✕</span></button></div>'+
+    '<p class="la-sh-p">פותרים לבד, בלי טלפון, ורק בסוף בודקים. המבחן נפתח בדף המלא.</p><div class="la-sh-acts">'+
+    L.map(function(x){return '<button type="button" class="la-btn la-big" data-la-doc="'+x.id+'"><span aria-hidden="true">📝</span><b>'+esc(x.t)+'</b></button>';}).join('')+'</div>',from);}
 
 /* ---------- narration: trigger the page's own player, never a copy ---------- */
 function playing(t){var n=narrOf(t),a=n&&$('audio',n);return !!(a&&!a.paused&&!a.ended);}
 function listen(t){var n=narrOf(t);if(!n)return;var a=$('audio',n),b=$('.narr-btn',n);
   if(a&&!a.paused&&!a.ended){a.pause();return;}
   if(b&&b.getAttribute('aria-expanded')!=='true')b.click();else if(a){var p=a.play();if(p&&p.catch)p.catch(function(){});}}
-function paintListen(){var t=cur&&cur.t&&topic(cur.t);$$('[data-la-listen]',app).forEach(function(b){var tt=topic(b.dataset.laListen)||t;if(!tt)return;
-  var p=playing(tt),len=narrLen(tt);
-  if(b.classList.contains('la-ib')){var nn=b.dataset.laN?' '+b.dataset.laN:'';b.setAttribute('aria-label',p?'עצירת ההאזנה'+nn:'האזנה לנושא'+nn+(len?' ('+len+')':''));b.setAttribute('aria-pressed',p?'true':'false');b.firstElementChild.textContent=p?'⏸':'🎧';}
-  else{var l=$('b',b),ic=$('span[aria-hidden]',b);if(l)l.textContent=p?'עצירת ההאזנה':(b.dataset.laL||'להאזין');if(ic)ic.textContent=p?'⏸':'🎧';}});}
+function paintListen(){$$('[data-la-listen]',app).forEach(function(b){var t=topic(b.dataset.laListen);if(!t)return;var p=playing(t),len=narrLen(t);
+  b.setAttribute('aria-pressed',p?'true':'false');$('.la-li',b).textContent=p?'⏸':'🎧';$('.la-lt',b).textContent=p?'עצירת ההאזנה':'האזנה לפרק'+(len?' ('+len+')':'');});}
 ['play','pause','ended'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){paintListen();measureDock();},30);},true);});
-/* keep the bottom buttons clear of the narration dock */
+/* keep the bottom of the view clear of the narration dock */
 function measureDock(){var d=$('.narr-dock'),h=0;if(d&&html.classList.contains('narr-used')){var cs=getComputedStyle(d);if(cs.display!=='none'&&cs.visibility!=='hidden'){var r=d.getBoundingClientRect();h=Math.max(0,innerHeight-r.top)+6;}}
   app.style.setProperty('--la-dock',h+'px');}
 addEventListener('resize',function(){if(on)measureDock();},{passive:true});
 
-/* ---------- learn: one card per screen ---------- */
-var L={t:null,i:0,els:{}};
-function renderLearn(id,same){var t=topic(id),d=deck(t),s=tOne(t.slug),v=$('#la-learn',app);v.hidden=false;v.dataset.ch=t.ch;
-  $('#la-l-h',v).textContent=t.num+' · '+t.title;var lb=$('.la-listen',v);lb.hidden=!narrOf(t);lb.dataset.laListen=id;
-  if(L.t!==id||!same){L={t:id,i:0,els:{}};}
-  tSave(t.slug,{n:d.cards.length});
-  showCard(Math.min(d.cards.length-1,same?L.i:(s.c|0)),'enter');startTouch();paintListen();}
-function block(nodes){var b=document.createElement('div');b.className='la-body';nodes.forEach(function(n){b.appendChild(cl(n));});return b;}
-function cardEl(t,d,c,i){var a=document.createElement('article');a.className='la-card la-'+c.type;a.setAttribute('aria-roledescription','כרטיס');
-  var hd=function(k,h){return (k?'<p class="la-kick">'+esc(k)+'</p>':'')+'<h2 class="la-ch" tabindex="-1">'+esc(h)+'</h2>';};
-  if(c.type==='open'){var lead=$(':scope > p.lead',t.el),len=narrLen(t);
-    a.innerHTML=art('cards',140,140,'la-art-card')+'<p class="la-kick"><span class="la-tag">'+esc(t.num)+'</span> נושא '+(+t.num)+'</p><h2 class="la-ch la-big-h" tabindex="-1">'+esc(t.title)+'</h2>';
-    if(lead)a.appendChild(block([lead]));
-    if(narrOf(t)){var b=document.createElement('button');b.type='button';b.className='la-btn la-wide';b.dataset.laListen=t.id;b.dataset.laL='האזנה לנושא'+(len?' ('+len+')':'');
-      b.innerHTML='<span aria-hidden="true">🎧</span> <b>'+esc(b.dataset.laL)+'</b>';a.appendChild(b);}
-    var p=document.createElement('p');p.className='la-meta';p.textContent='בנושא הזה: '+core.fmtNum(d.cards.length,'כרטיס אחד','כרטיסים')+(d.worked?' · דוגמה פתורה':'')+(d.traps?' · '+core.fmtNum(d.traps,'מלכודת אחת','מלכודות'):'');a.appendChild(p);}
-  else if(c.type==='core'){a.innerHTML=hd('',c.head);a.appendChild(block(c.nodes));}
-  else if(c.type==='wq'||c.type==='wmore'||c.type==='ans'){a.innerHTML=hd(c.kick,c.head);a.appendChild(block(c.nodes));
-    if(c.type==='wq'&&d.cards[i+1]&&d.cards[i+1].type==='steps'){var n=document.createElement('p');n.className='la-note';n.textContent='נסו לפתור לבד על דף, ורק אז עברו לפתרון.';a.appendChild(n);}}
-  else if(c.type==='steps'){a.innerHTML=hd(c.kick,c.head);var ol=cl(c.ol),li=$$(':scope > li',ol),k=1;ol.classList.add('la-stepol');ol.setAttribute('aria-live','polite');
-    var ctl=document.createElement('div');ctl.className='la-stepctl';
-    ctl.innerHTML='<button type="button" class="la-btn primary la-stepnext">הצעד הבא</button><span class="la-stepn"></span><button type="button" class="la-link la-stepall">הצגת כל הצעדים</button>';
-    var paint=function(){li.forEach(function(x,j){x.hidden=j>=k;});$('.la-stepn',ctl).textContent='צעד '+k+' מתוך '+li.length;
-      if(k>=li.length){ctl.hidden=true;}};
-    $('.la-stepnext',ctl).addEventListener('click',function(){k++;paint();if(k>=li.length)$('#la-next').focus();});
-    $('.la-stepall',ctl).addEventListener('click',function(){k=li.length;paint();say('כל הצעדים מוצגים.');$('#la-next').focus();});
-    var body=document.createElement('div');body.className='la-body';body.appendChild(ol);a.appendChild(body);a.appendChild(ctl);paint();}
-  else if(c.type==='trap'){a.innerHTML=hd(c.kick,c.head);var bx=document.createElement('div');bx.className='la-body';var tb=document.createElement('div');tb.className='la-trapbox';
-    [].forEach.call(c.li.childNodes,function(x){tb.appendChild(clean(x.cloneNode(true)));});bx.appendChild(tb);a.appendChild(bx);}
-  else if(c.type==='recap'){a.innerHTML=hd(c.kick,c.head);var r=document.createElement('div');r.className='la-body';var rb=document.createElement('div');rb.className='recap la-recap';if(c.ul)rb.appendChild(cl(c.ul));r.appendChild(rb);a.appendChild(r);
-    var f=document.createElement('div');f.className='la-endacts';
-    f.innerHTML='<button type="button" class="la-btn primary la-wide" data-la-practice="'+t.id+'"><span aria-hidden="true">✏️</span> לתרגל את הנושא הזה</button>'+
-      '<button type="button" class="la-btn la-wide" data-la-learned="'+t.id+'"><span aria-hidden="true">✓</span> סיימתי ללמוד</button>';a.appendChild(f);}
-  $$('.tscroll',a).forEach(function(x){x.removeAttribute('tabindex');x.removeAttribute('role');});
-  return a;}
-function fixScroll(a){$$('.tscroll',a).forEach(function(x){if(x.scrollWidth>x.clientWidth+1){x.tabIndex=0;x.setAttribute('role','region');if(!x.getAttribute('aria-label'))x.setAttribute('aria-label','טבלה');}else{x.removeAttribute('tabindex');x.removeAttribute('role');}});}
-function showCard(i,how){var t=topic(L.t),d=deck(t),n=d.cards.length;i=Math.max(0,Math.min(n-1,i));var dir=i>L.i?1:i<L.i?-1:0;L.i=i;
-  var s=tOne(t.slug);tSave(t.slug,{c:i,n:n,m:Math.max(s.m|0,i)});
-  var el=L.els[i]||(L.els[i]=cardEl(t,d,d.cards[i],i)),st=$('#la-stage',app),pad=function(x){return (x<10?'0':'')+x;};
-  /* the page: a segmented ruler along its top edge (one mark per card), then the card */
-  var ru=document.createElement('div');ru.className='la-ruler';ru.setAttribute('aria-hidden','true');
-  ru.innerHTML=d.cards.map(function(c,k){return '<i class="'+(k===i?'on':k<i?'past':'')+'"></i>';}).join('');
-  st.textContent='';st.appendChild(ru);st.appendChild(el);fixScroll(el);
-  if(!reduce()&&how!=='enter'&&dir){el.classList.remove('la-in-l','la-in-r');void el.offsetWidth;el.classList.add(dir>0?'la-in-l':'la-in-r');}
-  var lab='כרטיס '+(i+1)+' מתוך '+n;
-  $('#la-cnt',app).innerHTML='<span class="sr">כרטיס </span>'+pad(i+1)+' מתוך '+pad(n);
-  var pv=$('#la-prev',app),nx=$('#la-next',app);pv.disabled=i===0;nx.hidden=i===n-1;
-  paintListen();
-  if(how==='enter'){var h=$('.la-ch',el);if(h)h.focus({preventScroll:true});app.scrollTop=0;}
-  else{app.scrollTop=0;var hh=$('.la-ch',el);say(lab+': '+(hh?hh.textContent:''));
-    if(document.activeElement===nx&&nx.hidden||document.activeElement===pv&&pv.disabled||!app.contains(document.activeElement)){var h2=$('.la-ch',el);if(h2)h2.focus({preventScroll:true});}}}
-$('#la-prev',app).addEventListener('click',function(){showCard(L.i-1);});
-$('#la-next',app).addEventListener('click',function(){showCard(L.i+1);});
-/* swipe (RTL: a swipe to the left is "next") */
-var tx=null,touchOn=false,stage=$('#la-stage',app);
-function onTS(e){var t=e.touches[0];if(e.touches.length!==1||e.target.closest('.tscroll,input,textarea,.gl-pop')){tx=null;return;}tx={x:t.clientX,y:t.clientY};}
-function onTE(e){if(!tx)return;var t=e.changedTouches[0],dx=t.clientX-tx.x,dy=t.clientY-tx.y;tx=null;
-  if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy)){if(dx<0&&L.i<deck(topic(L.t)).cards.length-1)showCard(L.i+1);else if(dx>0&&L.i>0)showCard(L.i-1);}}
-function startTouch(){if(touchOn)return;touchOn=true;stage.addEventListener('touchstart',onTS,{passive:true});stage.addEventListener('touchend',onTE,{passive:true});}
-function stopTouch(){if(!touchOn)return;touchOn=false;stage.removeEventListener('touchstart',onTS);stage.removeEventListener('touchend',onTE);}
+/* ---------- chapter: one topic as a continuous, textbook-like page ---------- */
+var SECS=[['core','div.core','מה חייבים לדעת'],['worked','.worked','דוגמה פתורה'],['traps','.traps','מלכודות'],['recap','.recap','בקיצור']];
+var SPY={k:0,tops:[]};
+function slots(t,where){var a=AS[t.id];if(!a)return '';
+  if(where==='open'){var s=a.story,v=a.video,g=a.gap,h='';if(!s&&!v&&!g)return '';
+    if(!s&&g){var ld=$(':scope > p.lead',t.el),first=ld?(txt(ld).match(/^[^.!?]+[.!?]/)||[txt(ld)])[0]:'';
+      h+='<figure class="la-story la-gapfig"><img src="'+esc(g.src)+'" width="'+g.w+'" height="'+g.h+'" alt="" loading="lazy" decoding="async" onerror="this.closest(\'figure\').hidden=true">'+(first?'<figcaption><p class="la-slotk">פתיחה</p><p>'+esc(first)+'</p></figcaption>':'')+'</figure>';}
+    if(s)h+='<figure class="la-story"><img src="'+esc(s.src)+'"'+(s.srcset?' srcset="'+esc(s.srcset)+'" sizes="(min-width: 900px) 600px, 92vw"':'')+' width="'+s.w+'" height="'+s.h+'" alt="'+esc(s.alt)+'" loading="lazy" decoding="async" onerror="this.hidden=true">'+
+      '<figcaption><p class="la-slotk">פתיחה: סיפור · '+esc(s.title)+'</p><blockquote>'+s.quote.split('\n').map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</blockquote><a href="'+esc(s.href)+'">לסיפור המלא בשיעור <span aria-hidden="true">←</span></a></figcaption></figure>';
+    if(v){var sg=v.seg?v.seg.split('-'):null;
+      h+='<figure class="la-video"><figcaption class="la-slotk"><span aria-hidden="true">🎬</span> סרטון: '+esc(String(v.title||'').replace(/^\s*(צפו קודם|סרטון)\s*:\s*/,''))+(sg?' · הקטע של הפרק: <bdi dir="ltr">'+esc(sg[0])+'–'+esc(sg[1])+'</bdi>':'')+(v.silent?' · בלי קול':'')+'</figcaption>'+
+      '<video controls preload="none" playsinline width="'+v.w+'" height="'+v.h+'"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+'><source src="'+esc(v.src)+'" type="video/mp4">'+
+      (v.vtt?'<track kind="captions" srclang="he" label="עברית" src="'+esc(v.vtt)+'" default>':'')+'</video><a href="'+esc(v.href)+'">לסרטון בשיעור</a></figure>';}
+    return '<section class="la-slot la-slot-open" aria-label="פתיחה">'+h+'</section>';}
+  if(!a.more||!a.more.length)return '';
+  return '<section class="la-sec la-more" id="la-s-more" aria-labelledby="la-s-more-h"><h2 id="la-s-more-h">עוד דוגמאות מהשיעורים</h2><ul>'+a.more.map(function(m){return '<li><a href="'+esc(m.href)+'">'+esc(m.title)+'</a> <span class="la-src">· '+esc(m.lesson)+'</span></li>';}).join('')+'</ul></section>';}
+function renderChapter(id){var t=topic(id),v=$('#la-chap',app),T=topics(),nt=T[t.i+1],u=units().filter(function(x){return x.n===t.unit;})[0],len=narrLen(t);
+  v.dataset.ch=t.ch;var secs=SECS.filter(function(s){return $(s[1],t.el);});
+  var h='<header class="la-top"><a class="la-back" href="#board"><span aria-hidden="true">→</span> לוח הלימוד</a><p class="la-crumb">פרק '+esc(t.num)+'</p></header>'+
+    '<div class="la-cgrid"><nav class="la-cidx" aria-label="בפרק הזה"><p class="la-cidx-h" aria-hidden="true">בפרק הזה</p><ol>'+secs.map(function(s){return '<li><a href="#la-s-'+s[0]+'" data-la-sec="'+s[0]+'">'+s[2]+'</a></li>';}).join('')+
+    (AS[t.id]&&AS[t.id].more&&AS[t.id].more.length?'<li><a href="#la-s-more" data-la-sec="more">עוד דוגמאות</a></li>':'')+'</ol></nav>'+
+    '<article class="la-page"><header class="la-chead"><p class="la-kick"><span class="la-tag">'+esc(t.num)+'</span> '+esc(u?u.kick+' · '+u.name:'')+'</p><h1 id="la-c-h" tabindex="-1">'+esc(t.title)+'</h1><div class="la-lead-p"></div>'+
+    (narrOf(t)?'<button type="button" class="la-btn la-listen" data-la-listen="'+t.id+'" aria-pressed="false"><span class="la-li" aria-hidden="true">🎧</span> <span class="la-lt">האזנה לפרק'+(len?' ('+len+')':'')+'</span></button>':'')+'</header>'+
+    slots(t,'open')+secs.map(function(s){return '<section class="la-sec la-sec-'+s[0]+'" id="la-s-'+s[0]+'" aria-labelledby="la-s-'+s[0]+'-h"><h2 id="la-s-'+s[0]+'-h">'+s[2]+'</h2><div class="la-secb"></div></section>';}).join('')+
+    slots(t,'more')+'<footer class="la-cfoot"><a class="la-btn primary" href="#worksheet/'+t.id+'">לדף העבודה של הפרק <span aria-hidden="true">←</span></a>'+
+    (nt?'<a class="la-btn" href="#chapter/'+nt.id+'">לפרק הבא: '+esc(nt.num+' · '+cut(nt.title,30))+'</a>':'')+'</footer></article></div>';
+  v.innerHTML=h;var lead=$(':scope > p.lead',t.el);if(lead)$('.la-lead-p',v).appendChild(cl(lead));
+  secs.forEach(function(s){var src=$(s[1],t.el),b=$('#la-s-'+s[0]+' .la-secb',v),kids=[].slice.call(src.children).filter(function(x,i){return !(x.tagName==='H3'&&i===0)&&!x.matches('h3:first-child');});
+    var box=document.createElement('div');box.className=(s[0]==='core'?'core':s[0])+' la-box';kids.forEach(function(k){box.appendChild(cl(k));});b.appendChild(box);});
+  v.hidden=false;fixScroll(v);paintListen();
+  var o=jget(RDK)[t.slug]||{};app.scrollTop=0;
+  requestAnimationFrame(function(){if(o.y)app.scrollTop=o.y;spyNow();var hh=$('#la-c-h',v);if(hh)hh.focus({preventScroll:true});});}
+function spyNow(){if(!cur||cur.v!=='chapter')return;var v=$('#la-chap',app),ss=$$('.la-sec',v),line=app.getBoundingClientRect().top+innerHeight*0.3;
+  var k=core.spy(ss.map(function(s){return s.getBoundingClientRect().top;}),line);SPY.k=k;
+  $$('.la-cidx a',v).forEach(function(a,i){if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  var f=$('.la-cfoot',v),t=topic(cur.t);if(f&&t&&f.getBoundingClientRect().top<innerHeight){var o=jget(RDK)[t.slug]||{};if(!o.end){o.end=1;jset(RDK,t.slug,o);}}}
+var sraf=0,stmr=0;app.addEventListener('scroll',function(){if(!sraf)sraf=requestAnimationFrame(function(){sraf=0;spyNow();});clearTimeout(stmr);stmr=setTimeout(saveScroll,400);},{passive:true});
+app.addEventListener('click',function(e){var a=e.target.closest('[data-la-sec]');if(!a)return;e.preventDefault();var s=byId('la-s-'+a.dataset.laSec);if(!s)return;
+  var y=s.getBoundingClientRect().top-app.getBoundingClientRect().top+app.scrollTop-(innerWidth<900?110:70);app.scrollTo({top:y,behavior:reduce()||Math.abs(y-app.scrollTop)>1500?'auto':'smooth'});
+  var hh=$('h2',s);hh.tabIndex=-1;hh.focus({preventScroll:true});});
+function reduce(){return html.hasAttribute('data-dsp-motion')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);}
 
-/* ---------- practice: one question per screen ---------- */
-var LVL={'1':'קל','2':'מבחן','3':'קשה'},TOOLS=[['calc','🧮','מחשבון'],['formulas','📋','נוסחאות'],['glossary','📖','מילון']];
-var S=null;
-function pKey(t){return 'tool:learn:p:'+t;}
-function newSession(t,ids,sub){S={t:t,ids:ids,i:0,h:0,s:0,g:{},sub:sub?1:0};saveS();return S;}
-function saveS(){if(S)P.store.setJSON(pKey(S.t),{ids:S.ids,i:S.i,h:S.h,s:S.s,g:S.g,sub:S.sub});}
-function idsFor(t){return t==='mix'?mixList():qsOf(topic(t)).map(function(q){return q.id;});}
-function loadS(t){var x=P.store.getJSON(pKey(t),null);
-  if(x&&Array.isArray(x.ids)&&x.ids.length){var ids=x.ids.filter(function(id){var q=byId(id);return q&&q.matches('.q');});
-    if(ids.length===x.ids.length){S={t:t,ids:ids,i:Math.max(0,Math.min(ids.length,x.i|0)),h:x.h|0,s:x.s?1:0,g:x.g&&typeof x.g==='object'?x.g:{},sub:x.sub?1:0};return S;}}
-  return newSession(t,idsFor(t));}
-/* from a button: a finished session starts over */
-function startPractice(t){var x=P.store.getJSON(pKey(t),null);if(!x||!Array.isArray(x.ids)||(x.i|0)>=x.ids.length||t==='mix')newSession(t,idsFor(t));go('#practice/'+t);}
+/* ---------- worksheet: every question on one exam-style page ---------- */
+var LVL={'1':'קל','2':'מבחן','3':'קשה'};
 function lvlOf(q){return q.dataset.level||'';}
-function groupName(id){var q=byId(id),sec=q&&q.closest('section'),t=sec&&sec.classList.contains('topic')?topic(sec.id):null;
-  if(t)return t.num+' · '+t.title;var it=P.track&&P.track.index?P.track.index().filter(function(x){return x.id===id;})[0]:null;
-  if(it&&it.topic&&topic(it.topic)){var tt=topic(it.topic);return tt.num+' · '+tt.title;}return sec?cut(txt($('h2',sec)),40):'';}
-function qLabel(id){if(P.track&&P.track.label)return P.track.label(id);var q=byId(id);return q?cut(txt($('p.qt',q)||q),90):id;}
+function groupOf(id){var q=byId(id),sec=q&&q.closest('section'),t=sec&&sec.classList.contains('topic')?topic(sec.id):null;if(t)return t;
+  var it=P.track&&P.track.index?P.track.index().filter(function(x){return x.id===id;})[0]:null;if(it&&it.topic&&topic(it.topic))return topic(it.topic);
+  return {id:sec?sec.id:'other',num:'',title:sec?cut(txt($('h2',sec)),60):'',ch:sec?sec.dataset.ch:''};}
 function qClone(q){var c=cl(q);$$('details.sol',c).forEach(function(x){x.remove();});$$('.lvl',c).forEach(function(x){x.remove();});
   $$('.qn',c).forEach(function(x){if(/^שאלה\s*\d+/.test(x.textContent.trim()))x.remove();});
   $$('h3,h4',c).forEach(function(h){var p=document.createElement('p');p.className='la-qh';p.innerHTML=h.innerHTML;h.replaceWith(p);});
   c.classList.add('la-q');c.removeAttribute('data-level');return c;}
-function renderPractice(t){var v=$('#la-prac',app);v.hidden=false;var tp=t==='mix'?null:topic(t);v.dataset.ch=tp?tp.ch:'MO';
-  if(!S||S.t!==t)loadS(t);paintQ(true);}
-function toolsRow(){var have=P.list().map(function(x){return x.id;}),b=TOOLS.filter(function(x){return have.indexOf(x[0])>=0;});
-  return b.length?'<div class="la-tools" role="group" aria-label="כלים"><span class="la-tools-k" aria-hidden="true">כלי עזר:</span>'+b.map(function(x){return '<button type="button" class="la-tool" data-open-tool="'+x[0]+'"><span aria-hidden="true">'+x[1]+'</span> '+x[2]+'</button>';}).join('')+'</div>':'';}
-/* the printed-exam header line: תרגול · נושא 03 · שאלה 1 מתוך 8 · רמה: קל */
-function exHead(parts){return parts.filter(Boolean).map(function(p){return '<span>'+p+'</span>';}).join('<span class="la-dot" aria-hidden="true"> · </span>');}
-var EXIT='<p class="la-exitrow"><a class="la-exit" href="#learn">סיום התרגול</a></p>';
-function topicNum(id){var g=groupName(id),m=/^(\d+) · /.exec(g);return m?m[1]:'';}
-function paintQ(enter){var body=$('#la-pbody',app),n=S.ids.length;
-  if(!n){body.innerHTML='<div class="la-wrap la-sheetp la-pend">'+EXIT+art('empty',160,157,'la-art-side')+'<h1 id="la-p-h" tabindex="-1">'+(S.t==='mix'?'אין כרגע שאלות לחזור עליהן':'אין שאלות בנושא הזה')+'</h1>'+
-      (S.t==='mix'?'<p class="la-sub">ליד כל שאלה יש כפתורים: ✓ פתרתי נכון, ✗ טעיתי, ↻ לחזור לזה. שאלה שסימנתם ״טעיתי״ או ״לחזור לזה״ תחכה לכם כאן.</p>':'')+
-      '<div class="la-endacts"><a class="la-btn primary" href="#learn">לרשימת הנושאים</a></div></div>';focusH();return;}
-  if(S.i>=n){paintEnd();return;}
-  var id=S.ids[S.i],q=byId(id),sol=q&&$(':scope > details.sol',q),steps=sol?$$(':scope > ol.steps > li',sol):[],lv=lvlOf(q),g=S.g[id],tn=topicNum(id);
-  var h='<div class="la-wrap la-sheetp">'+EXIT+'<h1 id="la-p-h" class="la-exh" tabindex="-1">'+
-    exHead([S.t==='mix'?'תרגול טעויות':S.sub?'תרגול חוזר':'תרגול',tn?'נושא '+tn:'','שאלה '+(S.i+1)+' מתוך '+n,LVL[lv]?'רמה: <span class="la-lv l'+lv+'">'+LVL[lv]+'</span>':''])+'</h1>'+
-    '<p class="la-exsub">'+esc(groupName(id))+'</p><hr class="la-rule">'+
-    '<div class="la-qbox"></div><p class="la-note"><span aria-hidden="true">✍️</span> פתרו על דף, ורק אז בדקו.</p>'+
-    '<div class="la-hints" '+(steps.length?'':'hidden')+'><ol class="la-hl" aria-live="polite"></ol></div>'+
-    '<div class="la-ladder"></div><section class="la-solw" hidden aria-labelledby="la-sol-h"><h2 id="la-sol-h" tabindex="-1">הפתרון המלא</h2><div class="la-sol"></div></section>'+
-    '<div class="la-grade" hidden><p class="la-gq" id="la-gq">איך הלך לכם?</p><div class="la-gb" role="group" aria-labelledby="la-gq">'+
-    '<button type="button" class="la-g la-gok" data-g="ok" aria-pressed="false"><span aria-hidden="true">✓</span> פתרתי נכון</button>'+
-    '<button type="button" class="la-g la-gbad" data-g="bad" aria-pressed="false"><span aria-hidden="true">✗</span> טעיתי</button>'+
-    '<button type="button" class="la-g la-gr" data-g="r" aria-pressed="false"><span aria-hidden="true">↻</span> לחזור לזה</button></div>'+
-    '<button type="button" class="la-btn primary la-qnext" hidden>'+(S.i+1<n?'לשאלה הבאה <span aria-hidden="true">←</span>':'לסיכום <span aria-hidden="true">←</span>')+'</button></div>'+toolsRow()+'</div>';
-  body.innerHTML=h;$('.la-qbox',body).appendChild(qClone(q));fixScroll(body);
-  if(sol){var sb=$('.la-sol',body);[].forEach.call(sol.children,function(x){if(x.tagName!=='SUMMARY')sb.appendChild(cl(x));});}
-  var hl=$('.la-hl',body);steps.forEach(function(li,k){var x=cl(li),lb=document.createElement('span');lb.className='la-hk';lb.textContent='רמז '+(k+1)+' מתוך '+steps.length;x.insertBefore(lb,x.firstChild);x.hidden=true;x.setAttribute('data-hint',k+1);hl.appendChild(x);});
-  ladder(steps.length,!!sol);
-  if(g)paintGrade(g);
-  if(enter!==false)focusH();}
-function focusH(){var h=$('#la-p-h',app);if(h)h.focus({preventScroll:true});app.scrollTop=0;}
-function ladder(n,hasSol){var body=$('#la-pbody',app),ld=$('.la-ladder',body),hl=$('.la-hl',body);
-  $$('li[data-hint]',hl).forEach(function(li,k){li.hidden=k>=S.h;});
-  $('.la-hints',body).hidden=!n||!S.h;
-  if(!hasSol){$('.la-grade',body).hidden=false;ld.innerHTML='';return;}
-  if(S.s){$('.la-solw',body).hidden=false;$('.la-grade',body).hidden=false;$('.la-hints',body).hidden=true;ld.innerHTML='';return;}
-  ld.innerHTML=(n&&S.h<n?'<button type="button" class="la-btn la-hint"><span aria-hidden="true">💡</span> '+(S.h?'רמז נוסף':'רמז')+' <small>('+(S.h+1)+' מתוך '+n+')</small></button>':'')+
-    '<button type="button" class="la-btn '+(n&&S.h<n?'la-quiet':'primary')+' la-showsol">הצגת הפתרון המלא</button>';}
-function paintGrade(g){var body=$('#la-pbody',app);$$('.la-g',body).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===g?'true':'false');});$('.la-qnext',body).hidden=!g;}
-function grade(g){var id=S.ids[S.i];S.g[id]=g;saveS();mark(id,g==='ok'?{s:'ok',r:0}:g==='bad'?{s:'bad'}:{r:1});paintGrade(g);
-  say(g==='ok'?'סומן: פתרתי נכון.':g==='bad'?'סומן: טעיתי. השאלה תחכה לכם בתרגול הטעויות.':'סומן: לחזור לזה.');$('#la-pbody .la-qnext',app).focus();}
-/* the end: a graded exam cover. Score in a hand-drawn circle, the questions to go back to in a table */
-function paintEnd(){var body=$('#la-pbody',app),lv={};S.ids.forEach(function(id){var q=byId(id);lv[id]=q?lvlOf(q):'';});
-  var r=core.score(S.ids,S.g,lv),tp=S.t==='mix'?null:topic(S.t),T=topics(),nt=tp?T[tp.i+1]:null,mst=tp&&isMastered(tp.id);
-  var h='<div class="la-wrap la-sheetp la-cover"><p class="la-exh la-exh-s">'+exHead([S.t==='mix'?'תרגול טעויות':'תרגול',tp?'נושא '+tp.num:'','סיכום'])+'</p>'+
-    '<div class="la-coverhead"><div class="la-score" aria-hidden="true"><b>'+r.ok+'</b><span>מתוך '+r.n+'</span></div><div class="la-coverx">'+
-    '<h1 id="la-p-h" tabindex="-1">סיימתם את התרגול</h1>'+(tp?'<p class="la-exsub">'+esc(tp.title)+'</p>':'')+
-    '<p class="la-sum">פתרתם נכון '+r.ok+' מתוך '+r.n+'.</p>'+(tp&&!S.sub&&r.eN?'<p class="la-sub">בשאלות ברמת מבחן: '+r.eOk+' מתוך '+r.eN+'.</p>':'')+'</div>'+art('done',160,160,'la-art-side')+'</div>';
-  if(tp&&!S.sub&&r.offer&&master(tp.id))h+=mst?'<p class="la-offer la-offer-done"><span aria-hidden="true">🏅</span> הנושא מסומן ׳שלטתי בנושא׳.</p>':
-    '<div class="la-offer"><p><b>יפה מאוד!</b> פתרתם נכון לפחות 80% משאלות רמת המבחן. לסמן ׳שלטתי בנושא׳?</p><button type="button" class="la-btn primary" data-la-master-yes="'+tp.id+'"><span aria-hidden="true">🏅</span> כן, לסמן</button></div>';
-  if(r.wrong.length)h+='<div class="la-wscroll"><table class="la-wtab"><caption>'+(r.wrong.length===1?'לחזור עליה':'לחזור עליהן')+'</caption><thead><tr><th scope="col">השאלה</th><th scope="col">הסימון שלכם</th></tr></thead><tbody>'+
-    r.wrong.map(function(id){var g=S.g[id];return '<tr><td>'+esc(cut(qLabel(id),110))+'</td><td><span class="la-wt la-wt-'+(g||'none')+'">'+(g==='bad'?'✗ טעיתי':g==='r'?'↻ לחזור לזה':'בלי סימון')+'</span></td></tr>';}).join('')+'</tbody></table></div>';
-  h+='<div class="la-endacts">'+(r.wrong.length?'<button type="button" class="la-btn primary" data-la-again><span aria-hidden="true">🎯</span> לתרגל שוב את הטעויות</button>':'')+
-    (tp?'<button type="button" class="la-btn" data-la-relearn="'+tp.id+'"><span aria-hidden="true">📖</span> ללמוד שוב</button>':'')+
-    (nt?'<a class="la-btn'+(r.wrong.length?'':' primary')+'" href="#learn/'+nt.id+'">לנושא הבא: '+esc(nt.num+' · '+cut(nt.title,34))+' <span aria-hidden="true">←</span></a>':'')+
-    '<a class="la-btn la-quiet" href="#learn">לרשימת הנושאים</a></div></div>';
-  body.innerHTML=h;fixScroll(body);focusH();}
-app.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b||!S||!$('#la-prac',app).contains(b))return;
-  var id=S.ids[S.i],q=byId(id),sol=q&&$(':scope > details.sol',q),n=sol?$$(':scope > ol.steps > li',sol).length:0;
-  if(b.classList.contains('la-hint')){S.h=Math.min(n,S.h+1);saveS();ladder(n,!!sol);var nb=$('#la-pbody .la-hint',app)||$('#la-pbody .la-showsol',app);if(nb)nb.focus();}
-  else if(b.classList.contains('la-showsol')){S.s=1;saveS();ladder(n,!!sol);$('#la-sol-h',app).focus();}
-  else if(b.dataset.g)grade(b.dataset.g);
-  else if(b.classList.contains('la-qnext')){S.i++;S.h=0;S.s=0;saveS();paintQ();}
-  else if(b.hasAttribute('data-la-again')){var w=S.ids.filter(function(x){return S.g[x]!=='ok';});newSession(S.t,w,1);paintQ();}
-  else if(b.dataset.laRelearn){var tt=topic(b.dataset.laRelearn);tSave(tt.slug,{c:0});L.t=null;go('#learn/'+tt.id);}
-  else if(b.dataset.laMasterYes){setMastered(b.dataset.laMasterYes,true);var o=b.closest('.la-offer');o.innerHTML='<p><span aria-hidden="true">🏅</span> סומן: שלטתי בנושא. כל הכבוד!</p>';o.classList.add('la-offer-done');o.tabIndex=-1;o.focus();say('סומן: שלטתי בנושא.');}});
+var WS=null;
+function renderWorksheet(key){var v=$('#la-ws',app),mix=key==='mix',t=mix?null:topic(key),ids=mix?mixList():qsOf(t).map(function(q){return q.id;}),st=jget(WSK)[key]||{},open=Array.isArray(st.open)?st.open:[];
+  WS={key:key,ids:ids,t:t};v.dataset.ch=t?t.ch:'MO';var u=t&&units().filter(function(x){return x.n===t.unit;})[0];
+  var h='<header class="la-top"><a class="la-back" href="#board"><span aria-hidden="true">→</span> לוח הלימוד</a>'+(t?'<a class="la-back la-back2" href="#chapter/'+t.id+'">לפרק</a>':'')+'</header><article class="la-paper">'+
+    '<header class="la-wshead"><p class="la-kick">'+(t?'<span class="la-tag">'+esc(t.num)+'</span> '+esc(u?u.kick+' · '+u.name:''):'מחברת הטעויות')+'</p>'+
+    '<h1 id="la-w-h" tabindex="-1">'+(t?'דף עבודה: '+esc(t.title):'דף הטעויות שלי')+'</h1>'+
+    '<p class="la-wsmeta">'+core.fmtNum(ids.length,'שאלה אחת','שאלות')+(ids.length?' · פתרו על דף לפי הסדר':'')+'</p>'+
+    (ids.length?'<div class="la-wsact">'+(P.list().some(function(x){return x.id==='timer';})?'<button type="button" class="la-btn" data-open-tool="timer"><span aria-hidden="true">⏱️</span> טיימר</button>':'')+
+      '<button type="button" class="la-btn" data-la-print><span aria-hidden="true">🖨️</span> הדפסת הדף</button></div>':'')+'</header>';
+  if(!ids.length)h+='<div class="la-empty">'+art('empty',160,157,'la-art-empty')+'<p><b>'+(mix?'אין כרגע שאלות לחזור עליהן.':'אין שאלות בפרק הזה.')+'</b></p>'+
+    (mix?'<p>בכל דף עבודה, אחרי ״בדיקה״, מסמנים ✓, ✗ או ↻. שאלה שסימנתם ✗ או ↻ תחכה לכם כאן.</p>':'')+'<p><a class="la-btn primary" href="#board">ללוח הלימוד</a></p></div>';
+  else{var lastG=null,n=0;h+='<div class="la-wsq">';
+    ids.forEach(function(id){var q=byId(id),g=mix?groupOf(id):null;
+      if(mix&&g.id!==lastG){if(lastG!==null)h+='</ol>';lastG=g.id;h+='<h2 class="la-wsg" data-ch="'+esc(g.ch||'')+'">'+(g.num?'<span class="la-tag">'+esc(g.num)+'</span> ':'')+esc(g.title)+'</h2><ol class="la-wol" start="'+(n+1)+'">';}
+      else if(!mix&&n===0)h+='<ol class="la-wol">';
+      n++;var lv=lvlOf(q),k=n,isOpen=open.indexOf(id)>=0;
+      h+='<li class="la-wq" data-q="'+id+'"><div class="la-wqh"><span class="la-qnum" aria-hidden="true">'+k+'.</span><span class="sr">שאלה '+k+'</span>'+(LVL[lv]?'<span class="la-lv l'+lv+'">רמה: '+LVL[lv]+'</span>':'')+'</div><div class="la-wqb"></div>'+
+        '<button type="button" class="la-btn la-check" aria-expanded="'+isOpen+'" aria-controls="la-sol-'+k+'" data-la-check="'+id+'">'+(isOpen?'הסתרת הפתרון':'בדיקה')+'<span class="sr"> של שאלה '+k+'</span></button>'+
+        '<div class="la-wsol" id="la-sol-'+k+'"'+(isOpen?'':' hidden')+'><div class="la-solb"></div><div class="la-marks" role="group" aria-label="סימון לעצמי: שאלה '+k+'">'+
+        [['ok','✓','פתרתי נכון'],['bad','✗','טעיתי'],['r','↻','לחזור לזה']].map(function(b){return '<button type="button" class="la-mk la-mk-'+b[0]+'" data-la-mk="'+b[0]+'" aria-pressed="false"><span aria-hidden="true">'+b[1]+'</span> '+b[2]+'</button>';}).join('')+'</div></div></li>';});
+    h+='</ol></div><footer class="la-wsfoot"><div class="la-sumrow"><p class="la-sum" id="la-sum" aria-live="polite"></p>'+art('done',72,72,'la-art-done')+'</div><div class="la-offerw"></div><p class="la-wsnav">'+
+      (t?'<a href="#chapter/'+t.id+'">חזרה לפרק</a>'+(topics()[t.i+1]?' · <a href="#worksheet/'+topics()[t.i+1].id+'">לדף העבודה הבא</a>':''):'')+(t?' · ':'')+'<a href="#board">ללוח הלימוד</a></p></footer>';}
+  h+='</article>';v.innerHTML=h;
+  $$('.la-wq',v).forEach(function(li){var q=byId(li.dataset.q),sol=q&&$(':scope > details.sol',q);$('.la-wqb',li).appendChild(qClone(q));
+    if(sol){var sb=$('.la-solb',li);[].forEach.call(sol.children,function(x){if(x.tagName!=='SUMMARY')sb.appendChild(cl(x));});}else{var b=$('.la-check',li);b.hidden=true;$('.la-wsol',li).hidden=false;}});
+  v.hidden=false;fixScroll(v);paintMarks();app.scrollTop=0;
+  requestAnimationFrame(function(){if(st.y)app.scrollTop=st.y;var hh=$('#la-w-h',v);if(hh)hh.focus({preventScroll:true});});}
+function paintMarks(){if(!WS)return;var v=$('#la-ws',app),m=marks(),lv={};
+  $$('.la-wq',v).forEach(function(li){var e=m[li.dataset.q]||{};$$('[data-la-mk]',li).forEach(function(b){var k=b.dataset.laMk,on=k==='r'?!!e.r:e.s===k;b.setAttribute('aria-pressed',on?'true':'false');});});
+  WS.ids.forEach(function(id){var q=byId(id);lv[id]=q?lvlOf(q):'';});
+  var r=core.summary(WS.ids,m,lv),s=$('#la-sum',v);if(!s)return;s.textContent=core.sumText(r);
+  var d=$('.la-art-done',v);if(d)d.style.visibility=r.n&&r.marked===r.n?'visible':'hidden';
+  var o=$('.la-offerw',v),t=WS.t;if(!o)return;
+  if(t&&r.offer&&master(t.id))o.innerHTML=isMastered(t.id)?'<p class="la-offer la-offer-done"><span aria-hidden="true">🏅</span> הנושא מסומן ׳שלטתי בנושא׳.</p>':
+    '<div class="la-offer"><p><b>יפה מאוד!</b> פתרתם נכון לפחות 80% משאלות רמת המבחן. לסמן ׳שלטתי בנושא׳?</p><button type="button" class="la-btn primary" data-la-master-yes="'+t.id+'"><span aria-hidden="true">🏅</span> כן, לסמן</button></div>';
+  else o.innerHTML='';}
+app.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!WS||!$('#la-ws',app).contains(b))return;
+  if(b.dataset.laCheck){var li=b.closest('.la-wq'),w=$('.la-wsol',li),o=w.hidden;w.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.firstChild.textContent=o?'הסתרת הפתרון':'בדיקה';
+    var st=jget(WSK)[WS.key]||{},op=(Array.isArray(st.open)?st.open:[]).filter(function(x){return x!==b.dataset.laCheck;});if(o)op.push(b.dataset.laCheck);st.open=op;jset(WSK,WS.key,st);
+    if(o){fixScroll(w);say('הפתרון מוצג. אחרי שבדקתם, סמנו: פתרתי נכון, טעיתי או לחזור לזה.');}}
+  else if(b.dataset.laMk){var id=b.closest('.la-wq').dataset.q,x=core.toggle(marks()[id],b.dataset.laMk);mark(id,b.dataset.laMk==='r'?{r:x.r}:{s:x.s});paintMarks();
+    var on=b.getAttribute('aria-pressed')==='true';say(on?(b.dataset.laMk==='ok'?'סומן: פתרתי נכון.':b.dataset.laMk==='bad'?'סומן: טעיתי.':'סומן: לחזור לזה.'):'הסימון בוטל.');}
+  else if(b.hasAttribute('data-la-print')){try{window.print();}catch(err){}}
+  else if(b.dataset.laMasterYes){setMastered(b.dataset.laMasterYes,true);paintMarks();var of=$('#la-ws .la-offerw .la-offer',app);if(of){of.tabIndex=-1;of.focus();}say('סומן: שלטתי בנושא. כל הכבוד!');}});
 
 /* ---------- clicks anywhere in the app ---------- */
-app.addEventListener('click',function(e){var b=e.target.closest('[data-la-go],[data-la-topic],[data-la-practice],[data-la-listen],[data-la-learned],[data-la-mocks],[data-la-doc]');if(!b)return;
-  if(b.dataset.laGo){e.preventDefault();if(b.dataset.laNew==='mix'){startPractice('mix');return;}go(b.dataset.laGo);}
-  else if(b.dataset.laTopic)topicSheet(b.dataset.laTopic,b);
-  else if(b.dataset.laPractice){if(sheet.open)sheet.close();startPractice(b.dataset.laPractice);}
-  else if(b.hasAttribute('data-la-listen')){var t=topic(b.dataset.laListen)||(cur&&topic(cur.t));listen(t);if(sheet.open&&b.closest('#la-sheet'))sheet.close();}
-  else if(b.dataset.laLearned){var tt=topic(b.dataset.laLearned);tSave(tt.slug,{l:1});P.store.setJSON(UK,{u:tt.unit,n:next().t.unit});go('#learn');
-    setTimeout(function(){var nb=$('[data-la-topic="'+tt.id+'"]',app);if(nb){nb.focus({preventScroll:true});nb.scrollIntoView({block:'center'});}say('כל הכבוד! סימנתם שסיימתם ללמוד את הנושא. עכשיו כדאי לתרגל אותו.');},40);}
+app.addEventListener('click',function(e){var b=e.target.closest('[data-la-listen],[data-la-mocks],[data-la-doc]');if(!b)return;
+  if(b.hasAttribute('data-la-listen'))listen(topic(b.dataset.laListen));
   else if(b.hasAttribute('data-la-mocks'))mockSheet(b);
   else if(b.dataset.laDoc){if(sheet.open)sheet.close();goDoc(b.dataset.laDoc);}});
-/* keyboard: arrows move between cards (RTL-aware), Esc goes back to the path */
+/* Esc goes back to the board */
 document.addEventListener('keydown',function(e){if(!on||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
   var el=e.target;if(el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)))return;
-  if(e.key==='Escape'&&cur&&cur.v!=='home'){e.preventDefault();go('#learn');return;}
-  if(cur&&cur.v==='learn'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){if(el&&el.closest&&el.closest('.tscroll'))return;
-    var rtl=getComputedStyle(app).direction!=='ltr',fwd=(e.key==='ArrowLeft')===rtl,n=deck(topic(L.t)).cards.length;
-    if(fwd&&L.i<n-1){e.preventDefault();showCard(L.i+1);}else if(!fwd&&L.i>0){e.preventDefault();showCard(L.i-1);}}});
+  if(e.key==='Escape'&&cur&&cur.v!=='board'){e.preventDefault();go('#board');}});
 
 /* ---------- leaving the app when something else takes you into the document ---------- */
 var reT=0;
@@ -7426,40 +7256,39 @@ document.addEventListener('close',function(e){if(!on||e.target===sheet)return;se
 document.addEventListener('focusin',function(e){if(!on||!lesson)return;var t=e.target;if(app.contains(t)||!lesson.contains(t)||t.closest('dialog,#tfloat'))return;
   showDoc();var r=t.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)t.scrollIntoView({block:'center'});});
 P.on('focus',function(id){if(id&&on)showDoc();});
-/* the narration dock's title and the mock timer chip point into the document */
 document.addEventListener('click',function(e){if(!on)return;var w=e.target.closest('.narr-dock-where');
   if(w){var st=window.__narr&&__narr.state&&__narr.state(),p=st&&st.last>=0?__narr.players[st.last]:null,sec=p&&p.el.closest('section.topic');
-    if(sec&&topic(sec.id)){e.stopPropagation();e.preventDefault();go('#learn/'+sec.id);}else showDoc();return;}
+    if(sec&&topic(sec.id)){e.stopPropagation();e.preventDefault();go('#chapter/'+sec.id);}else showDoc();return;}
   if(e.target.closest('#tfBtn'))showDoc();},true);
-/* a link to the route you are on (e.g. the top bar's #learn after a search) still switches the view */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#learn"],a[href^="#practice"]');
+/* a link to the route you are on (e.g. the top bar's #board after a search) still switches the view */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#board"],a[href^="#chapter/"],a[href^="#worksheet/"]');
   if(a&&!e.defaultPrevented&&a.hash===location.hash){e.preventDefault();route();}});
-/* the page and the tracker changed something the path shows */
-function refresh(){if(on&&cur&&cur.v==='home')renderHome();}
-document.addEventListener('change',function(e){if(e.target.matches&&e.target.matches('input[data-master]'))refresh();});
-P.on('track:changed',refresh);P.on('backup:imported',refresh);
+/* the page and the tracker changed something the board or the worksheet shows */
+function refresh(){if(!on||!cur)return;if(cur.v==='board'){var k=SEL;renderBoard();SEL=k;paintDay();}else if(cur.v==='worksheet')paintMarks();}
+document.addEventListener('change',function(e){if(e.target.matches&&e.target.matches('input[data-master],input[data-key]')&&!app.contains(e.target))refresh();});
+P.on('track:changed',function(){if(cur&&cur.v==='worksheet')paintMarks();else refresh();});P.on('backup:imported',refresh);
 
 /* ---------- entry points in the document: hero and top bar ---------- */
-function entries(){var hero=$('.hero-cta');if(hero&&!$('.la-entry',hero)){var a=document.createElement('a');a.className='cta primary la-entry';a.href='#learn';
-    a.innerHTML='<span aria-hidden="true">🧭</span> מסלול הלימוד';hero.insertBefore(a,hero.firstChild);}
-  var bar=$('#prog .prog-in');if(bar&&!$('.la-entry-bar',bar)){var b=document.createElement('a');b.className='prog-toc la-entry-bar';b.href='#learn';b.setAttribute('aria-label','מסלול הלימוד');
-    b.innerHTML='<span aria-hidden="true">🧭</span><span class="la-eb-l">מסלול הלימוד</span><span class="la-eb-s" aria-hidden="true">מסלול</span>';
+function entries(){var hero=$('.hero-cta');if(hero&&!$('.la-entry',hero)){var a=document.createElement('a');a.className='cta primary la-entry';a.href='#board';
+    a.innerHTML='<span aria-hidden="true">🗓️</span> לוח הלימוד';hero.insertBefore(a,hero.firstChild);}
+  var bar=$('#prog .prog-in');if(bar&&!$('.la-entry-bar',bar)){var b=document.createElement('a');b.className='prog-toc la-entry-bar';b.href='#board';b.setAttribute('aria-label','לוח הלימוד');
+    b.innerHTML='<span aria-hidden="true">🗓️</span><span class="la-eb-l">לוח הלימוד</span><span class="la-eb-s" aria-hidden="true">לוח</span>';
     var tb=$('#toolsBtn',bar);bar.insertBefore(b,tb||$('#tocBtn',bar));}}
 
-P.register({id:'learn',icon:'🧭',title:'מסלול הלימוד',desc:'ללמוד נושא בכרטיסים קצרים, ולתרגל אותו שאלה אחרי שאלה.',key:'l',order:5,action:function(){go('#learn');}});
+P.register({id:'learn',icon:'🗓️',title:'לוח הלימוד',desc:'מה לומדים היום, כל הפרקים ודפי עבודה בסגנון מבחן.',key:'l',order:5,action:function(){go('#board');}});
 
 function boot(){if(booted)return;booted=true;lesson=$('.lesson');if(!lesson){html.classList.add('la-ready');return;}
   lesson.insertBefore(app,lesson.firstChild);entries();
+  ['tool:learn:t','tool:learn:topic','tool:learn:unit'].forEach(function(k){P.store.del(k);});   // keys of the earlier version
   var r=core.parseRoute(location.hash);
-  if(core.isApp(r))render(r);
+  if(core.isApp(r)){if(r.old)try{history.replaceState(history.state,'',location.pathname+location.search+core.hashOf(r));}catch(e){}render(r);}
   else if(r.v==='doc'&&byId(r.id))showDoc();
-  else{var last=core.parseRoute(P.store.get(RK)||'');if(!core.isApp(last))last={v:'home'};
+  else{var last=core.parseRoute(P.store.get(RK)||'');if(!core.isApp(last))last={v:'board'};
     if(r.v!=='tool')try{history.replaceState(history.state,'',location.pathname+location.search+core.hashOf(last));}catch(e){}
     render(last);}
   addEventListener('hashchange',route);html.classList.add('la-ready');}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);
-window.PrepLearn={core:core,go:go,deck:function(id){var t=topic(id);return t?deck(t):null;},route:function(){return cur;},
-  card:function(id,i){var t=topic(id),d=t&&deck(t);return d&&d.cards[i]?cardEl(t,d,d.cards[i],i):null;}};
+window.PrepLearn={core:core,go:go,route:function(){return cur;},assets:function(){return AS;},days:function(){return planDays().map(function(x){return {key:x.key,kind:x.kind,topics:x.topics.map(function(t){return t.id;})};});}};
 })();
 </script>
 <script>/* tools/10-calc · מחשבון (id "calc", key "c").
