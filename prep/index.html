@@ -1472,207 +1472,282 @@ html.js:not(.narr-used) .narr-dock,html.js:not(.narr-used) .narr-dock-sp{display
 @media (max-width:600px){.tooldlg,.tooldlg.wide{margin:auto 0 0;width:100%;max-width:100%;max-height:92svh;border-radius:var(--r-lg) var(--r-lg) 0 0}.tool-body{padding:10px 14px 22px}.tools-grid{grid-template-columns:1fr}}
 @media print{.tooldlg,.prog-tools,.hero-tools{display:none!important}}
 
-/* 05-learn · מסלול הלימוד: a full-screen app view over the document (fixed, its own scroll), site tokens only */
+/* 05-learn · מסלול הלימוד: a full-screen view over the document (fixed, its own scroll), in the page's own language:
+   the navy grid hero, Secular One headings, IBM Plex Sans Hebrew / Mono, chapter colours (--ch), squared number tags,
+   notebook pages and exam sheets. Site tokens only, so light, dark and the display settings all work. */
 /* until the app has decided (a moment after load), the document waits hidden; it shows anyway after 2.5s if the script fails */
 html.js:not(.la-ready) .lesson>:not(#learn-app):not(dialog){animation:la-wait 2.5s linear both}
 @keyframes la-wait{0%,99%{visibility:hidden}100%{visibility:visible}}
 html.la-on{overflow:hidden}
 #learn-app.la{position:fixed;inset:0;z-index:35;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  background-color:var(--paper);background-image:radial-gradient(var(--grid) 1.2px,transparent 1.6px);background-size:24px 24px;
-  color:var(--ink);font-family:var(--font-body);line-height:1.6;padding-top:env(safe-area-inset-top,0px);--la-dock:0px;--amp:min(86px,19vw)}
+  background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6;padding-top:env(safe-area-inset-top,0px);--la-dock:0px}
 .la *,.la *::before,.la *::after{box-sizing:border-box}
-.la-v{max-width:660px;margin:0 auto;padding:0 16px calc(28px + var(--la-dock) + env(safe-area-inset-bottom,0px))}
-.la h1,.la h2{margin:0}
+.la-v{max-width:720px;margin:0 auto;padding:0 16px calc(28px + var(--la-dock) + env(safe-area-inset-bottom,0px))}
+.la h1,.la h2,.la h3{margin:0}
 .la a{color:var(--accent)}
 .la :is(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .la [tabindex="-1"]:focus{outline:none}
-.la-kick{margin:0;color:var(--muted);font-size:.86rem;font-weight:700}
-.la-sub{color:var(--muted);margin:6px 0 0;font-size:1.02rem}
+.la-kick{margin:0;color:var(--muted);font-size:.86rem;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.la-sub{color:var(--muted);margin:4px 0 0;font-size:1rem}
+.la-art[hidden]{display:none!important}
+/* the squared number tag ("03"), like the topic headings' number, in Mono */
+.la-tag{display:inline-block;min-width:2.3em;padding:1px 6px;border-radius:5px;background:var(--ch,var(--accent));color:var(--surface);font:600 .8rem/1.5 var(--font-mono);text-align:center;font-variant-numeric:tabular-nums;vertical-align:.1em}
 
-/* ---------- buttons ---------- */
-.la-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 20px;border-radius:16px;border:2px solid var(--line);
-  background:var(--surface);color:var(--ink);font:700 1.06rem/1.3 var(--font-body);text-decoration:none;cursor:pointer;box-shadow:inset 0 -4px 0 var(--line);text-align:center}
+/* ---------- buttons: squared, flat, quiet ---------- */
+.la-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:8px;border:1.5px solid var(--control);
+  background:var(--surface);color:var(--ink);font:700 1rem/1.3 var(--font-body);text-decoration:none;cursor:pointer;text-align:center}
 .la .la-btn{color:var(--ink)}
-.la .la-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.la .la-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .la-btn:hover{border-color:var(--accent)}
-.la-btn:active{transform:translateY(2px)}
-.la-btn:disabled{opacity:.45;cursor:default;transform:none}
-.la .la-btn.la-ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.la-btn:disabled{opacity:.45;cursor:default}
+.la .la-btn.la-quiet{background:transparent;border-color:transparent;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.la-btn small{font-weight:600}
 .la-wide{width:100%}
-.la-link{background:none;border:0;color:var(--accent);font:600 1rem var(--font-body);text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:8px 10px;cursor:pointer}
-.la-ib{flex:none;width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.3rem;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 -3px 0 var(--line)}
+.la-link{background:none;border:0;color:var(--accent);font:600 1rem var(--font-body);text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:8px 6px;cursor:pointer}
+.la-ib{flex:none;width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.15rem;line-height:1;display:grid;place-items:center;cursor:pointer}
+.la-ib:hover{border-color:var(--accent)}
+.la-ib:disabled{opacity:.4;cursor:default}
 .la-ib[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 
-/* ---------- home ---------- */
-.la-wrap{padding-top:18px}
-.la-hero{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--sh-1);padding:20px clamp(16px,4vw,26px);display:flex;flex-direction:column;gap:10px}
-.la-hero h1{font:400 clamp(1.8rem,7vw,2.3rem)/1.2 var(--font-display)}
-.la-days{margin:0;font-weight:700;font-size:1.08rem;color:var(--ink)}
-.la-go{flex-direction:column;gap:2px;min-height:68px;margin-top:4px;width:100%}
-.la-go span{font-size:1.15rem}
-.la-go small{font-weight:600;font-size:.95rem;opacity:.92}
-.la-today{background:var(--accent-soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.la-today p{margin:0}
-.la-today-h{font-weight:700;color:var(--ink)}
-.la-today-m{color:var(--muted);font-size:.92rem}
-.la-today a{font-weight:600}
-.la-tiles{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.la-tiles li{display:flex}
-.la-tile{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:118px;padding:14px;border-radius:20px;border:1.5px solid var(--line);
-  background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer;box-shadow:inset 0 -4px 0 var(--line)}
-.la-tile:hover{border-color:var(--accent)}
-.la-ti{font-size:1.7rem;line-height:1.2}
-.la-tile b{font-size:1.05rem;line-height:1.3}
-.la-tile small{color:var(--muted);font-size:.88rem;line-height:1.4}
-.la-unit{margin-top:30px}
-.la-banner{display:grid;grid-template-columns:1fr auto;grid-template-areas:"k c" "h c";column-gap:12px;background:var(--ch);color:var(--surface);border-radius:20px;padding:16px 18px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
-.la-banner h2{grid-area:h;font:400 1.45rem/1.25 var(--font-display);color:var(--surface)}
-.la-bk{grid-area:k;margin:0;font-weight:700;font-size:.9rem;color:var(--surface)}
-.la-bc{grid-area:c}
-.la-bc{margin:0;align-self:center}
-.la-bc b{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:2px 12px;font-size:1.05rem;font-variant-numeric:tabular-nums}
-.la-path{list-style:none;margin:0;padding:24px 0 6px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.la-node{transform:translateX(calc(var(--zz,0) * var(--amp)));display:flex;justify-content:center}
-.la-nb{display:flex;flex-direction:column;align-items:center;gap:6px;width:170px;max-width:calc(100vw - 2*var(--amp) - 24px);padding:4px;border:0;border-radius:18px;background:none;color:var(--ink);font:inherit;cursor:pointer}
-.la-ring{display:block;width:88px;height:88px;border-radius:50%;padding:6px;background:conic-gradient(var(--ch) calc(var(--p,0)*1%),var(--line) 0)}
-.la-disc{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ch-soft);border:3px solid var(--surface);box-shadow:inset 0 -5px 0 rgba(0,0,0,.12);font-size:1.9rem;line-height:1}
-.la-nb:hover .la-disc{filter:brightness(1.05)}
-.is-next .la-disc{background:var(--ch)}
-.is-done .la-ring{background:var(--good)}
-.is-done .la-disc{background:var(--good-soft)}
-.la-ck{position:absolute;bottom:-6px;inset-inline-end:-6px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--good);color:var(--surface);border:3px solid var(--surface);font:700 .95rem/1 var(--font-body)}
-.la-nl{font-weight:600;font-size:.96rem;line-height:1.3;text-align:center}
-.la-nl b{color:var(--ch)}
-.la-bubble{position:relative;display:inline-block;background:var(--surface);color:var(--ink);border:2px solid var(--ch);border-radius:12px;padding:3px 12px;font:700 .9rem/1.4 var(--font-body);white-space:nowrap;margin-bottom:4px}
-.la-bubble::after{content:"";position:absolute;bottom:-7px;left:50%;width:10px;height:10px;background:var(--surface);border:2px solid var(--ch);border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
-@media (prefers-reduced-motion:no-preference){:root:not([data-dsp-motion]) .is-next .la-ring{animation:la-pulse 2.4s ease-in-out infinite}}
-@keyframes la-pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 7px var(--ch-soft)}}
-.la-before{margin-top:34px}
-.la-before h2{font:400 1.4rem/1.3 var(--font-display)}
-.la-before .la-tiles{margin-top:10px}
+/* ---------- home: the syllabus board ---------- */
+.la-wrap{padding-top:0}
+.la-strip{position:relative;isolation:isolate;overflow:hidden;margin:0 -16px;padding:20px 16px 16px;background:#0c1631;color:#fff;border-radius:0 0 16px 16px}
+.la-strip::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+  linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/30px 30px,
+  linear-gradient(160deg,#101d44 0%,#1a2b6d 60%,#253a8f 100%)}
+.la-art-hero{position:absolute;z-index:-1;top:12px;left:6px;width:min(40%,420px);height:auto;pointer-events:none}
+.la-strip-in{display:flex;flex-direction:column;gap:12px}
+.la-strip-t,.la-cd{max-width:60%}
+.la-strip-k{align-self:flex-start;margin:0 0 6px;display:inline-block;padding:2px 12px;border-radius:999px;font-size:.84rem;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
+.la-strip h1{font:400 clamp(1.7rem,6vw,2.3rem)/1.15 var(--font-display);color:#fff}
+.la-cd{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;color:#fff;font-weight:600}
+.la-cd-n{font:600 clamp(2.5rem,10vw,3.4rem)/1 var(--font-mono);color:#ffd27a;font-variant-numeric:tabular-nums}
+.la .la-go{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:10px 16px;border-radius:10px;background:#ffd27a;color:#0c1631;text-decoration:none}
+.la .la-go:focus-visible{outline-color:#fff}
+.la-go-x{display:flex;flex-direction:column;min-width:0}
+.la-go-k{font-weight:700;font-size:.88rem}
+.la-go-t{font-weight:700;font-size:1.08rem;line-height:1.35}
+.la-go .la-tag{background:#0c1631;color:#ffd27a}
+.la-go-a{flex:none;font-size:1.4rem;line-height:1}
+.la-go:hover .la-go-a{transform:translateX(-3px)}
+@media (max-width:379px){.la-art-hero{display:none}.la-strip-t,.la-cd{max-width:none}}
+.la-links{margin:14px 0 0}
+.la-links ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.la-lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:600 .95rem var(--font-body);cursor:pointer}
+.la-lk:hover{border-color:var(--accent)}
+.la-lk-n{font:600 .82rem/1.5 var(--font-mono);padding:0 7px;border-radius:5px;background:var(--pen-soft);color:var(--pen)}
+.la-before{margin-top:26px;padding-top:14px;border-top:1.5px dashed var(--line)}
+.la-before h2{font:700 .95rem var(--font-body);color:var(--muted);margin-bottom:8px}
+/* today's plan as a ticket: a date stub, a perforation, the plan */
+.la-ticket{position:relative;display:grid;grid-template-columns:auto 1fr;margin-top:16px;background:var(--surface);border:2px dashed var(--control);border-radius:12px}
+.la-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:84px;padding:12px 10px;
+  background:var(--accent-soft);color:var(--ink);border-inline-end:2px dashed var(--control);border-radius:0 10px 10px 0;text-align:center}
+.la-stub span{font-size:.8rem;font-weight:700;color:var(--muted)}
+.la-stub b{font:600 1.35rem/1.2 var(--font-mono);color:var(--ink)}
+.la-stub::before,.la-stub::after{content:"";position:absolute;inset-inline-end:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
+.la-stub::before{top:-11px}.la-stub::after{bottom:-11px}
+.la-tk{padding:12px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.la-tk p{margin:0}
+.la-tk-h{font:700 .82rem var(--font-body);color:var(--muted)}
+.la-tk-w{font-size:1rem;line-height:1.55}
+.la-tk-m{color:var(--muted);font-size:.9rem}
+.la-tk a{font-weight:600}
+/* topics: unit tabs (a segmented control), then a list of rows */
+.la-syl{margin-top:24px}
+.la-syl-h{font:400 1.5rem/1.3 var(--font-display);margin-bottom:10px}
+.la-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:10px 10px 0 0;overflow:hidden;background:var(--surface)}
+.la-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:60px;padding:8px 6px 10px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:center;line-height:1.3}
+.la-tab+.la-tab{border-inline-start:1.5px solid var(--line)}
+.la-tab[aria-selected="true"]{background:var(--ch-soft);box-shadow:inset 0 -3px 0 var(--ch)}
+.la-tab:focus-visible{outline-offset:-4px}
+.la-tab-k{font:700 .8rem var(--font-body);color:var(--ch)}
+.la-tab-n{font-weight:600;font-size:.92rem}
+.la-tab-c{font:500 .76rem var(--font-mono);color:var(--muted)}
+.la-up{background:var(--surface);border:1.5px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
+.la-uhead{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1.5px solid var(--line)}
+.la-uhead p{margin:0}
+.la-art-u{flex:none;width:84px;height:auto}
+.la-uk{font:700 .84rem var(--font-body);color:var(--muted)}
+.la-un{font:400 1.3rem/1.3 var(--font-display)}
+.la-uq{color:var(--muted);font-size:.9rem;line-height:1.45}
+.la-rows{list-style:none;margin:0;padding:0}
+.la-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"tag txt" ". act";gap:4px 12px;padding:12px 14px 14px;border-bottom:1.5px solid var(--line)}
+.la-row:last-child{border-bottom:0}
+.la-row::after{content:"";position:absolute;bottom:-1.5px;inset-inline-start:0;height:3px;width:calc(var(--p,0) * 1%);background:var(--ch)}
+.la-row:last-child::after{bottom:0}
+.la-row>.la-tag{grid-area:tag;margin-top:12px;align-self:start}
+.la-rt{grid-area:txt;min-width:0}
+.la-rt p{margin:0}
+.la-rh{font:inherit}
+.la-rb{display:block;width:100%;min-height:44px;padding:8px 0 2px;border:0;background:none;color:var(--ink);font:700 1.05rem/1.4 var(--font-body);text-align:start;cursor:pointer}
+.la-rb:hover{text-decoration:underline;text-underline-offset:.2em}
+.la-rs{color:var(--muted);font-size:.9rem}
+.la-ra{grid-area:act;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}
+.la-act{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:700 .95rem var(--font-body);text-decoration:none;cursor:pointer}
+.la .la-act{color:var(--ink)}
+.la .la-act.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.la-act:hover{border-color:var(--accent)}
+.la-ibs{font-size:1.05rem}
+.la-row.is-next{border-inline-start:4px solid var(--ch);background:var(--ch-soft)}
+.la-nextlbl{display:inline-block;margin-top:4px!important;padding:0 6px;border:1.5px solid var(--ch);border-radius:4px;font:700 .76rem/1.6 var(--font-body);color:var(--ink)}
+.la-row.is-done>.la-tag{background:var(--good)}
+.la-row.is-done::after{background:var(--good)}
+.la-row.is-done .la-rs{color:var(--good);font-weight:600}
+@media (min-width:640px){.la-row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"tag txt act";align-items:center}
+  .la-row>.la-tag{margin-top:0}.la-ra{margin-top:0}.la-art-u{width:112px}
+  .la-strip{margin:16px 0 0;border-radius:16px;padding:24px 24px 20px}}
 
 /* ---------- the sheet ---------- */
-.la-sheet{border:0;padding:0;background:var(--surface);color:var(--ink);border-radius:24px;width:min(480px,calc(100vw - 24px));max-height:90svh;box-shadow:var(--sh-2);font-family:var(--font-body);line-height:1.5}
+.la-sheet{border:1.5px solid var(--line);padding:0;background:var(--surface);color:var(--ink);border-radius:12px;width:min(480px,calc(100vw - 24px));max-height:90svh;box-shadow:var(--sh-2);font-family:var(--font-body);line-height:1.5}
 .la-sheet::backdrop{background:rgba(var(--scrim,9,15,30),.55)}
 .la-sh-in{padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px))}
 .la-sh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.la-sh-head h2{font:400 1.5rem/1.25 var(--font-display);margin-top:2px}
+.la-sh-head h2{font:400 1.45rem/1.25 var(--font-display);margin-top:2px}
 .la-sh-p{margin:10px 0 0;color:var(--muted)}
-.la-sh-acts{display:flex;flex-direction:column;gap:10px;margin:16px 0 4px}
-.la-big{justify-content:flex-start;text-align:start;gap:14px;padding:12px 16px;min-height:66px;width:100%}
-.la-big>span[aria-hidden]{font-size:1.6rem;line-height:1}
-.la-big b{display:block;font-size:1.1rem}
+.la-sh-acts{display:flex;flex-direction:column;gap:8px;margin:16px 0 4px}
+.la-big{justify-content:flex-start;text-align:start;gap:14px;padding:10px 14px;min-height:60px;width:100%}
+.la-big>span[aria-hidden]{font-size:1.4rem;line-height:1}
+.la-big b{display:block;font-size:1.06rem}
 .la-big small{display:block;font-weight:500;font-size:.9rem;color:var(--muted)}
 .la .la-big.primary small,.la-sheet .la-big.primary small{color:inherit;opacity:.92}
 .la-mst{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:14px 4px 0;border-top:1.5px solid var(--line);cursor:pointer}
 .la-mst input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--good);flex:none}
 .la-mst b{display:block}
 .la-mst small{display:block;color:var(--muted);font-size:.9rem}
-@media (max-width:600px){.la-sheet{margin:auto 0 0;width:100%;max-width:100%;border-radius:24px 24px 0 0}}
+@media (max-width:600px){.la-sheet{margin:auto 0 0;width:100%;max-width:100%;border-radius:14px 14px 0 0}}
 
-/* ---------- learn: cards ---------- */
-.la-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 0;background:var(--paper);border-bottom:1.5px solid var(--line)}
-.la-tt{flex:1;min-width:0;font:700 1.1rem/1.3 var(--font-body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.la-prog{padding:14px 0 4px;text-align:center}
-.la-dots{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0;padding:0}
-.la-dots li{width:11px;height:11px;border-radius:99px;background:var(--line)}
-.la-dots li.past{background:var(--ch-soft);box-shadow:inset 0 0 0 2px var(--ch)}
-.la-dots li.on{width:32px;background:var(--ch)}
-.la-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.la-bar i{display:block;height:100%;background:var(--ch);border-radius:inherit;transition:width .3s}
-.la-cnt{margin:6px 0 0;color:var(--muted);font-size:.9rem;font-weight:600}
-.la-stage{padding:8px 0 18px}
-.la-card{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--sh-1);padding:22px clamp(16px,4.5vw,30px);
-  font-size:1.18rem;line-height:1.75;display:flex;flex-direction:column;gap:14px;min-width:0}
+/* ---------- learn: a notebook page ---------- */
+.la-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 0;background:var(--paper);border-bottom:1.5px solid var(--line)}
+.la-nbt{flex:1;min-width:0}
+.la-tt{font:700 1.05rem/1.35 var(--font-body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.la-cnt{margin:0;color:var(--muted);font:500 .86rem/1.5 var(--font-mono);font-variant-numeric:tabular-nums}
+.la-stage{padding:14px 0 16px}
+/* the segmented ruler along the page's top edge: one mark per card */
+.la-ruler{display:flex;align-items:flex-end;gap:2px;height:12px;padding:0 6px}
+.la-ruler i{flex:1;height:6px;background:var(--line);border-radius:1px 1px 0 0}
+.la-ruler i.past{background:var(--ch);opacity:.5}
+.la-ruler i.on{height:12px;background:var(--ch)}
+.la-card{position:relative;--mg:30px;display:flex;flex-direction:column;gap:14px;min-width:0;
+  background-color:var(--surface);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;
+  border:1.5px solid var(--line);border-radius:2px 2px 10px 10px;box-shadow:var(--sh-1);padding:20px 16px 24px;padding-inline-start:calc(var(--mg) + 14px);font-size:1.18rem;line-height:1.75}
+.la-card::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:var(--mg);width:2px;background:var(--pen);opacity:.45}
 .la-card .la-body{display:flex;flex-direction:column;gap:14px;min-width:0}
 .la-card .la-body>*,.la-card .la-body>.lead{margin:0;min-width:0;max-width:none}
-.la-card .la-body>.lead{font-size:1.06em;color:var(--ink)}
+.la-card .la-body>.lead{font-size:1.05em;color:var(--ink)}
 .la-card ul,.la-card ol{margin:0;padding-inline-start:1.3em;display:flex;flex-direction:column;gap:8px}
-.la-card .tscroll{font-size:.86em;line-height:1.5}
+.la-card .tscroll{font-size:.86em;line-height:1.5;background:var(--surface)}
 .la-card svg.g{max-width:100%;height:auto;align-self:center}
 .la-card p.def,.la-card p.tip,.la-card p.warn,.la-card .exam-ans{font-size:1em}
 .la-ch{font:700 1.02rem/1.4 var(--font-body);color:var(--ch)}
 .la .la-big-h{font:400 clamp(1.7rem,6.5vw,2.1rem)/1.25 var(--font-display);color:var(--ink)}
+.la-art-card{float:left;width:110px;height:auto;margin:0 0 4px 4px}
+.la-open>.la-body,.la-open>.la-btn,.la-open>.la-meta{clear:both}
 .la-meta{margin:0;color:var(--muted);font-weight:600;font-size:1rem}
 .la-note{margin:0;color:var(--muted);font-size:1rem}
-.la-trapbox{background:var(--pen-soft);border-inline-start:5px solid var(--pen);border-radius:16px;padding:14px 16px}
-.la-trapbox::before{content:"⚠️ ";}
-.la-recap{padding:14px 16px;border-radius:16px}
+.la-trapbox{background:var(--pen-soft);border-inline-start:4px solid var(--pen);border-radius:0 6px 6px 0;padding:12px 16px}
+.la-trapbox::before{content:"⚠️ "}
+.la-recap{padding:14px 16px;border-radius:6px}
 .la-recap ul{gap:10px}
-.la-endacts{display:flex;flex-direction:column;gap:10px;margin-top:6px}
-.la-stepol>li{animation:none}
+.la-endacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+/* the stepper: step numbers sit in the margin column, left of the rule */
+.la-card ol.la-stepol{list-style:none;padding:0;counter-reset:la-st;gap:12px}
+.la-stepol>li{position:relative;counter-increment:la-st}
+.la-stepol>li::before{content:counter(la-st,decimal-leading-zero);position:absolute;top:.15em;inset-inline-start:calc(-1 * (var(--mg) + 14px));width:var(--mg);text-align:center;font:600 .78em/1.6 var(--font-mono);color:var(--pen)}
 .la-stepctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.la-stepctl .la-btn{flex:1 1 220px}
-.la-stepn{color:var(--muted);font-weight:700;font-size:1rem}
-.la-nav{position:sticky;bottom:var(--la-dock);z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 calc(10px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(to bottom,transparent,var(--paper) 22%)}
-.la-nav .la-btn{min-height:58px;font-size:1.12rem}
+.la-stepn{color:var(--muted);font:600 .9rem var(--font-mono)}
+/* one slim bottom bar: quiet "previous", "back to the list", primary "next" */
+.la-nav{position:sticky;bottom:calc(var(--la-dock) + 8px);z-index:3;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:6px 8px;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:10px;box-shadow:var(--sh-2)}
+.la-nav .la-next{min-width:120px;min-height:44px}
+.la .la-back{justify-self:center;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
 .la-next[hidden]{display:inline-flex!important;visibility:hidden}
-.la-in-l{animation:la-in-l .26s ease-out}
-.la-in-r{animation:la-in-r .26s ease-out}
-@keyframes la-in-l{from{opacity:.2;transform:translateX(-26px)}to{opacity:1;transform:none}}
-@keyframes la-in-r{from{opacity:.2;transform:translateX(26px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.la-in-l,.la-in-r{animation:none}.la-bar i{transition:none}}
+.la-in-l{animation:la-in-l .22s ease-out}
+.la-in-r{animation:la-in-r .22s ease-out}
+@keyframes la-in-l{from{opacity:.3;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes la-in-r{from{opacity:.3;transform:translateX(16px)}to{opacity:1;transform:none}}
+@media (min-width:700px){.la-card{--mg:52px;padding:26px 28px 30px;padding-inline-start:calc(var(--mg) + 18px);font-size:1.2rem}
+  .la-stepol>li::before{inset-inline-start:calc(-1 * (var(--mg) + 18px))}.la-art-card{width:140px}}
 
-/* ---------- practice ---------- */
-.la-ptop{gap:14px}
-.la-pbar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
-.la-pbar i{display:block;height:100%;width:0;background:var(--good);border-radius:inherit;transition:width .3s}
-.la-qn{font:400 1.7rem/1.25 var(--font-display);margin-top:2px}
-.la-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px}
-.la-chip{border:1.5px solid var(--line);border-radius:99px;padding:2px 12px;font-weight:700;font-size:.86rem;color:var(--muted);background:var(--surface);line-height:1.6}
-.la-chips .lvl{font-size:.86rem;padding:2px 12px;margin:0}
-.la-qbox .q{font-size:1.15rem;line-height:1.75;border-radius:22px;border:1.5px solid var(--line);padding:18px clamp(14px,4vw,24px)}
+/* ---------- practice: an exam sheet ---------- */
+.la-sheetp{margin-top:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:3px;box-shadow:var(--sh-1);padding:12px clamp(14px,4vw,28px) 24px}
+.la-exitrow{margin:0;display:flex;justify-content:flex-end}
+.la .la-exit{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.la-exh{margin:0;font:700 1rem/1.6 var(--font-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.la-exh-s{color:var(--muted);font-size:.92rem}
+.la-dot{color:var(--muted)}
+.la-lv.l1{color:var(--good)}.la-lv.l2{color:var(--accent)}.la-lv.l3{color:var(--pen)}
+.la-exsub{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.la-rule{border:0;border-top:3px double var(--control);margin:12px 0 16px}
+.la-qbox .q{font-size:1.15rem;line-height:1.75;border:1.5px solid var(--ink);border-radius:2px;box-shadow:none;background:var(--surface);padding:16px clamp(12px,3.5vw,20px)}
 .la-qbox .q .tscroll{font-size:.88em;line-height:1.5}
 .la-qbox .q svg.g{max-width:100%;height:auto}
 .la-qh{margin:0;font-weight:700}
-.la-pbody .la-note{margin:12px 2px 0}
-.la-hints{margin-top:14px}
-.la-hl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.la-hl>li{background:var(--sun-soft);border-radius:16px;padding:12px 16px;font-size:1.1rem;line-height:1.7}
-.la-hk{display:block;font-weight:700;font-size:.86rem;color:var(--sun)}
-.la-ladder{display:flex;flex-direction:column;gap:8px;margin:16px 0 0}
-.la-ladder small{font-weight:600;opacity:.85}
-.la-solw{margin-top:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:18px clamp(14px,4vw,24px)}
-.la-solw h2{font:700 1.15rem var(--font-body);color:var(--good);margin-bottom:10px}
+.la-pbody .la-note{margin:10px 2px 0}
+.la-hints{margin-top:18px}
+.la-hl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+/* hints: yellow sticky notes, slightly turned (straight with reduced motion) */
+.la-hl>li{background:var(--sun-soft);border-top:6px solid var(--sun);border-radius:2px;padding:10px 16px 14px;font-size:1.1rem;line-height:1.7;box-shadow:0 2px 8px rgba(0,0,0,.14);transform:rotate(-.8deg)}
+.la-hl>li:nth-child(even){transform:rotate(.7deg)}
+.la-hk{display:block;font-weight:700;font-size:.84rem;color:var(--ink)}
+.la-ladder{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.la-solw{margin-top:18px;border-top:3px double var(--control);padding-top:14px}
+.la-solw h2{font:700 1.1rem var(--font-body);color:var(--good);margin-bottom:10px}
 .la-sol{display:flex;flex-direction:column;gap:12px;font-size:1.1rem;line-height:1.75}
 .la-sol>*{margin:0;min-width:0}
 .la-sol ol,.la-sol ul{margin:0;padding-inline-start:1.4em;display:flex;flex-direction:column;gap:8px}
 .la-sol svg.g{max-width:100%;height:auto}
-.la-grade{margin-top:18px;display:flex;flex-direction:column;gap:10px}
-.la-gq{margin:0;font-weight:700;font-size:1.1rem}
-.la-gb{display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:520px){.la-gb{grid-template-columns:repeat(3,1fr)}}
-.la .la-gok[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--surface);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
-.la .la-gbad[aria-pressed="true"]{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
-.la .la-gr[aria-pressed="true"]{background:var(--sun-soft);border-color:var(--sun);color:var(--ink)}
-.la-qnext{margin-top:4px}
-.la-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 6px;padding-top:16px;border-top:1.5px dashed var(--line)}
-.la-tool{min-height:44px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 16px;font:600 .96rem var(--font-body);cursor:pointer}
+.la-grade{margin-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.la-gq{margin:0;font-weight:700;font-size:1.05rem}
+/* grading: one segmented control of three */
+.la-gb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border:1.5px solid var(--control);border-radius:8px;overflow:hidden}
+.la-g{min-height:52px;padding:6px 8px;border:0;background:var(--surface);color:var(--ink);font:700 .98rem/1.3 var(--font-body);cursor:pointer}
+.la-g+.la-g{border-inline-start:1.5px solid var(--control)}
+.la-g:hover{background:var(--accent-soft)}
+.la .la-g:focus-visible{outline-offset:-4px}
+.la .la-gok[aria-pressed="true"]{background:var(--good);color:var(--surface)}
+.la .la-gbad[aria-pressed="true"]{background:var(--bad-soft);color:var(--ink);box-shadow:inset 0 -4px 0 var(--bad)}
+.la .la-gr[aria-pressed="true"]{background:var(--sun-soft);color:var(--ink);box-shadow:inset 0 -4px 0 var(--sun)}
+.la-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 0;padding-top:14px;border-top:1.5px dashed var(--line)}
+.la-tools-k{color:var(--muted);font-size:.9rem;font-weight:600}
+.la-tool{min-height:44px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 12px;font:600 .94rem var(--font-body);cursor:pointer}
 .la-tool:hover{border-color:var(--accent)}
-.la-pend h1{font:400 clamp(1.8rem,7vw,2.2rem)/1.25 var(--font-display);margin-top:4px}
-.la-score{margin:14px 0 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.la-score b{font:400 3.4rem/1 var(--font-display);color:var(--good)}
-.la-score span{font-size:1.15rem;font-weight:600}
-.la-offer{margin-top:16px;background:var(--good-soft);border:1.5px solid var(--good);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+/* the end: a graded exam cover */
+.la-pend h1,.la-coverx h1{font:400 clamp(1.7rem,6.5vw,2.1rem)/1.25 var(--font-display);margin-top:6px}
+.la-coverhead{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin:10px 0 4px}
+.la-coverx{flex:1 1 150px;min-width:0}
+.la-coverx p{margin:0}
+.la-score{flex:none;width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--pen);
+  border:3px solid var(--pen);border-radius:54% 46% 52% 48% / 46% 55% 45% 54%;transform:rotate(-7deg);margin:6px}
+.la-score b{font:400 2.8rem/1 var(--font-display)}
+.la-score span{font-weight:700;font-size:.9rem}
+.la-sum{font-weight:600;font-size:1.08rem;margin-top:4px!important}
+.la-art-side{flex:none;width:96px;height:auto}
+.la-pend .la-art-side{float:left;margin:0 0 6px 8px}
+.la-offer{margin-top:16px;background:var(--good-soft);border:1.5px solid var(--good);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .la-offer p{margin:0}
 p.la-offer{font-weight:600}
-.la-h2{font:700 1.15rem var(--font-body);margin-top:22px}
-.la-wl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.la-wl li{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;line-height:1.5}
-.la-wt{font-weight:700;margin-inline-end:4px}
+.la-wscroll{margin-top:18px;overflow-x:auto}
+.la-wtab{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.5}
+.la-wtab caption{text-align:start;font:700 1.08rem var(--font-body);padding-bottom:6px}
+.la-wtab th{text-align:start;padding:6px 8px;border-bottom:2px solid var(--ink);font-size:.88rem;color:var(--ink)}
+.la-wtab td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.la-wtab td:last-child{white-space:nowrap}
+.la-wt{font-weight:700}
 .la-wt-bad{color:var(--bad)}
-.la-wt-r{color:var(--sun)}
+.la-wt-r{color:var(--ink)}
 .la-wt-none{color:var(--muted)}
-.la-pend .la-endacts{margin-top:22px}
+.la-pend .la-endacts,.la-cover .la-endacts{margin-top:22px}
+@media (min-width:640px){.la-art-side{width:130px}}
+@media (prefers-reduced-motion:reduce){.la-in-l,.la-in-r{animation:none}.la-hl>li,.la-hl>li:nth-child(even),.la-score{transform:none}.la-go:hover .la-go-a{transform:none}}
+:root[data-dsp-motion] :is(.la-hl>li,.la-score){transform:none!important}
 
 /* ---------- entry points in the document ---------- */
 .la-entry-bar .la-eb-s{display:none}
 @media (max-width:640px){.la-entry-bar .la-eb-l{display:none}.la-entry-bar .la-eb-s{display:inline}}
 @media (max-width:420px){.la-entry-bar .la-eb-s{display:none}.la-entry-bar{min-width:44px;justify-content:center}}
-@media (min-width:900px){.la-v{max-width:720px}.la-card{font-size:1.2rem}}
-@media print{#learn-app{display:none!important}html.la-on{overflow:visible!important}.la-entry,.la-entry-bar{display:none!important}
+@media print{#learn-app,.la-art{display:none!important}html.la-on{overflow:visible!important}.la-entry,.la-entry-bar{display:none!important}
   html.js:not(.la-ready) .lesson>*{animation:none!important;visibility:visible!important}}
+@media (max-width:379px){.la-stub{min-width:68px;padding:10px 6px}.la-stub b{font-size:1.1rem}.la-tk{padding:10px 12px}.la-art-u{width:60px}.la-uhead{gap:10px;padding:12px}}
 
 /* tools/10-calc: the calculator dialog. Every rule is scoped to #tool-calc (or to .pc-try, the page buttons). */
 #tool-calc{--g1:var(--accent);--g2:var(--pen);--g3:var(--c-floor)}
@@ -6440,23 +6515,18 @@ html.fz-on .fz-cur>h2[tabindex="-1"]:focus{outline:none}
 <div id="learn-app" class="la" hidden>
   <section class="la-v la-home" id="la-home" hidden aria-labelledby="la-h-h"></section>
   <section class="la-v la-learn" id="la-learn" hidden aria-labelledby="la-l-h">
-    <header class="la-top">
-      <button type="button" class="la-ib" data-la-go="#learn" aria-label="חזרה למסלול"><span aria-hidden="true">→</span></button>
-      <h1 class="la-tt" id="la-l-h"></h1>
+    <header class="la-top la-nbhead">
+      <div class="la-nbt"><h1 class="la-tt" id="la-l-h"></h1><p class="la-cnt" id="la-cnt"></p></div>
       <button type="button" class="la-ib la-listen" data-la-listen hidden><span aria-hidden="true">🎧</span></button>
     </header>
-    <div class="la-prog" id="la-l-prog"></div>
     <div class="la-stage" id="la-stage"></div>
     <nav class="la-nav" aria-label="מעבר בין הכרטיסים">
-      <button type="button" class="la-btn la-prev" id="la-prev"><span aria-hidden="true">→</span> הקודם</button>
+      <button type="button" class="la-ib la-prev" id="la-prev" aria-label="הקודם"><span aria-hidden="true">→</span></button>
+      <a class="la-back" href="#learn">חזרה לרשימה</a>
       <button type="button" class="la-btn primary la-next" id="la-next">הבא <span aria-hidden="true">←</span></button>
     </nav>
   </section>
   <section class="la-v la-prac" id="la-prac" hidden aria-labelledby="la-p-h">
-    <header class="la-top la-ptop">
-      <button type="button" class="la-ib" data-la-go="#learn" aria-label="יציאה מהתרגול, חזרה למסלול"><span aria-hidden="true">✕</span></button>
-      <div class="la-pbar" id="la-pbar" aria-hidden="true"><i></i></div>
-    </header>
     <div class="la-pbody" id="la-pbody"></div>
   </section>
   <p class="sr" id="la-live" aria-live="polite"></p>
@@ -6974,8 +7044,6 @@ var core={
   titles:function(cards){var k=0;return cards.map(function(c){k++;return c.head?c.head+(c.cont?' · המשך':''):'מה חייבים לדעת · '+k;});},
   daysLeft:function(now,exam){var a=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),b=Date.UTC(exam[0],exam[1],exam[2]);return Math.round((b-a)/864e5);},
   daysText:function(d){return d===2?'יומיים למבחן':d>1?d+' ימים למבחן':d===1?'מחר המבחן':d===0?'המבחן היום. בהצלחה!':'המבחן היה ב־27.12';},
-  /* a gentle zigzag for the path: a fraction of the swing, by position in the unit */
-  zig:function(i){return [0,.62,1,.62,0,-.62,-1,-.62][i%8];},
   /* ring percent: half from the cards, half from the practice questions */
   pct:function(seen,total,learned,done,qs){var a=learned?1:total?Math.min(1,seen/total):0,b=qs?Math.min(1,done/qs):0;return Math.round(50*a+50*b);},
   /* end of practice: score, and the mastered offer (>= 80% of the exam-level questions right) */
@@ -6996,13 +7064,14 @@ var lesson=null,sheet=$('#la-sheet',app),live=$('#la-live',app),on=false,cur=nul
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function txt(el){if(!el)return '';var c=el.cloneNode(true);$$('.sr,.tn,.lvl,.ext,.mk-row',c).forEach(function(x){x.remove();});return c.textContent.replace(/\s+/g,' ').trim();}
 function cut(s,n){return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s;}
+/* decorative art (prep/img/learn-*.webp): empty alt, fixed size, and it simply disappears when the file is missing */
+function art(name,w,h,cls){return '<img class="la-art '+(cls||'')+'" src="img/learn-'+name+'.webp" alt="" width="'+w+'" height="'+h+'" decoding="async" '+
+  (name==='hero'?'fetchpriority="low"':'loading="lazy"')+' onerror="this.hidden=true">';}
 function say(m){live.textContent='';setTimeout(function(){live.textContent=m;},60);}
 function reduce(){return html.hasAttribute('data-dsp-motion')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);}
 
 /* ---------- the page's topics and units (cheap: read once) ---------- */
 var TOP=null;
-var ICON={ppf:'📉',problem:'🧩',oc:'⚖️',comp:'🤝',abs:'🏅',constraints:'🚧',growth:'🌱',consumption:'🛒',grants:'🎁',demand:'🏷️',shifts:'↔️',
-  income:'💰',cross:'🔗',elasticity:'🎚️',spending:'🧾',aggregate:'👥',production:'🏭',allocation:'👷',costs:'💸',shutdown:'🚪',breakeven:'🏁'};
 function topics(){if(TOP)return TOP;TOP=$$('section.topic[id^="t-"]').map(function(s,i){var h=$('h2',s),tn=h&&$('.tn',h);
     var num=tn?tn.textContent.replace(/\D/g,''):String(i+1);
     return {id:s.id,slug:s.id.slice(2),el:s,i:i,num:num.length<2?'0'+num:num,title:txt(h),unit:+s.dataset.unit||1,ch:s.dataset.ch||'U'+(+s.dataset.unit||1)};});
@@ -7092,41 +7161,61 @@ function next(){var r=lastTopic(),T=topics();
     if(!fin)return {hash:'#practice/'+tp.id,t:tp,cont:true};}   // learned it, or practising it: practise (a finished session moves on)
   var i=r?topic(r.t).i:-1,n=T.filter(function(t,k){return k>i&&!isMastered(t.id);})[0]||T.filter(function(t){return !isMastered(t.id);})[0]||T[0];
   return {hash:'#learn/'+n.id,t:n,cont:!!r};}
-function todayLine(){var row=$('tr.today');if(!row)return '';var c=function(l){return $('td[data-l="'+l+'"]',row);};
+function dayParts(s){var m=/^(.*?),\s*(.+)$/.exec(s||'');return m?{w:m[1],d:m[2]}:{w:'',d:s||''};}
+/* today's row of the plan, as a ticket: a date stub, then what to learn (topic links open their cards) */
+function todayTicket(){var row=$('tr.today');if(!row)return '';var c=function(l){return $('td[data-l="'+l+'"]',row);};
   var learnC=c('מה לומדים'),prac=c('מה מתרגלים'),what='';
   if(learnC&&learnC.textContent.trim()){var x=learnC.cloneNode(true);clean(x);$$('a[href^="#t-"]',x).forEach(function(a){if(topic(a.hash.slice(1)))a.setAttribute('href','#learn/'+a.hash.slice(1));});what='<b>לומדים:</b> '+x.innerHTML;}
   else if(prac&&prac.textContent.trim())what='<b>מתרגלים:</b> '+esc(cut(txt(prac),140));
-  if(!what)return '';var meta=[txt(c('סוג')),txt(c('זמן'))].filter(Boolean).join(' · ');
-  return '<div class="la-today"><p class="la-today-h"><span aria-hidden="true">📍</span> היום בתוכנית'+(txt(c('יום'))?' · '+esc(txt(c('יום'))):'')+'</p><p class="la-today-w">'+what+'</p>'+
-    (meta?'<p class="la-today-m">'+esc(meta)+' · <a href="#'+esc(row.id)+'">לתוכנית המלאה</a></p>':'')+'</div>';}
-function renderHome(){var v=$('#la-home',app),T=topics(),nMock=$$('main > section[id^="mock"]').length,nx=next(),nMix=mixList().length,d=core.daysLeft(new Date(),EXAM);
-  var tile=function(icon,title,sub,attr){return '<li><button type="button" class="la-tile" '+attr+'><span class="la-ti" aria-hidden="true">'+icon+'</span><b>'+title+'</b><small>'+sub+'</small></button></li>';};
-  var h='<div class="la-wrap"><header class="la-hero"><p class="la-kick">מבוא למיקרו · מבחן ב־27.12</p><h1 id="la-h-h" tabindex="-1">מסלול הלימוד</h1>'+
-    '<p class="la-days"><span aria-hidden="true">⏳</span> '+esc(core.daysText(d))+'</p>'+
-    '<a class="la-btn primary la-go" href="'+nx.hash+'"><span>'+(nx.cont?'המשך מאיפה שעצרתם':'מתחילים: נושא '+(+nx.t.num))+'</span><small>'+(nx.cont?nx.t.num+' · ':'')+esc(nx.t.title)+'</small></a>'+todayLine()+'</header>'+
-    '<ul class="la-tiles" aria-label="קיצורי דרך">'+
-    tile('🎯','תרגול טעויות',nMix?core.fmtNum(nMix,'שאלה אחת לחזור עליה','שאלות לחזור עליהן'):'עוד אין שאלות לחזור עליהן','data-la-go="#practice/mix" data-la-new="mix"')+
-    tile('📝','מבחני תרגול',core.fmtNum(nMock,'מבחן אחד','מבחנים')+' עם טיימר','data-la-mocks')+
-    tile('🧰','ארגז הכלים','מחשבון, נוסחאות, מילון ועוד','data-open-tools')+
-    tile('📄','כל החומר בדף אחד','לקרוא ברצף, לחפש ולהדפיס','data-la-doc="top"')+'</ul>';
-  units().forEach(function(u){var n=u.list.filter(function(t){return isMastered(t.id);}).length;
-    h+='<section class="la-unit" data-ch="'+esc(u.ch)+'" aria-labelledby="la-u'+u.n+'"><div class="la-banner"><p class="la-bk">'+esc(u.kick)+'</p><h2 id="la-u'+u.n+'">'+esc(u.name)+'</h2>'+
-      '<p class="la-bc"><b>'+n+' מתוך '+u.list.length+'</b><span class="sr"> נושאים ששלטתם בהם</span></p></div><ol class="la-path">';
-    u.list.forEach(function(t,k){var g=progress(t),isNext=t.id===nx.t.id,cls=g.mastered?'is-done':isNext?'is-next':g.p>0?'is-start':'',
-        st=g.mastered?'שלטתם בנושא':g.p>0?'התחלתם, '+g.p+'%':'';
-      h+='<li class="la-node '+cls+'" style="--zz:'+core.zig(k)+'"><button type="button" class="la-nb" data-la-topic="'+t.id+'">'+
-        (isNext&&!g.mastered?'<span class="la-bubble">'+(g.p>0?'ממשיכים כאן':'מתחילים כאן')+'</span>':'')+
-        '<span class="la-ring" style="--p:'+(g.mastered?100:g.p)+'" aria-hidden="true"><span class="la-disc"><span class="la-ic">'+(ICON[t.slug]||'📘')+'</span>'+(g.mastered?'<span class="la-ck">✓</span>':'')+'</span></span>'+
-        '<span class="la-nl"><b>'+esc(t.num)+'</b> '+esc(t.title)+'</span>'+(st?'<span class="sr">. '+st+'</span>':'')+'</button></li>';});
-    h+='</ol></section>';});
-  h+='<section class="la-before" aria-labelledby="la-bf"><h2 id="la-bf">לפני המבחן</h2><ul class="la-tiles">'+
-    tile('🗣️','איך המרצה שואלת','סוגי השאלות ומה כותבים','data-la-doc="style"')+
-    tile('📚','מבחנים קודמים','שאלות אמיתיות, פתורות','data-la-doc="past"')+
-    tile('⏱️','מבחני תרגול','בתנאי מבחן, עם טיימר','data-la-mocks')+
-    tile('🧠','דף שינון','לערב שלפני המבחן','data-la-doc="sheet"')+'</ul></section></div>';
+  if(!what)return '';var meta=[txt(c('סוג')),txt(c('זמן'))].filter(Boolean).join(' · '),day=txt(c('יום')),dp=dayParts(day);
+  return '<section class="la-ticket" aria-labelledby="la-tk-h"><div class="la-stub" aria-hidden="true"><span>היום</span><b>'+esc(dp.d)+'</b><span>'+esc(dp.w)+'</span></div>'+
+    '<div class="la-tk"><h2 class="la-tk-h" id="la-tk-h">בתוכנית להיום'+(day?'<span class="sr">, '+esc(day)+'</span>':'')+'</h2><p class="la-tk-w">'+what+'</p>'+
+    (meta?'<p class="la-tk-m">'+esc(meta)+' · <a href="#'+esc(row.id)+'">לתוכנית המלאה</a></p>':'')+'</div></section>';}
+/* which unit tab is open: the one you chose, until the next topic moves to another unit */
+var UK='tool:learn:unit';
+function unitNow(nx){var s=P.store.getJSON(UK,null),us=units();
+  return s&&s.n===nx.t.unit&&us.some(function(u){return u.n===s.u;})?s.u:nx.t.unit;}
+function status(t,g){var s=tOne(t.slug),a=[];if(g.mastered)return '✓ שלטתם בנושא';
+  if(s.l)a.push('סיימתם ללמוד');else if(s.n)a.push('כרטיס '+Math.min(s.n,(s.c|0)+1)+' מתוך '+s.n);
+  if(g.done)a.push('עניתם על '+g.done+' מתוך '+g.qs+' שאלות');return a.length?a.join(' · '):'עוד לא התחלתם';}
+function rowsHTML(u,nx){return '<ol class="la-rows">'+u.list.map(function(t){var g=progress(t),isNext=t.id===nx.t.id&&!g.mastered,n=+t.num,len=narrLen(t);
+    return '<li class="la-row'+(g.mastered?' is-done':'')+(isNext?' is-next':'')+'" style="--p:'+(g.mastered?100:g.p)+'">'+
+      '<span class="la-tag" aria-hidden="true">'+esc(t.num)+'</span><div class="la-rt">'+(isNext?'<p class="la-nextlbl">הבא בתור</p>':'')+
+      '<h3 class="la-rh"><button type="button" class="la-rb" data-la-topic="'+t.id+'"><span class="sr">נושא '+n+': </span>'+esc(t.title)+'</button></h3>'+
+      '<p class="la-rs">'+esc(status(t,g))+'</p></div>'+
+      '<div class="la-ra"><a class="la-act'+(isNext?' primary':'')+'" href="#learn/'+t.id+'">ללמוד<span class="sr"> את נושא '+n+'</span></a>'+
+      '<button type="button" class="la-act" data-la-practice="'+t.id+'">לתרגל<span class="sr"> את נושא '+n+'</span></button>'+
+      (narrOf(t)?'<button type="button" class="la-ib la-ibs" data-la-listen="'+t.id+'" data-la-n="'+n+'" aria-label="האזנה לנושא '+n+(len?' ('+len+')':'')+'"><span aria-hidden="true">🎧</span></button>':'')+
+      '</div></li>';}).join('')+'</ol>';}
+function paintUnit(u,nx,focus){var us=units(),v=$('#la-home',app),x=us.filter(function(y){return y.n===u;})[0]||us[0];
+  $$('[role="tab"]',v).forEach(function(b){var on=+b.dataset.laUnit===x.n;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;if(on&&focus)b.focus();});
+  var m=x.list.filter(function(t){return isMastered(t.id);}).length,c=byId('g-u'+x.n),q=c?txt($('.chcover-q',c)):'';
+  var pn=$('#la-up',v);pn.setAttribute('aria-labelledby','la-tab-'+x.n);pn.dataset.ch=x.ch;
+  pn.innerHTML='<div class="la-uhead">'+art('u'+x.n,112,112,'la-art-u')+'<div><p class="la-uk">'+esc(x.kick)+' · '+m+' מתוך '+x.list.length+' שלטתם</p><p class="la-un">'+esc(x.name)+'</p>'+(q?'<p class="la-uq">'+esc(q)+'</p>':'')+'</div></div>'+rowsHTML(x,nx);paintListen();}
+function renderHome(){var v=$('#la-home',app),nMock=$$('main > section[id^="mock"]').length,nx=next(),nMix=mixList().length,d=core.daysLeft(new Date(),EXAM),us=units(),u=unitNow(nx);
+  var lk=function(attr,label,extra){return '<li><button type="button" class="la-lk" '+attr+'>'+label+(extra||'')+'</button></li>';};
+  var h='<div class="la-wrap"><header class="la-strip">'+art('hero',420,238,'la-art-hero')+'<div class="la-strip-in"><div class="la-strip-t"><p class="la-strip-k">מבוא למיקרו · מבחן ב־27.12</p><h1 id="la-h-h" tabindex="-1">מסלול הלימוד</h1></div>'+
+    (d>1?'<p class="la-cd"><b class="la-cd-n">'+d+'</b><span>ימים עד המבחן</span></p>':'<p class="la-cd"><span>'+esc(core.daysText(d))+'</span></p>')+
+    '<a class="la-go" href="'+nx.hash+'"><span class="la-go-x"><span class="la-go-k">'+(nx.cont?'המשך מאיפה שעצרתם':'מתחילים מנושא '+(+nx.t.num))+'</span>'+
+    '<span class="la-go-t"><span class="la-tag">'+esc(nx.t.num)+'</span> '+esc(nx.t.title)+'</span></span><span class="la-go-a" aria-hidden="true">←</span></a></div></header>'+
+    '<nav class="la-links" aria-label="עוד דרכים ללמוד"><ul>'+
+    lk('data-la-go="#practice/mix" data-la-new="mix"','תרגול טעויות',' <span class="la-lk-n">'+nMix+'</span><span class="sr"> '+(nMix===1?'שאלה לחזור עליה':'שאלות לחזור עליהן')+'</span>')+
+    (nMock?lk('data-la-mocks','מבחני תרגול'):'')+lk('data-open-tools','ארגז הכלים')+lk('data-la-doc="top"','כל החומר בדף אחד')+'</ul></nav>'+todayTicket()+
+    '<section class="la-syl" aria-labelledby="la-syl-h"><h2 class="la-syl-h" id="la-syl-h">הנושאים</h2><div class="la-seg" role="tablist" aria-label="היחידות">'+
+    us.map(function(x){var m=x.list.filter(function(t){return isMastered(t.id);}).length;
+      return '<button type="button" role="tab" class="la-tab" id="la-tab-'+x.n+'" data-la-unit="'+x.n+'" data-ch="'+esc(x.ch)+'" aria-controls="la-up" aria-selected="false" tabindex="-1">'+
+        '<span class="la-tab-k">'+esc(x.kick)+'</span><span class="la-tab-n">'+esc(x.name)+'</span><span class="la-tab-c">'+m+' מתוך '+x.list.length+'<span class="sr"> נושאים ששלטתם בהם</span></span></button>';}).join('')+
+    '</div><div class="la-up" id="la-up" role="tabpanel" tabindex="-1"></div></section>'+
+    '<nav class="la-links la-before" aria-labelledby="la-bf"><h2 id="la-bf">לפני המבחן</h2><ul>'+lk('data-la-doc="style"','איך המרצה שואלת')+lk('data-la-doc="past"','מבחנים קודמים')+lk('data-la-doc="sheet"','דף שינון')+'</ul></nav></div>';
   v.innerHTML=h;$$('[data-la-doc]',v).forEach(function(b){if(!byId(b.dataset.laDoc))b.parentNode.remove();});
-  if(!byId('mock1'))$$('[data-la-mocks]',v).forEach(function(b){b.parentNode.remove();});
-  v.hidden=false;}
+  v._nx=nx;paintUnit(u,nx);v.hidden=false;}
+/* the unit tabs: click, or arrows / Home / End (RTL-aware); the choice is remembered */
+app.addEventListener('click',function(e){var b=e.target.closest('[role="tab"][data-la-unit]');if(!b)return;var v=$('#la-home',app);
+  P.store.setJSON(UK,{u:+b.dataset.laUnit,n:v._nx.t.unit});paintUnit(+b.dataset.laUnit,v._nx);});
+app.addEventListener('keydown',function(e){var b=e.target.closest&&e.target.closest('[role="tab"][data-la-unit]');if(!b)return;
+  var tabs=$$('[role="tab"][data-la-unit]',app),i=tabs.indexOf(b),rtl=getComputedStyle(app).direction!=='ltr',j=-1;
+  if(e.key==='ArrowLeft')j=i+(rtl?1:-1);else if(e.key==='ArrowRight')j=i+(rtl?-1:1);else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;
+  e.preventDefault();j=(j+tabs.length)%tabs.length;var v=$('#la-home',app);P.store.setJSON(UK,{u:+tabs[j].dataset.laUnit,n:v._nx.t.unit});paintUnit(+tabs[j].dataset.laUnit,v._nx,true);});
 
 /* ---------- the sheet (a topic, or the mock list) ---------- */
 function openSheet(inner,from){var b=$('#la-sh-in',app);b.innerHTML=inner;sheet._from=from||document.activeElement;sheet.showModal();
@@ -7154,7 +7243,7 @@ function listen(t){var n=narrOf(t);if(!n)return;var a=$('audio',n),b=$('.narr-bt
   if(b&&b.getAttribute('aria-expanded')!=='true')b.click();else if(a){var p=a.play();if(p&&p.catch)p.catch(function(){});}}
 function paintListen(){var t=cur&&cur.t&&topic(cur.t);$$('[data-la-listen]',app).forEach(function(b){var tt=topic(b.dataset.laListen)||t;if(!tt)return;
   var p=playing(tt),len=narrLen(tt);
-  if(b.classList.contains('la-ib')){b.setAttribute('aria-label',p?'עצירת ההאזנה':'האזנה לנושא'+(len?' ('+len+')':''));b.setAttribute('aria-pressed',p?'true':'false');b.firstElementChild.textContent=p?'⏸':'🎧';}
+  if(b.classList.contains('la-ib')){var nn=b.dataset.laN?' '+b.dataset.laN:'';b.setAttribute('aria-label',p?'עצירת ההאזנה'+nn:'האזנה לנושא'+nn+(len?' ('+len+')':''));b.setAttribute('aria-pressed',p?'true':'false');b.firstElementChild.textContent=p?'⏸':'🎧';}
   else{var l=$('b',b),ic=$('span[aria-hidden]',b);if(l)l.textContent=p?'עצירת ההאזנה':(b.dataset.laL||'להאזין');if(ic)ic.textContent=p?'⏸':'🎧';}});}
 ['play','pause','ended'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(function(){paintListen();measureDock();},30);},true);});
 /* keep the bottom buttons clear of the narration dock */
@@ -7173,7 +7262,7 @@ function block(nodes){var b=document.createElement('div');b.className='la-body';
 function cardEl(t,d,c,i){var a=document.createElement('article');a.className='la-card la-'+c.type;a.setAttribute('aria-roledescription','כרטיס');
   var hd=function(k,h){return (k?'<p class="la-kick">'+esc(k)+'</p>':'')+'<h2 class="la-ch" tabindex="-1">'+esc(h)+'</h2>';};
   if(c.type==='open'){var lead=$(':scope > p.lead',t.el),len=narrLen(t);
-    a.innerHTML='<p class="la-kick">נושא '+(+t.num)+'</p><h2 class="la-ch la-big-h" tabindex="-1">'+esc(t.title)+'</h2>';
+    a.innerHTML=art('cards',140,140,'la-art-card')+'<p class="la-kick"><span class="la-tag">'+esc(t.num)+'</span> נושא '+(+t.num)+'</p><h2 class="la-ch la-big-h" tabindex="-1">'+esc(t.title)+'</h2>';
     if(lead)a.appendChild(block([lead]));
     if(narrOf(t)){var b=document.createElement('button');b.type='button';b.className='la-btn la-wide';b.dataset.laListen=t.id;b.dataset.laL='האזנה לנושא'+(len?' ('+len+')':'');
       b.innerHTML='<span aria-hidden="true">🎧</span> <b>'+esc(b.dataset.laL)+'</b>';a.appendChild(b);}
@@ -7200,11 +7289,14 @@ function cardEl(t,d,c,i){var a=document.createElement('article');a.className='la
 function fixScroll(a){$$('.tscroll',a).forEach(function(x){if(x.scrollWidth>x.clientWidth+1){x.tabIndex=0;x.setAttribute('role','region');if(!x.getAttribute('aria-label'))x.setAttribute('aria-label','טבלה');}else{x.removeAttribute('tabindex');x.removeAttribute('role');}});}
 function showCard(i,how){var t=topic(L.t),d=deck(t),n=d.cards.length;i=Math.max(0,Math.min(n-1,i));var dir=i>L.i?1:i<L.i?-1:0;L.i=i;
   var s=tOne(t.slug);tSave(t.slug,{c:i,n:n,m:Math.max(s.m|0,i)});
-  var el=L.els[i]||(L.els[i]=cardEl(t,d,d.cards[i],i)),st=$('#la-stage',app);st.textContent='';st.appendChild(el);fixScroll(el);
+  var el=L.els[i]||(L.els[i]=cardEl(t,d,d.cards[i],i)),st=$('#la-stage',app),pad=function(x){return (x<10?'0':'')+x;};
+  /* the page: a segmented ruler along its top edge (one mark per card), then the card */
+  var ru=document.createElement('div');ru.className='la-ruler';ru.setAttribute('aria-hidden','true');
+  ru.innerHTML=d.cards.map(function(c,k){return '<i class="'+(k===i?'on':k<i?'past':'')+'"></i>';}).join('');
+  st.textContent='';st.appendChild(ru);st.appendChild(el);fixScroll(el);
   if(!reduce()&&how!=='enter'&&dir){el.classList.remove('la-in-l','la-in-r');void el.offsetWidth;el.classList.add(dir>0?'la-in-l':'la-in-r');}
-  var pr=$('#la-l-prog',app),lab='כרטיס '+(i+1)+' מתוך '+n;
-  pr.innerHTML=(n<=12?'<ol class="la-dots" aria-hidden="true">'+d.cards.map(function(c,k){return '<li class="'+(k===i?'on':k<i?'past':'')+'"></li>';}).join('')+'</ol>':
-    '<div class="la-bar" aria-hidden="true"><i style="width:'+((i+1)/n*100).toFixed(1)+'%"></i></div>')+'<p class="la-cnt">'+lab+'</p>';
+  var lab='כרטיס '+(i+1)+' מתוך '+n;
+  $('#la-cnt',app).innerHTML='<span class="sr">כרטיס </span>'+pad(i+1)+' מתוך '+pad(n);
   var pv=$('#la-prev',app),nx=$('#la-next',app);pv.disabled=i===0;nx.hidden=i===n-1;
   paintListen();
   if(how==='enter'){var h=$('.la-ch',el);if(h)h.focus({preventScroll:true});app.scrollTop=0;}
@@ -7244,25 +7336,29 @@ function qClone(q){var c=cl(q);$$('details.sol',c).forEach(function(x){x.remove(
   c.classList.add('la-q');c.removeAttribute('data-level');return c;}
 function renderPractice(t){var v=$('#la-prac',app);v.hidden=false;var tp=t==='mix'?null:topic(t);v.dataset.ch=tp?tp.ch:'MO';
   if(!S||S.t!==t)loadS(t);paintQ(true);}
-function pbar(){var b=$('#la-pbar',app),n=S.ids.length;$('i',b).style.width=(n?Math.min(100,S.i/n*100):0)+'%';}
 function toolsRow(){var have=P.list().map(function(x){return x.id;}),b=TOOLS.filter(function(x){return have.indexOf(x[0])>=0;});
-  return b.length?'<div class="la-tools" role="group" aria-label="כלים">'+b.map(function(x){return '<button type="button" class="la-tool" data-open-tool="'+x[0]+'"><span aria-hidden="true">'+x[1]+'</span> '+x[2]+'</button>';}).join('')+'</div>':'';}
-function paintQ(enter){var body=$('#la-pbody',app),n=S.ids.length;pbar();
-  if(!n){body.innerHTML='<div class="la-wrap la-pend"><h1 id="la-p-h" tabindex="-1">'+(S.t==='mix'?'אין כרגע שאלות לחזור עליהן':'אין שאלות בנושא הזה')+'</h1>'+
+  return b.length?'<div class="la-tools" role="group" aria-label="כלים"><span class="la-tools-k" aria-hidden="true">כלי עזר:</span>'+b.map(function(x){return '<button type="button" class="la-tool" data-open-tool="'+x[0]+'"><span aria-hidden="true">'+x[1]+'</span> '+x[2]+'</button>';}).join('')+'</div>':'';}
+/* the printed-exam header line: תרגול · נושא 03 · שאלה 1 מתוך 8 · רמה: קל */
+function exHead(parts){return parts.filter(Boolean).map(function(p){return '<span>'+p+'</span>';}).join('<span class="la-dot" aria-hidden="true"> · </span>');}
+var EXIT='<p class="la-exitrow"><a class="la-exit" href="#learn">סיום התרגול</a></p>';
+function topicNum(id){var g=groupName(id),m=/^(\d+) · /.exec(g);return m?m[1]:'';}
+function paintQ(enter){var body=$('#la-pbody',app),n=S.ids.length;
+  if(!n){body.innerHTML='<div class="la-wrap la-sheetp la-pend">'+EXIT+art('empty',160,157,'la-art-side')+'<h1 id="la-p-h" tabindex="-1">'+(S.t==='mix'?'אין כרגע שאלות לחזור עליהן':'אין שאלות בנושא הזה')+'</h1>'+
       (S.t==='mix'?'<p class="la-sub">ליד כל שאלה יש כפתורים: ✓ פתרתי נכון, ✗ טעיתי, ↻ לחזור לזה. שאלה שסימנתם ״טעיתי״ או ״לחזור לזה״ תחכה לכם כאן.</p>':'')+
-      '<div class="la-endacts"><a class="la-btn primary la-wide" href="#learn">למסלול</a></div></div>';focusH();return;}
+      '<div class="la-endacts"><a class="la-btn primary" href="#learn">לרשימת הנושאים</a></div></div>';focusH();return;}
   if(S.i>=n){paintEnd();return;}
-  var id=S.ids[S.i],q=byId(id),sol=q&&$(':scope > details.sol',q),steps=sol?$$(':scope > ol.steps > li',sol):[],lv=lvlOf(q),g=S.g[id];
-  var h='<div class="la-wrap"><p class="la-kick">'+(S.t==='mix'?'תרגול טעויות':S.sub?'תרגול חוזר':'תרגול')+'</p><h1 id="la-p-h" class="la-qn" tabindex="-1">שאלה '+(S.i+1)+' מתוך '+n+'</h1>'+
-    '<p class="la-chips"><span class="la-chip">'+esc(groupName(id))+'</span>'+(LVL[lv]?'<span class="lvl l'+lv+'"><span class="sr">רמה: </span>'+LVL[lv]+'</span>':'')+'</p>'+
+  var id=S.ids[S.i],q=byId(id),sol=q&&$(':scope > details.sol',q),steps=sol?$$(':scope > ol.steps > li',sol):[],lv=lvlOf(q),g=S.g[id],tn=topicNum(id);
+  var h='<div class="la-wrap la-sheetp">'+EXIT+'<h1 id="la-p-h" class="la-exh" tabindex="-1">'+
+    exHead([S.t==='mix'?'תרגול טעויות':S.sub?'תרגול חוזר':'תרגול',tn?'נושא '+tn:'','שאלה '+(S.i+1)+' מתוך '+n,LVL[lv]?'רמה: <span class="la-lv l'+lv+'">'+LVL[lv]+'</span>':''])+'</h1>'+
+    '<p class="la-exsub">'+esc(groupName(id))+'</p><hr class="la-rule">'+
     '<div class="la-qbox"></div><p class="la-note"><span aria-hidden="true">✍️</span> פתרו על דף, ורק אז בדקו.</p>'+
     '<div class="la-hints" '+(steps.length?'':'hidden')+'><ol class="la-hl" aria-live="polite"></ol></div>'+
     '<div class="la-ladder"></div><section class="la-solw" hidden aria-labelledby="la-sol-h"><h2 id="la-sol-h" tabindex="-1">הפתרון המלא</h2><div class="la-sol"></div></section>'+
     '<div class="la-grade" hidden><p class="la-gq" id="la-gq">איך הלך לכם?</p><div class="la-gb" role="group" aria-labelledby="la-gq">'+
-    '<button type="button" class="la-btn la-g la-gok" data-g="ok" aria-pressed="false"><span aria-hidden="true">✓</span> פתרתי נכון</button>'+
-    '<button type="button" class="la-btn la-g la-gbad" data-g="bad" aria-pressed="false"><span aria-hidden="true">✗</span> טעיתי</button>'+
-    '<button type="button" class="la-btn la-g la-gr" data-g="r" aria-pressed="false"><span aria-hidden="true">↻</span> לחזור לזה</button></div>'+
-    '<button type="button" class="la-btn primary la-wide la-qnext" hidden>'+(S.i+1<n?'לשאלה הבאה <span aria-hidden="true">←</span>':'לסיכום <span aria-hidden="true">←</span>')+'</button></div>'+toolsRow()+'</div>';
+    '<button type="button" class="la-g la-gok" data-g="ok" aria-pressed="false"><span aria-hidden="true">✓</span> פתרתי נכון</button>'+
+    '<button type="button" class="la-g la-gbad" data-g="bad" aria-pressed="false"><span aria-hidden="true">✗</span> טעיתי</button>'+
+    '<button type="button" class="la-g la-gr" data-g="r" aria-pressed="false"><span aria-hidden="true">↻</span> לחזור לזה</button></div>'+
+    '<button type="button" class="la-btn primary la-qnext" hidden>'+(S.i+1<n?'לשאלה הבאה <span aria-hidden="true">←</span>':'לסיכום <span aria-hidden="true">←</span>')+'</button></div>'+toolsRow()+'</div>';
   body.innerHTML=h;$('.la-qbox',body).appendChild(qClone(q));fixScroll(body);
   if(sol){var sb=$('.la-sol',body);[].forEach.call(sol.children,function(x){if(x.tagName!=='SUMMARY')sb.appendChild(cl(x));});}
   var hl=$('.la-hl',body);steps.forEach(function(li,k){var x=cl(li),lb=document.createElement('span');lb.className='la-hk';lb.textContent='רמז '+(k+1)+' מתוך '+steps.length;x.insertBefore(lb,x.firstChild);x.hidden=true;x.setAttribute('data-hint',k+1);hl.appendChild(x);});
@@ -7275,25 +7371,27 @@ function ladder(n,hasSol){var body=$('#la-pbody',app),ld=$('.la-ladder',body),hl
   $('.la-hints',body).hidden=!n||!S.h;
   if(!hasSol){$('.la-grade',body).hidden=false;ld.innerHTML='';return;}
   if(S.s){$('.la-solw',body).hidden=false;$('.la-grade',body).hidden=false;$('.la-hints',body).hidden=true;ld.innerHTML='';return;}
-  ld.innerHTML=(n&&S.h<n?'<button type="button" class="la-btn la-wide la-hint"><span aria-hidden="true">💡</span> '+(S.h?'רמז נוסף':'רמז')+' <small>('+(S.h+1)+' מתוך '+n+')</small></button>':'')+
-    '<button type="button" class="la-btn la-wide '+(n&&S.h<n?'la-ghost':'primary')+' la-showsol">הצגת הפתרון המלא</button>';}
+  ld.innerHTML=(n&&S.h<n?'<button type="button" class="la-btn la-hint"><span aria-hidden="true">💡</span> '+(S.h?'רמז נוסף':'רמז')+' <small>('+(S.h+1)+' מתוך '+n+')</small></button>':'')+
+    '<button type="button" class="la-btn '+(n&&S.h<n?'la-quiet':'primary')+' la-showsol">הצגת הפתרון המלא</button>';}
 function paintGrade(g){var body=$('#la-pbody',app);$$('.la-g',body).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===g?'true':'false');});$('.la-qnext',body).hidden=!g;}
 function grade(g){var id=S.ids[S.i];S.g[id]=g;saveS();mark(id,g==='ok'?{s:'ok',r:0}:g==='bad'?{s:'bad'}:{r:1});paintGrade(g);
   say(g==='ok'?'סומן: פתרתי נכון.':g==='bad'?'סומן: טעיתי. השאלה תחכה לכם בתרגול הטעויות.':'סומן: לחזור לזה.');$('#la-pbody .la-qnext',app).focus();}
+/* the end: a graded exam cover. Score in a hand-drawn circle, the questions to go back to in a table */
 function paintEnd(){var body=$('#la-pbody',app),lv={};S.ids.forEach(function(id){var q=byId(id);lv[id]=q?lvlOf(q):'';});
   var r=core.score(S.ids,S.g,lv),tp=S.t==='mix'?null:topic(S.t),T=topics(),nt=tp?T[tp.i+1]:null,mst=tp&&isMastered(tp.id);
-  var h='<div class="la-wrap la-pend"><p class="la-kick">'+(tp?esc(tp.num+' · '+tp.title):'תרגול טעויות')+'</p><h1 id="la-p-h" tabindex="-1">סיימתם את התרגול</h1>'+
-    '<p class="la-score"><b>'+r.ok+'</b><span> מתוך '+r.n+' פתרתם נכון</span></p>'+
-    (tp&&!S.sub&&r.eN?'<p class="la-sub">בשאלות ברמת מבחן: '+r.eOk+' מתוך '+r.eN+'.</p>':'');
+  var h='<div class="la-wrap la-sheetp la-cover"><p class="la-exh la-exh-s">'+exHead([S.t==='mix'?'תרגול טעויות':'תרגול',tp?'נושא '+tp.num:'','סיכום'])+'</p>'+
+    '<div class="la-coverhead"><div class="la-score" aria-hidden="true"><b>'+r.ok+'</b><span>מתוך '+r.n+'</span></div><div class="la-coverx">'+
+    '<h1 id="la-p-h" tabindex="-1">סיימתם את התרגול</h1>'+(tp?'<p class="la-exsub">'+esc(tp.title)+'</p>':'')+
+    '<p class="la-sum">פתרתם נכון '+r.ok+' מתוך '+r.n+'.</p>'+(tp&&!S.sub&&r.eN?'<p class="la-sub">בשאלות ברמת מבחן: '+r.eOk+' מתוך '+r.eN+'.</p>':'')+'</div>'+art('done',160,160,'la-art-side')+'</div>';
   if(tp&&!S.sub&&r.offer&&master(tp.id))h+=mst?'<p class="la-offer la-offer-done"><span aria-hidden="true">🏅</span> הנושא מסומן ׳שלטתי בנושא׳.</p>':
     '<div class="la-offer"><p><b>יפה מאוד!</b> פתרתם נכון לפחות 80% משאלות רמת המבחן. לסמן ׳שלטתי בנושא׳?</p><button type="button" class="la-btn primary" data-la-master-yes="'+tp.id+'"><span aria-hidden="true">🏅</span> כן, לסמן</button></div>';
-  if(r.wrong.length)h+='<h2 class="la-h2">'+(r.wrong.length===1?'לחזור עליה':'לחזור עליהן')+'</h2><ul class="la-wl">'+r.wrong.map(function(id){var g=S.g[id];
-      return '<li><span class="la-wt la-wt-'+(g||'none')+'">'+(g==='bad'?'✗ טעיתי':g==='r'?'↻ לחזור לזה':'בלי סימון')+'</span> '+esc(cut(qLabel(id),110))+'</li>';}).join('')+'</ul>';
-  h+='<div class="la-endacts">'+(r.wrong.length?'<button type="button" class="la-btn primary la-wide" data-la-again><span aria-hidden="true">🎯</span> לתרגל שוב את הטעויות</button>':'')+
-    (tp?'<button type="button" class="la-btn la-wide" data-la-relearn="'+tp.id+'"><span aria-hidden="true">📖</span> ללמוד שוב</button>':'')+
-    (nt?'<a class="la-btn la-wide'+(r.wrong.length?'':' primary')+'" href="#learn/'+nt.id+'">לנושא הבא: '+esc(nt.num+' · '+cut(nt.title,34))+' <span aria-hidden="true">←</span></a>':'')+
-    '<a class="la-btn la-wide la-ghost" href="#learn">למסלול</a></div></div>';
-  body.innerHTML=h;pbar();$('#la-pbar i',app).style.width='100%';focusH();}
+  if(r.wrong.length)h+='<div class="la-wscroll"><table class="la-wtab"><caption>'+(r.wrong.length===1?'לחזור עליה':'לחזור עליהן')+'</caption><thead><tr><th scope="col">השאלה</th><th scope="col">הסימון שלכם</th></tr></thead><tbody>'+
+    r.wrong.map(function(id){var g=S.g[id];return '<tr><td>'+esc(cut(qLabel(id),110))+'</td><td><span class="la-wt la-wt-'+(g||'none')+'">'+(g==='bad'?'✗ טעיתי':g==='r'?'↻ לחזור לזה':'בלי סימון')+'</span></td></tr>';}).join('')+'</tbody></table></div>';
+  h+='<div class="la-endacts">'+(r.wrong.length?'<button type="button" class="la-btn primary" data-la-again><span aria-hidden="true">🎯</span> לתרגל שוב את הטעויות</button>':'')+
+    (tp?'<button type="button" class="la-btn" data-la-relearn="'+tp.id+'"><span aria-hidden="true">📖</span> ללמוד שוב</button>':'')+
+    (nt?'<a class="la-btn'+(r.wrong.length?'':' primary')+'" href="#learn/'+nt.id+'">לנושא הבא: '+esc(nt.num+' · '+cut(nt.title,34))+' <span aria-hidden="true">←</span></a>':'')+
+    '<a class="la-btn la-quiet" href="#learn">לרשימת הנושאים</a></div></div>';
+  body.innerHTML=h;fixScroll(body);focusH();}
 app.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b||!S||!$('#la-prac',app).contains(b))return;
   var id=S.ids[S.i],q=byId(id),sol=q&&$(':scope > details.sol',q),n=sol?$$(':scope > ol.steps > li',sol).length:0;
   if(b.classList.contains('la-hint')){S.h=Math.min(n,S.h+1);saveS();ladder(n,!!sol);var nb=$('#la-pbody .la-hint',app)||$('#la-pbody .la-showsol',app);if(nb)nb.focus();}
@@ -7310,7 +7408,7 @@ app.addEventListener('click',function(e){var b=e.target.closest('[data-la-go],[d
   else if(b.dataset.laTopic)topicSheet(b.dataset.laTopic,b);
   else if(b.dataset.laPractice){if(sheet.open)sheet.close();startPractice(b.dataset.laPractice);}
   else if(b.hasAttribute('data-la-listen')){var t=topic(b.dataset.laListen)||(cur&&topic(cur.t));listen(t);if(sheet.open&&b.closest('#la-sheet'))sheet.close();}
-  else if(b.dataset.laLearned){var tt=topic(b.dataset.laLearned);tSave(tt.slug,{l:1});go('#learn');
+  else if(b.dataset.laLearned){var tt=topic(b.dataset.laLearned);tSave(tt.slug,{l:1});P.store.setJSON(UK,{u:tt.unit,n:next().t.unit});go('#learn');
     setTimeout(function(){var nb=$('[data-la-topic="'+tt.id+'"]',app);if(nb){nb.focus({preventScroll:true});nb.scrollIntoView({block:'center'});}say('כל הכבוד! סימנתם שסיימתם ללמוד את הנושא. עכשיו כדאי לתרגל אותו.');},40);}
   else if(b.hasAttribute('data-la-mocks'))mockSheet(b);
   else if(b.dataset.laDoc){if(sheet.open)sheet.close();goDoc(b.dataset.laDoc);}});
