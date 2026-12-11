@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>תרגיל 4: פונקציית ייצור</title>
+<meta name="description" content="תרגיל 4 במבוא למיקרו־כלכלה, פתור: תפוקה שולית וממוצעת, חלוקת עובדים בין שדות ומכונות, ותפוקה שולית של מכונה. רמזים, פתרון מלא, מה כותבים במבחן וגרסת מחברת.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Secular+One&display=swap">
+<style>
+/* Layout: one reading column that follows the question (story → simulator → build the curve → section 2 → section 3 → beyond → exam answer → practice). Same tokens as the lesson 1 page so the two feel like one book. */
+:root{
+  --paper:#f4f6fa; --surface:#ffffff; --ink:#141a2c; --muted:#566079; --line:#dce2ec; --grid:#e8ecf3; --control:#858ea3;
+  --accent:#2340d0; --accent-soft:#e7ecff; --pen:#b8351f; --pen-soft:#fcebe7;
+  --good:#167a4c; --good-soft:#e2f3ea; --bad:#b4311d; --bad-soft:#fbe9e5;
+  --sun:#8a5a00; --sun-soft:#fdf3dc;
+  --c-labor:#8f5800; --c-mach:#087575; --c-floor:#8a3ccf;
+  --c-labor-soft:#f6ead4; --c-mach-soft:#d9f0ef; --c-floor-soft:#efe2fb;
+  --font-display:'Secular One','IBM Plex Sans Hebrew','Segoe UI',Arial,sans-serif;
+  --font-body:'IBM Plex Sans Hebrew','Segoe UI',Arial,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e1220; --surface:#161b2c; --ink:#e7eaf3; --muted:#9ba3ba; --line:#2a3249; --grid:#1f2639; --control:#6a7490;
+  --accent:#8299ff; --accent-soft:#1f2851; --pen:#ff8c74; --pen-soft:#3a201b;
+  --good:#4fca93; --good-soft:#123427; --bad:#ff8c74; --bad-soft:#3a201b;
+  --sun:#f2c14e; --sun-soft:#33280f;
+  --c-labor:#f2b346; --c-mach:#45cccc; --c-floor:#bc8fff;
+  --c-labor-soft:#3a2c10; --c-mach-soft:#0f3333; --c-floor-soft:#2c1f45; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1220; --surface:#161b2c; --ink:#e7eaf3; --muted:#9ba3ba; --line:#2a3249; --grid:#1f2639; --control:#6a7490;
+  --accent:#8299ff; --accent-soft:#1f2851; --pen:#ff8c74; --pen-soft:#3a201b;
+  --good:#4fca93; --good-soft:#123427; --bad:#ff8c74; --bad-soft:#3a201b;
+  --sun:#f2c14e; --sun-soft:#33280f;
+  --c-labor:#f2b346; --c-mach:#45cccc; --c-floor:#bc8fff;
+  --c-labor-soft:#3a2c10; --c-mach-soft:#0f3333; --c-floor-soft:#2c1f45; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:1.125rem;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:60px}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem)} h2{font-size:1.75rem} h3{font-size:1.3rem}
+p{margin:0} strong{font-weight:700} a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.m{font-family:var(--font-mono);font-size:.92em;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+section p,section li{max-width:36em}
+.eyebrow{font-size:.875rem;color:var(--muted);font-weight:600}
+.lead{font-size:1.1rem;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;flex-direction:column;gap:4px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.sec-head .eyebrow{color:var(--accent)}
+
+.top{padding-top:44px;display:flex;flex-direction:column;gap:16px}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--control);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.jump a.main{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px clamp(16px,4vw,24px);display:flex;flex-direction:column;gap:12px}
+.brief{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-weight:600;font-size:1.06rem}
+.brief .lbl{font-size:.875rem;color:var(--accent);font-weight:700;margin-inline-end:8px}
+.trap{background:var(--pen-soft);border-radius:10px;padding:12px 16px;font-size:1rem}
+.trap b{color:var(--pen)}
+.exam{border:1.5px dashed var(--pen);background:var(--pen-soft);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.exam .who{font-size:.875rem;font-weight:700;color:var(--pen)}
+.note{font-size:.95rem;color:var(--muted)}
+.pic{margin:0;display:flex;flex-direction:column;gap:8px}
+.pic img{width:100%;height:auto;aspect-ratio:3/2;border-radius:14px;display:block;border:1px solid var(--line);background:var(--surface)}
+.pic figcaption{font-size:.95rem;color:var(--muted)}
+
+/* data table */
+.tscroll{overflow-x:auto;max-width:100%}
+table.t{border-collapse:collapse;width:100%;font-size:1rem}
+.t th,.t td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.t thead th{font-size:.9rem;color:var(--muted);font-weight:600}
+.t td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:right}
+.t caption{caption-side:top;text-align:right;font-weight:700;padding-bottom:6px}
+.t tr.hi td,.t tr.hi th{background:var(--accent-soft)}
+th.labor,td.labor{color:var(--c-labor)} th.mach,td.mach{color:var(--c-mach)} th.floor,td.floor{color:var(--c-floor)}
+
+/* boxes (3 resources) */
+.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.res{border-radius:12px;padding:12px 14px;border:2px solid currentColor;display:flex;flex-direction:column;gap:2px;min-width:0}
+.res b{font-size:1.05rem}
+.res span{font-family:var(--font-mono);font-size:1.1rem}
+.res.labor{color:var(--c-labor);background:var(--c-labor-soft)} .res.mach{color:var(--c-mach);background:var(--c-mach-soft)} .res.floor{color:var(--c-floor);background:var(--c-floor-soft)}
+.res .sm{font-family:var(--font-body);font-size:.92rem;color:var(--ink)}
+@media (max-width:560px){.res3{grid-template-columns:1fr}}
+
+/* lab */
+.lab{background:var(--surface);border:1.5px solid var(--ink);border-radius:16px;padding:18px clamp(14px,3vw,22px);display:flex;flex-direction:column;gap:14px}
+.lab-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-family:var(--font-mono);font-size:.8rem;background:var(--ink);color:var(--paper);padding:2px 8px;border-radius:4px}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:720px){.lab-grid{grid-template-columns:1fr}}
+.range{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.range label{font-weight:600;font-size:1rem}
+.range output{font-family:var(--font-mono);font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px;min-width:4.2em;text-align:center}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.meter{display:flex;flex-direction:column;gap:4px}
+.meter .row{display:flex;justify-content:space-between;gap:8px;font-size:.95rem}
+.meter .row b{font-weight:700}
+.bar{height:16px;border-radius:999px;background:var(--grid);overflow:hidden;position:relative;border:1px solid var(--line)}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:999px;transition:width .25s}
+.meter.labor i{background:var(--c-labor)} .meter.mach i{background:var(--c-mach)} .meter.floor i{background:var(--c-floor)}
+.meter.boss .row b::after{content:" · הבוס";font-weight:700}
+.meter.boss .bar{outline:3px solid var(--pen);outline-offset:1px}
+.readout{background:var(--paper);border-radius:10px;padding:12px 14px;font-size:1rem;min-height:3.4em}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 .95rem var(--font-body);border:1.5px solid var(--control);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"],.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;direction:ltr;max-width:100%}
+.chart text{font-family:var(--font-body)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.92rem;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+
+/* steps / stepper */
+.steps{margin:0;padding-inline-start:1.4em;display:flex;flex-direction:column;gap:10px}
+.steps li::marker{font-family:var(--font-mono);color:var(--accent);font-weight:600}
+.eq{font-family:var(--font-mono);direction:ltr;text-align:right;background:var(--paper);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:nowrap;line-height:1.9;font-size:.98rem}
+.stepcap{background:var(--paper);border-radius:10px;padding:12px 14px;min-height:5.2em}
+
+/* stairs */
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stair{border-radius:12px;padding:12px 14px;border:2px solid currentColor;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stair .big{font-family:var(--font-display);font-size:1.8rem;line-height:1.1}
+.stair .sm{color:var(--ink);font-size:.95rem}
+.stair.labor{color:var(--c-labor);background:var(--c-labor-soft)} .stair.floor{color:var(--c-floor);background:var(--c-floor-soft)} .stair.mach{color:var(--c-mach);background:var(--c-mach-soft)}
+@media (max-width:560px){.stairs{grid-template-columns:1fr}}
+
+/* practice */
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) 7.5em auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.qrow label{font-size:1rem}
+.qrow input{font:600 1.05rem var(--font-mono);padding:8px 10px;border:1.5px solid var(--control);border-radius:8px;background:var(--surface);color:var(--ink);width:100%;min-height:44px;direction:ltr;text-align:center}
+.qrow .st{font-weight:700;min-width:2.2em;text-align:center}
+.qrow .st.ok{color:var(--good)} .qrow .st.no{color:var(--bad)}
+@media (max-width:520px){.qrow{grid-template-columns:1fr 6.5em auto}}
+details.sol{border:1.5px solid var(--good);border-radius:12px;background:var(--surface)}
+details.sol>summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--good);min-height:44px;display:flex;align-items:center}
+.sol-body{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.mist{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.mist li{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--pen);border-radius:8px;padding:10px 14px}
+.mist b{color:var(--pen)}
+footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);padding-top:16px}
+.wrap>*,.stack>*,.lab>*,.box>*,.exam>*,.lab-grid>*,.sol-body>*{min-width:0}
+.eq{max-width:100%}
+.t td.n{white-space:nowrap}
+@media (max-width:620px){#buildChart text,#areaChart text{font-size:21px!important}#simChart text{font-size:16px!important}}
+
+.jump .sep{color:var(--muted);font-size:.9rem;align-self:center;margin-inline:4px}
+.part-sep{display:flex;flex-direction:column;gap:6px;background:var(--ink);color:var(--paper);border-radius:16px;padding:18px clamp(16px,4vw,24px);scroll-margin-top:16px}
+.part-sep span{font-family:var(--font-mono);font-size:.9rem;opacity:.8}
+.part-sep h2{color:var(--paper)}
+.syms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.syms{grid-template-columns:1fr}}
+.sym{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:.98rem;line-height:1.6;scroll-margin-top:16px;min-width:0}
+.sym .s{font-family:var(--font-mono);font-size:1.5rem;font-weight:600;color:var(--accent)}
+.sym:target{outline:3px solid var(--accent);outline-offset:2px}
+.fracs{display:inline-flex;flex-direction:column;align-items:center;font-size:.8em;line-height:1;vertical-align:middle}
+.fracs span:first-child{border-bottom:2px solid currentColor;padding:0 3px 2px}
+.symnote{background:var(--sun-soft);border-inline-start:4px solid var(--sun);border-radius:0 10px 10px 0;padding:10px 14px;font-size:1rem}
+.symnote b{color:var(--sun)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.stairs.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:620px){.stairs.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stairs.five .stair{color:var(--accent);background:var(--accent-soft)}
+th.veg{color:var(--good)} th.wheat{color:var(--sun)}
+.btn.plot{min-width:64px;font-family:var(--font-mono);font-size:1.05rem}
+.btn.plot:disabled{opacity:1;background:var(--pen-soft);border-color:var(--pen);color:var(--pen);cursor:default}
+
+.pill{display:inline-block;border-radius:999px;padding:0 10px;font-size:.92rem;font-weight:700;border:1.5px solid currentColor}
+.pill.t{color:var(--c-mach)} .pill.d{color:var(--accent)} .pill.w{color:var(--sun)}
+.tstep{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px clamp(12px,3vw,20px)}
+.tnum{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-family:var(--font-mono);font-weight:600;font-size:1.1rem}
+.tstep.bonus .tnum{background:var(--sun)}
+.tbody{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tbody>*{min-width:0}
+.tbody h3{font-size:1.3rem}
+.teach{border-inline-start:4px solid var(--c-mach);background:var(--c-mach-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:1rem}
+.teach b{color:var(--c-mach)}
+.did{display:flex;flex-direction:column;gap:8px;min-width:0}
+.did>b:first-child{color:var(--accent)}
+.why{border-inline-start:4px solid var(--sun);background:var(--sun-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:1rem}
+.why b{color:var(--sun)}
+.t td.hl{font-weight:700}
+@media (max-width:520px){.tstep{grid-template-columns:1fr}.tnum{width:36px;height:36px}}
+
+.eq.mixed{direction:rtl;text-align:right;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;white-space:normal}
+.eq.mixed .hx{font-family:var(--font-body);font-weight:600;white-space:nowrap}
+.eq.mixed .mx{white-space:normal}
+.eq.mixed .sg{white-space:nowrap}
+.eq.mixed .sg.op{color:var(--muted)}
+
+.vidsec{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1.5px solid var(--ink);border-radius:16px;padding:16px clamp(12px,3vw,20px);scroll-margin-top:16px}
+.vid-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.vid-head h2{font-size:clamp(1.3rem,3.6vw,1.7rem)}
+.vidframe{margin:0}
+.vidframe video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#000}
+.transcript summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--accent)}
+.transcript p{margin:0 0 8px;font-size:1rem}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* exercise 2 */
+.part-sep.ex2sep{background:var(--accent)}
+.part-sep.ex2sep h2,.part-sep.ex2sep span{color:var(--surface)}
+.qtext{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;font-size:1.05rem}
+.mcq{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:start;font:500 1rem var(--font-body);border:1.5px solid var(--control);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--good);background:var(--good-soft);font-weight:700}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.dim{opacity:.6}
+.fb{margin:0;padding:10px 14px;border-radius:10px;background:var(--paper)}
+.fb:empty{display:none}
+.chart.sm{max-width:560px;margin-inline:auto}
+.qsec .tstep .tnum{font-family:var(--font-display)}
+.dd{margin:0}
+.bk-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.bk-facts,.bk-defs{grid-template-columns:1fr}}
+.bk-fact{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.bk-fact p{margin:0}
+.bk-fact.cake{border-inline-start:4px solid var(--c-floor)}
+.bk-fact.bread{border-inline-start:4px solid var(--c-labor)}
+.bk-ico{font-size:1.8rem;line-height:1.1}
+.bk-calc{margin:0;font-weight:700;background:var(--accent-soft);border-radius:8px;padding:6px 10px;color:var(--accent)}
+.bk-defs .box{gap:8px}
+.bk-legend,.bk-barkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.92rem;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;box-sizing:border-box}
+.sw.cake{background:var(--c-floor-soft);border:2px solid var(--c-floor)}
+.sw.bread{background:var(--c-labor-soft);border:2px solid var(--c-labor)}
+.sw.moved{background:var(--c-labor-soft);border:2.5px solid var(--pen)}
+.sw.lost{background:repeating-linear-gradient(45deg,var(--pen-soft) 0 3px,var(--pen) 3px 5px);border:2px solid var(--pen)}
+.bk-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:440px;width:100%;margin-inline:auto}
+.bk-grid .w{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:clamp(.72rem,2.7vw,1.05rem);border:2px solid;position:relative;transition:background-color .4s,border-color .4s,box-shadow .4s}
+.bk-grid .w.cake{background:var(--c-floor-soft);border-color:var(--c-floor)}
+.bk-grid .w.bread{background:var(--c-labor-soft);border-color:var(--c-labor)}
+.bk-grid .w.moved{border-color:var(--pen);box-shadow:0 0 0 2.5px var(--pen)}
+.bk-grid .w.boost::after{content:'✨';position:absolute;top:-6px;inset-inline-start:-5px;font-size:.62em}
+.bk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.bk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bk-st{background:var(--paper);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.bk-st.hi{background:var(--accent-soft)}
+.bk-st .k{font-size:.82rem;color:var(--muted);font-weight:600;line-height:1.3}
+.bk-st .v{font:600 1.35rem var(--font-mono);direction:ltr;unicode-bidi:isolate;text-align:right}
+.bk-st .d{font-size:.82rem;font-weight:700;color:var(--accent);min-height:1.2em}
+.bk-barwrap{display:flex;flex-direction:column;gap:6px}
+.bk-barlbl{font-weight:700;font-size:.95rem}
+.bk-bar{display:flex;height:36px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
+.bk-bar>div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;transition:flex-basis .5s;flex-grow:0;flex-shrink:0}
+.bk-bar .have{background:var(--c-labor-soft);color:var(--c-labor)}
+.bk-bar .lost{background:repeating-linear-gradient(45deg,var(--pen-soft) 0 9px,var(--surface) 9px 14px);color:var(--pen);border-inline-start:2px solid var(--pen)}
+.dd>b:first-child{color:var(--accent)}
+.mainflow{display:flex;flex-direction:column;gap:56px}
+.mainflow>*{min-width:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.rules{grid-template-columns:1fr}}
+.rule-c{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.rule-c .k{font-size:.8rem;font-weight:700;color:var(--muted)} .rule-c b{font-size:1.05rem} .rule-c span{font-size:.97rem}
+.chart.sm{max-width:560px;margin-inline:auto}
+.jump .sep{color:var(--muted);font-size:.9rem;align-self:center;margin-inline:4px}
+.eq{white-space:normal}
+@media (max-width:560px){.eq .m,p .m,td .m{white-space:normal}}
+.legend-l{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:.92rem;font-weight:600}
+.lg.c1{color:var(--accent)} .lg.c2{color:var(--good)} .lg.c3{color:var(--pen)}
+
+.hints{display:flex;flex-wrap:wrap;gap:8px}
+details.hint{border:1.5px solid var(--sun);background:var(--sun-soft);border-radius:12px;padding:0 14px;flex:1 1 15em;min-width:0}
+details.hint>summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;color:var(--sun);list-style:none}
+details.hint>summary::-webkit-details-marker{display:none}
+details.hint p{padding:0 0 12px}
+details.sol{border:1.5px solid var(--accent);border-radius:14px;background:var(--surface)}
+details.sol>summary{min-height:48px;display:flex;align-items:center;gap:8px;padding:0 16px;cursor:pointer;font-weight:700;color:var(--accent);list-style:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"+";font-family:var(--font-mono);font-size:1.2rem}
+details.sol[open]>summary::before{content:"−"}
+details.sol>.solb{padding:4px clamp(12px,3vw,18px) 18px;display:flex;flex-direction:column;gap:14px}
+.qtext{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.parttitle{font-family:var(--font-display);font-size:1.25rem;margin:0}
+.part{display:flex;flex-direction:column;gap:12px;padding-top:6px;border-top:1px dashed var(--line)}
+svg.chart{direction:ltr;display:block;width:100%;height:auto;font-family:var(--font-body)}
+.chart .cg{stroke:var(--grid);stroke-width:1}
+.chart .cax{stroke:var(--ink);stroke-width:1.6}
+.chart .ct{fill:var(--muted);font-size:13px}
+.chart .cat{fill:var(--ink);font-size:13px;font-weight:600}
+.chart .cl{fill:none;stroke-width:2.6;stroke-linejoin:round}
+.chart .cp{stroke:var(--surface);stroke-width:1.5}
+.chart .s1{stroke:var(--accent)} .chart circle.s1{fill:var(--accent)}
+.chart .s2{stroke:var(--pen)} .chart circle.s2{fill:var(--pen)}
+.chart .s3{stroke:var(--good)} .chart circle.s3{fill:var(--good)}
+.legend-l{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.95rem;margin:0}
+.legend-l .lg::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;margin-inline-end:6px;vertical-align:middle;background:currentColor}
+.legend-l .c1{color:var(--accent)} .legend-l .c2{color:var(--pen)} .legend-l .c3{color:var(--good)}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.simbox{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
+.simbox b{font-size:1.02rem}
+.ctl{display:flex;align-items:center;gap:10px}
+.ctl button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--control);background:var(--surface);color:var(--ink);font-size:1.3rem;font-weight:700;cursor:pointer}
+.ctl output{font-family:var(--font-mono);font-size:1.3rem;min-width:2ch;text-align:center}
+.simres{font-size:1.08rem;font-weight:600}
+.simres.best{color:var(--good)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.btnrow .btn{min-height:44px}
+.nbcta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--accent-soft);border-radius:14px;padding:14px 18px}
+.nbcta a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--accent);color:var(--surface);font-weight:700;text-decoration:none}
+@media print{details.sol,details.hint{border:0}.sim,.btnrow,.jump{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" dir="rtl" lang="he">
+<header class="top" id="top">
+  <div class="eyebrow">מבוא למיקרו־כלכלה · תרגיל 4 · פונקציית ייצור</div>
+  <h1>תרגיל 4: פונקציית ייצור</h1>
+  <p class="lead">שתי שאלות: קיבוץ עם שני שדות, ומפעל עם שתי מכונות. בכל סעיף: רמזים, פתרון מלא צעד אחרי צעד, ומה כותבים במבחן. נסו לבד קודם, ורק אז פתחו רמז או פתרון.</p>
+  <p class="brief"><span class="lbl">לפני שמתחילים</span>התרגיל נשען על <a href="./">שיעור פונקציית הייצור</a> ועל <a href="../prep/#t-allocation">נושא 18 בהכנה למבחן: הקצאה בתנאי תפוקה שולית פוחתת</a>.</p>
+  <nav class="jump" aria-label="קפיצה לשאלות">
+    <a class="main" href="#rules">3 הכללים</a><span class="sep">שאלה 1:</span><a href="#q1a">א</a><a href="#q1b">ב</a><a href="#q1c">ג</a><a href="#q1d">ד</a><a href="#q1e">ה</a><span class="sep">שאלה 2:</span><a href="#q2a">א</a><a href="#q2b">ב</a><a href="#q2c">ג</a><a href="#sum">סיכום</a><a href="ex4-notebook.html">גרסת מחברת</a>
+  </nav>
+</header>
+<main class="mainflow">
+
+<section id="rules" class="stack" aria-labelledby="h-rules">
+  <div class="sec-head"><div class="eyebrow">לפני השאלות</div><h2 id="h-rules">3 כללים שפותרים את כל התרגיל</h2></div>
+  <div class="rules">
+    <div class="rule-c"><div class="k">כלל 1</div><b>תפוקה שולית ותפוקה ממוצעת</b><span><bdi dir="ltr" class="m">MP = ΔTP : ΔL</bdi>: כמה העובד החדש מוסיף. <bdi dir="ltr" class="m">AP = TP : L</bdi>: כמה יש לכל עובד בממוצע.</span></div>
+    <div class="rule-c"><div class="k">כלל 2</div><b>כל עובד הולך לאן שהוא מוסיף הכי הרבה</b><span>כשמחלקים עובדים בין שדות או מכונות, משווים רק את ה־<bdi dir="ltr" class="m">MP</bdi> של העובד הבא. כך מגיעים לתפוקה המקסימלית.</span></div>
+    <div class="rule-c"><div class="k">כלל 3</div><b>מתי מפסיקים</b><span>עובד עם <bdi dir="ltr" class="m">MP = 0</bdi> לא מוסיף, ועובד עם <bdi dir="ltr" class="m">MP < 0</bdi> מוריד. "התפוקה השולית של שדה או מכונה" היא כמה התפוקה יורדת אם סוגרים אותם.</span></div>
+  </div>
+</section>
+
+<div class="part-sep"><span>שאלה 1</span><h2>הקיבוץ ושני השדות</h2></div>
+<section id="q1" class="stack qsec" aria-labelledby="h-q1">
+  <div class="sec-head"><div class="eyebrow">שאלה 1</div><h3 id="h-q1" style="font-size:1.6rem">פונקציית הייצור של משק חקלאי</h3></div>
+  <div class="qtext"><p>להלן פונקציית הייצור של משק חקלאי מסוים. המשק הוא קיבוץ, שאינו מעסיק שכירים. למשק יש שדה אחד מכל סוג.</p>
+  <div class="tscroll"><table class="t"><thead><tr><th scope="col">תשומת פועלים בשנה</th><th scope="col">תפוקה בטונות, שדה א׳</th><th scope="col">תפוקה בטונות, שדה ב׳</th></tr></thead><tbody><tr><th scope="row">1</th><td class="n">110</td><td class="n">80</td></tr><tr><th scope="row">2</th><td class="n">175</td><td class="n">150</td></tr><tr><th scope="row">3</th><td class="n">210</td><td class="n">210</td></tr><tr><th scope="row">4</th><td class="n">230</td><td class="n">260</td></tr><tr><th scope="row">5</th><td class="n">240</td><td class="n">300</td></tr><tr><th scope="row">6</th><td class="n">245</td><td class="n">300</td></tr><tr><th scope="row">7</th><td class="n">245</td><td class="n">290</td></tr></tbody></table></div>
+  <p>(א) חשבו את התפוקה הממוצעת ואת התפוקה השולית של פועלים, לכל שדה בנפרד. (ב) מהי התפוקה המקסימלית בקיבוץ כשיש 6 חברים? 9 חברים? 13 חברים? (ג) מהי התפוקה השולית של 6 חברים? של 9? של 13? (ד) התוו את עקומת התפוקה השולית של החברים. (ה) בקיבוץ נותרו 9 חברים בלבד, והוחלט להפוך אחד השדות לשכונת מגורים. על איזה שדה יבנו את השכונה? (נמקו מספרית)</p></div>
+
+  <div class="part" id="q1a"><h3 class="parttitle">סעיף א · תפוקה ממוצעת ותפוקה שולית בכל שדה</h3>
+  <div class="hints"><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 1</summary><p>התפוקה השולית (<bdi dir="ltr" class="m">MP</bdi>) היא כמה טונות העובד החדש מוסיף: <bdi dir="ltr" class="m">MP = TP(L) − TP(L−1)</bdi>. לעובד הראשון <bdi dir="ltr" class="m">MP = TP(1) − 0</bdi>.</p></details><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 2</summary><p>התפוקה הממוצעת (<bdi dir="ltr" class="m">AP</bdi>) היא כמה טונות יש לכל עובד בממוצע: <bdi dir="ltr" class="m">AP = TP : L</bdi>.</p></details></div>
+  <details class="sol"><summary>הפתרון המלא</summary><div class="solb">
+  <div class="tstep"><div class="tnum">1</div><div class="tbody"><h3>שדה א׳</h3><div class="tscroll"><table class="t"><caption>שדה א׳</caption><thead><tr><th scope="col">עובדים L</th><th scope="col">TP (טונות)</th><th scope="col">MP = ΔTP : ΔL</th><th scope="col">AP = TP : L</th></tr></thead><tbody><tr><th scope="row">1</th><td class="n">110</td><td class="n">110</td><td class="n">110</td></tr><tr><th scope="row">2</th><td class="n">175</td><td class="n">65</td><td class="n">87.5</td></tr><tr><th scope="row">3</th><td class="n">210</td><td class="n">35</td><td class="n">70</td></tr><tr><th scope="row">4</th><td class="n">230</td><td class="n">20</td><td class="n">57.5</td></tr><tr><th scope="row">5</th><td class="n">240</td><td class="n">10</td><td class="n">48</td></tr><tr><th scope="row">6</th><td class="n">245</td><td class="n">5</td><td class="n">40.83</td></tr><tr><th scope="row">7</th><td class="n">245</td><td class="n">0</td><td class="n">35</td></tr></tbody></table></div><p>למשל, העובד השני: <bdi dir="ltr" class="m">MP = 175 − 110 = 65</bdi>, ו־<bdi dir="ltr" class="m">AP = 175 : 2 = 87.5</bdi>. העובד השביעי לא מוסיף כלום: <bdi dir="ltr" class="m">MP = 245 − 245 = 0</bdi>.</p></div></div>
+  <div class="tstep"><div class="tnum">2</div><div class="tbody"><h3>שדה ב׳</h3><div class="tscroll"><table class="t"><caption>שדה ב׳</caption><thead><tr><th scope="col">עובדים L</th><th scope="col">TP (טונות)</th><th scope="col">MP = ΔTP : ΔL</th><th scope="col">AP = TP : L</th></tr></thead><tbody><tr><th scope="row">1</th><td class="n">80</td><td class="n">80</td><td class="n">80</td></tr><tr><th scope="row">2</th><td class="n">150</td><td class="n">70</td><td class="n">75</td></tr><tr><th scope="row">3</th><td class="n">210</td><td class="n">60</td><td class="n">70</td></tr><tr><th scope="row">4</th><td class="n">260</td><td class="n">50</td><td class="n">65</td></tr><tr><th scope="row">5</th><td class="n">300</td><td class="n">40</td><td class="n">60</td></tr><tr><th scope="row">6</th><td class="n">300</td><td class="n">0</td><td class="n">50</td></tr><tr><th scope="row">7</th><td class="n">290</td><td class="n">−10</td><td class="n">41.43</td></tr></tbody></table></div><p>העובד השביעי בשדה ב׳ <strong>מוריד</strong> את התפוקה: <bdi dir="ltr" class="m">MP = 290 − 300 = −10</bdi>. התפוקה המקסימלית בשדה ב׳ (<bdi dir="ltr" class="m">MAX TP = 300</bdi>) מגיעה כבר עם 5 עובדים.</p></div></div>
+  <div class="tstep"><div class="tnum">3</div><div class="tbody"><h3>מה רואים בטבלאות</h3><p>בשני השדות ה־<bdi dir="ltr" class="m">MP</bdi> יורדת מעובד לעובד. זו <strong>תפוקה שולית פוחתת</strong>: השדה קבוע, ולכל עובד נוסף יש פחות אדמה לעבוד בה. כל עוד <bdi dir="ltr" class="m">MP > AP</bdi>, הממוצע עולה; כאן <bdi dir="ltr" class="m">MP</bdi> של העובד השני כבר קטנה מהממוצע, ולכן <bdi dir="ltr" class="m">AP</bdi> יורדת מהעובד השני והלאה.</p><svg class="chart" viewBox="0 0 640 340" role="img" aria-label="התפוקה השולית בכל שדה: בשדה א׳ היא יורדת מ־110 ל־0. בשדה ב׳ היא יורדת מ־80 ל־40, ואז ל־0 ול־מינוס 10."><line class="cg" x1="56" x2="622" y1="288.0" y2="288.0"/><text class="ct" x="48" y="292.0" text-anchor="end">-20</text><line class="cg" x1="56" x2="622" y1="250.0" y2="250.0"/><text class="ct" x="48" y="254.0" text-anchor="end">0</text><line class="cg" x1="56" x2="622" y1="212.0" y2="212.0"/><text class="ct" x="48" y="216.0" text-anchor="end">20</text><line class="cg" x1="56" x2="622" y1="174.0" y2="174.0"/><text class="ct" x="48" y="178.0" text-anchor="end">40</text><line class="cg" x1="56" x2="622" y1="136.0" y2="136.0"/><text class="ct" x="48" y="140.0" text-anchor="end">60</text><line class="cg" x1="56" x2="622" y1="98.0" y2="98.0"/><text class="ct" x="48" y="102.0" text-anchor="end">80</text><line class="cg" x1="56" x2="622" y1="60.0" y2="60.0"/><text class="ct" x="48" y="64.0" text-anchor="end">100</text><line class="cg" x1="56" x2="622" y1="22.0" y2="22.0"/><text class="ct" x="48" y="26.0" text-anchor="end">120</text><text class="ct" x="56.0" y="306" text-anchor="middle">1</text><text class="ct" x="150.3" y="306" text-anchor="middle">2</text><text class="ct" x="244.7" y="306" text-anchor="middle">3</text><text class="ct" x="339.0" y="306" text-anchor="middle">4</text><text class="ct" x="433.3" y="306" text-anchor="middle">5</text><text class="ct" x="527.7" y="306" text-anchor="middle">6</text><text class="ct" x="622.0" y="306" text-anchor="middle">7</text><line class="cax" x1="56" x2="56" y1="16" y2="288"/><line class="cax" x1="56" x2="622" y1="250.0" y2="250.0"/><polyline class="cl s1" points="56.0,41.0 150.3,126.5 244.7,183.5 339.0,212.0 433.3,231.0 527.7,240.5 622.0,250.0"/><circle class="cp s1" cx="56.0" cy="41.0" r="4"/><circle class="cp s1" cx="150.3" cy="126.5" r="4"/><circle class="cp s1" cx="244.7" cy="183.5" r="4"/><circle class="cp s1" cx="339.0" cy="212.0" r="4"/><circle class="cp s1" cx="433.3" cy="231.0" r="4"/><circle class="cp s1" cx="527.7" cy="240.5" r="4"/><circle class="cp s1" cx="622.0" cy="250.0" r="4"/><polyline class="cl s2" points="56.0,98.0 150.3,117.0 244.7,136.0 339.0,155.0 433.3,174.0 527.7,250.0 622.0,269.0"/><circle class="cp s2" cx="56.0" cy="98.0" r="4"/><circle class="cp s2" cx="150.3" cy="117.0" r="4"/><circle class="cp s2" cx="244.7" cy="136.0" r="4"/><circle class="cp s2" cx="339.0" cy="155.0" r="4"/><circle class="cp s2" cx="433.3" cy="174.0" r="4"/><circle class="cp s2" cx="527.7" cy="250.0" r="4"/><circle class="cp s2" cx="622.0" cy="269.0" r="4"/><text class="cat" x="622" y="332" text-anchor="end">מספר עובדים</text><text class="cat" x="62" y="14">תפוקה שולית (טונות)</text></svg><p class="legend-l"><span class="lg c1">כחול: התפוקה השולית בשדה א׳</span><span class="lg c2">אדום: התפוקה השולית בשדה ב׳</span></p></div></div>
+  <div class="exam"><div class="who">בַּמבחן כותבים</div><p><bdi dir="ltr" class="m">MP = ΔTP : ΔL</bdi>, ו־<bdi dir="ltr" class="m">AP = TP : L</bdi>.</p><p><strong>שדה א׳.</strong> תפוקה שולית: <bdi dir="ltr" class="m">110, 65, 35, 20, 10, 5, 0</bdi>.<br>תפוקה ממוצעת: <bdi dir="ltr" class="m">110, 87.5, 70, 57.5</bdi>, <bdi dir="ltr" class="m">48, 40.83, 35</bdi>.</p><p><strong>שדה ב׳.</strong> תפוקה שולית: <bdi dir="ltr" class="m">80, 70, 60, 50, 40, 0, −10</bdi>.<br>תפוקה ממוצעת: <bdi dir="ltr" class="m">80, 75, 70, 65</bdi>, <bdi dir="ltr" class="m">60, 50, 41.43</bdi>.</p><p>בשני השדות התפוקה השולית פוחתת.</p></div>
+  <p class="trap"><b>מלכודת:</b> לחלק את ה־<bdi dir="ltr" class="m">TP</bdi> במספר העובדים כדי לקבל <bdi dir="ltr" class="m">MP</bdi>. זו <bdi dir="ltr" class="m">AP</bdi>. התפוקה השולית היא ההפרש בין שתי שורות.</p>
+  </div></details></div>
+
+  <div class="part" id="q1b"><h3 class="parttitle">סעיף ב · התפוקה המקסימלית עם 6, 9 ו־13 חברים</h3>
+  <div class="hints"><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 1</summary><p>לא מחלקים חצי־חצי. כל חבר הולך לשדה שבו הוא מוסיף <strong>יותר</strong> טונות, כלומר לשדה שבו ה־<bdi dir="ltr" class="m">MP</bdi> של העובד הבא גבוהה יותר.</p></details><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 2</summary><p>סדרו את כל התפוקות השוליות משתי הטבלאות מהגדולה לקטנה (110, 80, 70, …), וחברו כמה שצריך: 6 הראשונות, 9 הראשונות או 13 הראשונות.</p></details></div>
+  <details class="sol"><summary>הפתרון המלא</summary><div class="solb">
+  <div class="tstep"><div class="tnum">1</div><div class="tbody"><h3>הכלל: כל חבר הולך לאן שהוא מוסיף הכי הרבה</h3><p>שולחים את החברים אחד אחד. כל חבר הולך לשדה שבו ה־<bdi dir="ltr" class="m">MP</bdi> של העובד הבא גבוהה יותר. הטבלה מראה את הסדר ואת התפוקה המצטברת.</p><div class="tscroll"><table class="t"><caption>הסדר שבו שולחים את החברים</caption><thead><tr><th scope="col">חבר מספר</th><th scope="col">לאן הולך</th><th scope="col">כמה מוסיף (MP)</th><th scope="col">סך התפוקה</th></tr></thead><tbody><tr><th scope="row">1</th><td>שדה א׳ (עובד 1 בשדה)</td><td class="n">110</td><td class="n">110</td></tr><tr><th scope="row">2</th><td>שדה ב׳ (עובד 1 בשדה)</td><td class="n">80</td><td class="n">190</td></tr><tr><th scope="row">3</th><td>שדה ב׳ (עובד 2 בשדה)</td><td class="n">70</td><td class="n">260</td></tr><tr><th scope="row">4</th><td>שדה א׳ (עובד 2 בשדה)</td><td class="n">65</td><td class="n">325</td></tr><tr><th scope="row">5</th><td>שדה ב׳ (עובד 3 בשדה)</td><td class="n">60</td><td class="n">385</td></tr><tr class="hi"><th scope="row">6</th><td>שדה ב׳ (עובד 4 בשדה)</td><td class="n">50</td><td class="n">435</td></tr><tr><th scope="row">7</th><td>שדה ב׳ (עובד 5 בשדה)</td><td class="n">40</td><td class="n">475</td></tr><tr><th scope="row">8</th><td>שדה א׳ (עובד 3 בשדה)</td><td class="n">35</td><td class="n">510</td></tr><tr class="hi"><th scope="row">9</th><td>שדה א׳ (עובד 4 בשדה)</td><td class="n">20</td><td class="n">530</td></tr><tr><th scope="row">10</th><td>שדה א׳ (עובד 5 בשדה)</td><td class="n">10</td><td class="n">540</td></tr><tr><th scope="row">11</th><td>שדה א׳ (עובד 6 בשדה)</td><td class="n">5</td><td class="n">545</td></tr><tr><th scope="row">12</th><td>שדה א׳ (עובד 7 בשדה)</td><td class="n">0</td><td class="n">545</td></tr><tr class="hi"><th scope="row">13</th><td>שדה ב׳ (עובד 6 בשדה)</td><td class="n">0</td><td class="n">545</td></tr></tbody></table></div></div></div>
+  <div class="tstep"><div class="tnum">2</div><div class="tbody"><h3>6 חברים</h3><p>2 חברים בשדה א׳ ו־4 בשדה ב׳: <bdi dir="ltr" class="m">TP = 175 + 260 = 435</bdi> טונות. בדיקה: חלוקה שווה (3 ו־3) נותנת רק <bdi dir="ltr" class="m">210 + 210 = 420</bdi>.</p></div></div>
+  <div class="tstep"><div class="tnum">3</div><div class="tbody"><h3>9 חברים</h3><p>4 חברים בשדה א׳ ו־5 בשדה ב׳: <bdi dir="ltr" class="m">TP = 230 + 300 = 530</bdi> טונות.</p></div></div>
+  <div class="tstep"><div class="tnum">4</div><div class="tbody"><h3>13 חברים</h3><p>אחרי 11 חברים (6 בשדה א׳ ו־5 בשדה ב׳) כבר מגיעים ל־<bdi dir="ltr" class="m">245 + 300 = 545</bdi>. החבר ה־12 וה־13 מוסיפים 0 (בשדה א׳ העובד השביעי, בשדה ב׳ העובד השישי). את החבר ה־14 לא היינו שולחים לשדה ב׳, כי שם הוא היה מוריד 10. לכן עם 13 חברים: <bdi dir="ltr" class="m">MAX TP = 545</bdi> טונות, למשל 7 בשדה א׳ ו־6 בשדה ב׳.</p></div></div>
+  <div class="lab sim-lab" data-sim="kib" data-n="13" data-t1="110,175,210,230,240,245,245" data-t2="80,150,210,260,300,300,290" data-unit="טונות">
+  <div class="lab-title"><span class="tag">נסו בעצמכם</span><h3>חלקו 13 עובדים בין שדה א׳ לשדה ב׳</h3></div>
+  <div class="sim">
+    <div class="simbox"><b>שדה א׳</b><div class="ctl"><button type="button" data-d="-1" data-k="1" aria-label="עובד אחד פחות בשדה א׳">−</button><output data-o="1" aria-live="polite">0</output><button type="button" data-d="1" data-k="1" aria-label="עובד אחד יותר בשדה א׳">+</button></div><span data-tp="1"></span></div>
+    <div class="simbox"><b>שדה ב׳</b><div class="ctl"><button type="button" data-d="-1" data-k="2" aria-label="עובד אחד פחות בשדה ב׳">−</button><output data-o="2" aria-live="polite">0</output><button type="button" data-d="1" data-k="2" aria-label="עובד אחד יותר בשדה ב׳">+</button></div><span data-tp="2"></span></div>
+  </div>
+  <p class="simres" data-res aria-live="polite"></p>
+  <div class="btnrow"><button type="button" class="btn" data-best>הצגת החלוקה הטובה ביותר</button><button type="button" class="btn" data-reset>איפוס</button></div>
+</div>
+  <div class="exam"><div class="who">בַּמבחן כותבים</div><p>כל חבר מוצב בשדה שבו התפוקה השולית שלו גבוהה יותר. 6 חברים: 2 בשדה א׳ ו־4 בשדה ב׳, <bdi dir="ltr" class="m">TP = 175 + 260 = 435</bdi>. 9 חברים: 4 ו־5, <bdi dir="ltr" class="m">TP = 230 + 300 = 530</bdi>. 13 חברים: <bdi dir="ltr" class="m">TP = 245 + 300 = 545</bdi> (החברים ה־12 וה־13 מוסיפים 0).</p></div>
+  <p class="trap"><b>מלכודת:</b> לחלק את החברים שווה בשווה בין השדות. מה שקובע הוא התוספת של העובד הבא (<bdi dir="ltr" class="m">MP</bdi>), ולא כמה עובדים כבר יש בכל שדה.</p>
+  </div></details></div>
+
+  <div class="part" id="q1c"><h3 class="parttitle">סעיף ג · התפוקה השולית של 6, 9 ו־13 חברים</h3>
+  <div class="hints"><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 1</summary><p>"התפוקה השולית של 6 חברים" היא כמה טונות הוסיף החבר השישי, כשהחברים מחולקים בצורה הטובה ביותר.</p></details><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 2</summary><p>אפשר לקרוא אותה ישר מהטבלה בסעיף ב, או לחשב: <bdi dir="ltr" class="m">MP(6) = TP(6) − TP(5)</bdi>.</p></details></div>
+  <details class="sol"><summary>הפתרון המלא</summary><div class="solb">
+  <div class="tstep"><div class="tnum">1</div><div class="tbody"><h3>החבר השישי</h3><p><bdi dir="ltr" class="m">TP(5) = 385</bdi>, <bdi dir="ltr" class="m">TP(6) = 435</bdi>, ולכן <bdi dir="ltr" class="m">MP = 435 − 385 = 50</bdi> טונות. החבר השישי הולך לשדה ב׳ (העובד הרביעי שם).</p></div></div>
+  <div class="tstep"><div class="tnum">2</div><div class="tbody"><h3>החבר התשיעי</h3><p><bdi dir="ltr" class="m">TP(8) = 510</bdi>, <bdi dir="ltr" class="m">TP(9) = 530</bdi>, ולכן <bdi dir="ltr" class="m">MP = 530 − 510 = 20</bdi> טונות. החבר התשיעי הולך לשדה א׳ (העובד הרביעי שם).</p></div></div>
+  <div class="tstep"><div class="tnum">3</div><div class="tbody"><h3>החבר ה־13</h3><p><bdi dir="ltr" class="m">TP(12) = 545</bdi>, <bdi dir="ltr" class="m">TP(13) = 545</bdi>, ולכן <bdi dir="ltr" class="m">MP = 545 − 545 = 0</bdi>. הוא כבר לא מוסיף כלום.</p></div></div>
+  <div class="exam"><div class="who">בַּמבחן כותבים</div><p>התפוקה השולית של החברים: <bdi dir="ltr" class="m">MP(6) = 50</bdi>, <bdi dir="ltr" class="m">MP(9) = 20</bdi>, <bdi dir="ltr" class="m">MP(13) = 0</bdi> טונות. ככל שיש יותר חברים, כל חבר נוסף מוסיף פחות (תפוקה שולית פוחתת).</p></div>
+  </div></details></div>
+
+  <div class="part" id="q1d"><h3 class="parttitle">סעיף ד · עקומת התפוקה השולית של החברים</h3>
+  <div class="hints"><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 1</summary><p>על הציר האופקי: מספר החברים. על הציר האנכי: התפוקה השולית של החבר האחרון. את המספרים לוקחים מהעמודה "כמה מוסיף" בסעיף ב.</p></details></div>
+  <details class="sol"><summary>הפתרון המלא</summary><div class="solb">
+  <svg class="chart" viewBox="0 0 640 340" role="img" aria-label="עקומת התפוקה השולית של חברי הקיבוץ: 110, 80, 70, 65, 60, 50, 40, 35, 20, 10, 5, ואז 0 בחבר ה־12 וה־13."><line class="cg" x1="56" x2="622" y1="288.0" y2="288.0"/><text class="ct" x="48" y="292.0" text-anchor="end">0</text><line class="cg" x1="56" x2="622" y1="243.7" y2="243.7"/><text class="ct" x="48" y="247.7" text-anchor="end">20</text><line class="cg" x1="56" x2="622" y1="199.3" y2="199.3"/><text class="ct" x="48" y="203.3" text-anchor="end">40</text><line class="cg" x1="56" x2="622" y1="155.0" y2="155.0"/><text class="ct" x="48" y="159.0" text-anchor="end">60</text><line class="cg" x1="56" x2="622" y1="110.7" y2="110.7"/><text class="ct" x="48" y="114.7" text-anchor="end">80</text><line class="cg" x1="56" x2="622" y1="66.3" y2="66.3"/><text class="ct" x="48" y="70.3" text-anchor="end">100</text><line class="cg" x1="56" x2="622" y1="22.0" y2="22.0"/><text class="ct" x="48" y="26.0" text-anchor="end">120</text><text class="ct" x="56.0" y="306" text-anchor="middle">1</text><text class="ct" x="103.2" y="306" text-anchor="middle">2</text><text class="ct" x="150.3" y="306" text-anchor="middle">3</text><text class="ct" x="197.5" y="306" text-anchor="middle">4</text><text class="ct" x="244.7" y="306" text-anchor="middle">5</text><text class="ct" x="291.8" y="306" text-anchor="middle">6</text><text class="ct" x="339.0" y="306" text-anchor="middle">7</text><text class="ct" x="386.2" y="306" text-anchor="middle">8</text><text class="ct" x="433.3" y="306" text-anchor="middle">9</text><text class="ct" x="480.5" y="306" text-anchor="middle">10</text><text class="ct" x="527.7" y="306" text-anchor="middle">11</text><text class="ct" x="574.8" y="306" text-anchor="middle">12</text><text class="ct" x="622.0" y="306" text-anchor="middle">13</text><line class="cax" x1="56" x2="56" y1="16" y2="288"/><line class="cax" x1="56" x2="622" y1="288.0" y2="288.0"/><polyline class="cl s3" points="56.0,44.2 103.2,110.7 150.3,132.8 197.5,143.9 244.7,155.0 291.8,177.2 339.0,199.3 386.2,210.4 433.3,243.7 480.5,265.8 527.7,276.9 574.8,288.0 622.0,288.0"/><circle class="cp s3" cx="56.0" cy="44.2" r="4"/><circle class="cp s3" cx="103.2" cy="110.7" r="4"/><circle class="cp s3" cx="150.3" cy="132.8" r="4"/><circle class="cp s3" cx="197.5" cy="143.9" r="4"/><circle class="cp s3" cx="244.7" cy="155.0" r="4"/><circle class="cp s3" cx="291.8" cy="177.2" r="4"/><circle class="cp s3" cx="339.0" cy="199.3" r="4"/><circle class="cp s3" cx="386.2" cy="210.4" r="4"/><circle class="cp s3" cx="433.3" cy="243.7" r="4"/><circle class="cp s3" cx="480.5" cy="265.8" r="4"/><circle class="cp s3" cx="527.7" cy="276.9" r="4"/><circle class="cp s3" cx="574.8" cy="288.0" r="4"/><circle class="cp s3" cx="622.0" cy="288.0" r="4"/><text class="cat" x="622" y="332" text-anchor="end">מספר חברים</text><text class="cat" x="62" y="14">תפוקה שולית (טונות)</text></svg>
+  <p class="legend-l"><span class="lg c3">ירוק: התפוקה השולית של חברי הקיבוץ</span></p>
+  <p>העקומה יורדת כל הזמן: 110, 80, 70, 65, 60, 50, 40, 35, 20, 10, 5. החבר ה־12 וה־13 מוסיפים 0, והעקומה פוגשת את הציר האופקי. זו תפוקה שולית פוחתת של הקיבוץ כולו.</p>
+  <div class="exam"><div class="who">בַּמבחן כותבים</div><p>משרטטים את <bdi dir="ltr" class="m">MP</bdi> של החבר האחרון (ציר אנכי) מול מספר החברים (ציר אופקי). העקומה יורדת (תפוקה שולית פוחתת) ומגיעה ל־0 בחבר ה־12.</p></div>
+  </div></details></div>
+
+  <div class="part" id="q1e"><h3 class="parttitle">סעיף ה · על איזה שדה בונים את השכונה?</h3>
+  <div class="hints"><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 1</summary><p>משווים: כמה טונות אפשר לייצר עם 9 חברים <strong>רק</strong> בשדה א׳, וכמה <strong>רק</strong> בשדה ב׳.</p></details><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 2</summary><p>בשדה ב׳ לא כדאי לשים יותר מ־6 עובדים (העובד השביעי מוריד 10). החברים הנוספים פשוט לא יעבדו בשדה.</p></details></div>
+  <details class="sol"><summary>הפתרון המלא</summary><div class="solb">
+  <div class="tstep"><div class="tnum">1</div><div class="tbody"><h3>אם משאירים רק את שדה א׳</h3><p>הטבלה מגיעה עד 7 עובדים. התפוקה הגבוהה ביותר: <bdi dir="ltr" class="m">MAX TP = 245</bdi> טונות (מהעובד השישי והלאה ה־<bdi dir="ltr" class="m">MP</bdi> היא 0).</p></div></div>
+  <div class="tstep"><div class="tnum">2</div><div class="tbody"><h3>אם משאירים רק את שדה ב׳</h3><p><bdi dir="ltr" class="m">MAX TP = 300</bdi> טונות, עם 5 עובדים (השישי מוסיף 0, השביעי מוריד 10).</p></div></div>
+  <div class="tstep"><div class="tnum">3</div><div class="tbody"><h3>ההשוואה</h3><p>היום, עם שני השדות ו־9 חברים: 530 טונות. בלי שדה א׳ נשארים 300 (ירידה של <bdi dir="ltr" class="m">530 − 300 = 230</bdi>). בלי שדה ב׳ נשארים 245 (ירידה של <bdi dir="ltr" class="m">530 − 245 = 285</bdi>).</p></div></div>
+  <div class="exam"><div class="who">בַּמבחן כותבים</div><p>עם 9 חברים: אם נשאר רק שדה ב׳, <bdi dir="ltr" class="m">MAX TP = 300</bdi> טונות. אם נשאר רק שדה א׳, <bdi dir="ltr" class="m">MAX TP = 245</bdi>. <bdi dir="ltr" class="m">300 > 245</bdi>, ולכן <strong>בונים את השכונה על שדה א׳</strong>. התפוקה יורדת מ־530 ל־300 טונות.</p></div>
+  <p class="trap"><b>מלכודת:</b> לבחור את השדה עם התפוקה השולית הנמוכה יותר בעובד האחרון. כשסוגרים שדה, מאבדים את <strong>כל</strong> מה שהוא נותן, ולכן משווים את סך התפוקה בלי כל שדה.</p>
+  </div></details></div>
+</section>
+
+<div class="part-sep"><span>שאלה 2</span><h2>המפעל ושתי המכונות</h2></div>
+<section id="q2" class="stack qsec" aria-labelledby="h-q2">
+  <div class="sec-head"><div class="eyebrow">שאלה 2</div><h3 id="h-q2" style="font-size:1.6rem">2 מכונות ו־7 עובדים</h3></div>
+  <div class="qtext"><p>למפעל 2 מכונות שמייצרות את מוצר X, ו־7 עובדים זהים בכושר הייצור שלהם. בטבלה: התפוקה הכוללת (ביחידות) לכל מספר עובדים בכל מכונה.</p>
+  <div class="tscroll"><table class="t"><thead><tr><th scope="col">מס׳ עובדים במכונה</th><th scope="col">תפוקה (יחידות) מכונה I</th><th scope="col">תפוקה (יחידות) מכונה II</th></tr></thead><tbody><tr><th scope="row">1</th><td class="n">10</td><td class="n">14</td></tr><tr><th scope="row">2</th><td class="n">18</td><td class="n">21</td></tr><tr><th scope="row">3</th><td class="n">25</td><td class="n">26</td></tr><tr><th scope="row">4</th><td class="n">31</td><td class="n">30</td></tr><tr><th scope="row">5</th><td class="n">34</td><td class="n">32</td></tr></tbody></table></div>
+  <p>(א) מהי התפוקה המקסימלית של המפעל? (ב) מהי התפוקה השולית של העובדים? (ג) מהי התפוקה השולית של מכונה II?</p></div>
+
+  <div class="part" id="q2a"><h3 class="parttitle">סעיף א · התפוקה המקסימלית</h3>
+  <div class="hints"><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 1</summary><p>קודם מחשבים את ה־<bdi dir="ltr" class="m">MP</bdi> בכל מכונה: ההפרש בין שורה לשורה.</p></details><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 2</summary><p>אחר כך אותו כלל כמו בקיבוץ: כל עובד הולך למכונה שבה הוא מוסיף יותר יחידות, עד שנגמרים 7 העובדים.</p></details></div>
+  <details class="sol"><summary>הפתרון המלא</summary><div class="solb">
+  <div class="tstep"><div class="tnum">1</div><div class="tbody"><h3>התפוקה השולית בכל מכונה</h3><div class="sim"><div class="tscroll"><table class="t"><caption>מכונה I</caption><thead><tr><th scope="col">עובדים</th><th scope="col">TP</th><th scope="col">MP</th></tr></thead><tbody><tr><th scope="row">1</th><td class="n">10</td><td class="n">10</td></tr><tr><th scope="row">2</th><td class="n">18</td><td class="n">8</td></tr><tr><th scope="row">3</th><td class="n">25</td><td class="n">7</td></tr><tr><th scope="row">4</th><td class="n">31</td><td class="n">6</td></tr><tr><th scope="row">5</th><td class="n">34</td><td class="n">3</td></tr></tbody></table></div><div class="tscroll"><table class="t"><caption>מכונה II</caption><thead><tr><th scope="col">עובדים</th><th scope="col">TP</th><th scope="col">MP</th></tr></thead><tbody><tr><th scope="row">1</th><td class="n">14</td><td class="n">14</td></tr><tr><th scope="row">2</th><td class="n">21</td><td class="n">7</td></tr><tr><th scope="row">3</th><td class="n">26</td><td class="n">5</td></tr><tr><th scope="row">4</th><td class="n">30</td><td class="n">4</td></tr><tr><th scope="row">5</th><td class="n">32</td><td class="n">2</td></tr></tbody></table></div></div></div></div>
+  <div class="tstep"><div class="tnum">2</div><div class="tbody"><h3>שולחים את העובדים אחד אחד</h3><div class="tscroll"><table class="t"><caption>הסדר שבו שולחים את העובדים</caption><thead><tr><th scope="col">עובד מספר</th><th scope="col">לאן הולך</th><th scope="col">כמה מוסיף (MP)</th><th scope="col">סך התפוקה</th></tr></thead><tbody><tr><th scope="row">1</th><td>מכונה II (עובד 1 במכונה)</td><td class="n">14</td><td class="n">14</td></tr><tr><th scope="row">2</th><td>מכונה I (עובד 1 במכונה)</td><td class="n">10</td><td class="n">24</td></tr><tr><th scope="row">3</th><td>מכונה I (עובד 2 במכונה)</td><td class="n">8</td><td class="n">32</td></tr><tr><th scope="row">4</th><td>מכונה I (עובד 3 במכונה)</td><td class="n">7</td><td class="n">39</td></tr><tr><th scope="row">5</th><td>מכונה II (עובד 2 במכונה)</td><td class="n">7</td><td class="n">46</td></tr><tr><th scope="row">6</th><td>מכונה I (עובד 4 במכונה)</td><td class="n">6</td><td class="n">52</td></tr><tr class="hi"><th scope="row">7</th><td>מכונה II (עובד 3 במכונה)</td><td class="n">5</td><td class="n">57</td></tr></tbody></table></div><p>העובד הרביעי והחמישי מוסיפים אותו דבר (7 יחידות), ולכן לא משנה איזה מהם הולך לאיזו מכונה.</p></div></div>
+  <div class="tstep"><div class="tnum">3</div><div class="tbody"><h3>התוצאה</h3><p>4 עובדים במכונה I ו־3 במכונה II: <bdi dir="ltr" class="m">TP = 31 + 26 = 57</bdi> יחידות. בדיקה: 5 ו־2 נותנים <bdi dir="ltr" class="m">34 + 21 = 55</bdi>, ו־3 ו־4 נותנים <bdi dir="ltr" class="m">25 + 30 = 55</bdi>.</p></div></div>
+  <div class="lab sim-lab" data-sim="fac" data-n="7" data-t1="10,18,25,31,34" data-t2="14,21,26,30,32" data-unit="יחידות">
+  <div class="lab-title"><span class="tag">נסו בעצמכם</span><h3>חלקו 7 עובדים בין מכונה I למכונה II</h3></div>
+  <div class="sim">
+    <div class="simbox"><b>מכונה I</b><div class="ctl"><button type="button" data-d="-1" data-k="1" aria-label="עובד אחד פחות במכונה I">−</button><output data-o="1" aria-live="polite">0</output><button type="button" data-d="1" data-k="1" aria-label="עובד אחד יותר במכונה I">+</button></div><span data-tp="1"></span></div>
+    <div class="simbox"><b>מכונה II</b><div class="ctl"><button type="button" data-d="-1" data-k="2" aria-label="עובד אחד פחות במכונה II">−</button><output data-o="2" aria-live="polite">0</output><button type="button" data-d="1" data-k="2" aria-label="עובד אחד יותר במכונה II">+</button></div><span data-tp="2"></span></div>
+  </div>
+  <p class="simres" data-res aria-live="polite"></p>
+  <div class="btnrow"><button type="button" class="btn" data-best>הצגת החלוקה הטובה ביותר</button><button type="button" class="btn" data-reset>איפוס</button></div>
+</div>
+  <div class="exam"><div class="who">בַּמבחן כותבים</div><p>מציבים כל עובד במכונה שבה התפוקה השולית שלו גבוהה יותר: 4 עובדים במכונה I ו־3 במכונה II. <bdi dir="ltr" class="m">MAX TP = 31 + 26 = 57</bdi> יחידות.</p></div>
+  </div></details></div>
+
+  <div class="part" id="q2b"><h3 class="parttitle">סעיף ב · התפוקה השולית של העובדים</h3>
+  <div class="hints"><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 1</summary><p>התפוקה השולית של העובדים במפעל היא כמה מוסיף העובד האחרון (השביעי), כשכולם מחולקים בצורה הטובה ביותר.</p></details></div>
+  <details class="sol"><summary>הפתרון המלא</summary><div class="solb">
+  <p>לפי סדר השליחה בסעיף א, התפוקה השולית של העובדים במפעל: <bdi dir="ltr" class="m">14, 10, 8, 7, 7, 6, 5</bdi>. העובד השביעי מוסיף <strong>5 יחידות</strong>: <bdi dir="ltr" class="m">MP = 57 − 52 = 5</bdi>.</p>
+  <p>שימו לב: בחלוקה הטובה ביותר, העובד האחרון בכל מכונה מוסיף כמעט אותו דבר (6 במכונה I ו־5 במכונה II). אם היה הבדל גדול, היה כדאי להעביר עובד.</p>
+  <div class="exam"><div class="who">בַּמבחן כותבים</div><p>התפוקה השולית של העובד השביעי (האחרון) היא <bdi dir="ltr" class="m">MP = TP(7) − TP(6) = 57 − 52 = 5</bdi> יחידות.</p></div>
+  </div></details></div>
+
+  <div class="part" id="q2c"><h3 class="parttitle">סעיף ג · התפוקה השולית של מכונה II</h3>
+  <div class="hints"><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 1</summary><p>התפוקה השולית של מכונה היא כמה התפוקה יורדת אם מוציאים את המכונה, ועושים את הכי טוב עם מה שנשאר.</p></details><details class="hint"><summary><span aria-hidden="true">💡</span> רמז 2</summary><p>בלי מכונה II כל 7 העובדים עובדים על מכונה I. הטבלה של מכונה I נגמרת ב־5 עובדים.</p></details></div>
+  <details class="sol"><summary>הפתרון המלא</summary><div class="solb">
+  <div class="tstep"><div class="tnum">1</div><div class="tbody"><h3>עם שתי המכונות</h3><p><bdi dir="ltr" class="m">TP = 57</bdi> יחידות (סעיף א).</p></div></div>
+  <div class="tstep"><div class="tnum">2</div><div class="tbody"><h3>בלי מכונה II</h3><p>כל העובדים על מכונה I. עם 5 עובדים היא מייצרת 34 יחידות, ולעובד השישי והשביעי אין נתון: הם לא מוסיפים תפוקה. לכן <bdi dir="ltr" class="m">TP = 34</bdi>.</p></div></div>
+  <div class="tstep"><div class="tnum">3</div><div class="tbody"><h3>ההפרש</h3><p><bdi dir="ltr" class="m">MP(מכונה II) = 57 − 34 = 23</bdi> יחידות.</p></div></div>
+  <div class="exam"><div class="who">בַּמבחן כותבים</div><p>התפוקה השולית של מכונה II היא התפוקה שהמפעל מפסיד בלעדיה: עם שתי המכונות 57 יחידות, ועם מכונה I בלבד 34 יחידות. <bdi dir="ltr" class="m">MP = 57 − 34 = 23</bdi> יחידות.</p></div>
+  <p class="trap"><b>מלכודת:</b> לענות 32 (התפוקה של מכונה II עם 5 עובדים). כשמוציאים את המכונה, העובדים שלה עוברים למכונה I ומוסיפים שם קצת, ולכן ההפסד הוא רק 23.</p>
+  </div></details></div>
+</section>
+
+<section id="sum" class="stack" aria-labelledby="h-sum">
+  <div class="sec-head"><div class="eyebrow">סיכום</div><h2 id="h-sum">כל התשובות במבט אחד</h2></div>
+  <div class="tscroll"><table class="t"><thead><tr><th scope="col">סעיף</th><th scope="col">התשובה</th></tr></thead><tbody><tr><th scope="row">1א</th><td>שדה א׳: MP = 110, 65, 35, 20, 10, 5, 0 · שדה ב׳: MP = 80, 70, 60, 50, 40, 0, −10 (וה־AP בטבלאות)</td></tr><tr><th scope="row">1ב</th><td>6 חברים: 435 · 9 חברים: 530 · 13 חברים: 545 טונות</td></tr><tr><th scope="row">1ג</th><td>MP(6) = 50 · MP(9) = 20 · MP(13) = 0</td></tr><tr><th scope="row">1ד</th><td>עקומה יורדת: 110, 80, 70, 65, 60, 50, 40, 35, 20, 10, 5, 0, 0</td></tr><tr><th scope="row">1ה</th><td>בונים על שדה א׳ (בלעדיו 300 טונות, בלי שדה ב׳ רק 245)</td></tr><tr><th scope="row">2א</th><td>4 עובדים במכונה I ו־3 במכונה II: 57 יחידות</td></tr><tr><th scope="row">2ב</th><td>העובד השביעי מוסיף 5 יחידות</td></tr><tr><th scope="row">2ג</th><td>MP של מכונה II = 57 − 34 = 23 יחידות</td></tr></tbody></table></div>
+  <div class="nbcta"><span>רוצים להעתיק למחברת? יש גרסה שכתובה כמו שעונים במחברת, עם הטבלאות והגרף.</span><a href="ex4-notebook.html">לגרסת המחברת ←</a></div>
+</section>
+</main>
+<footer class="note" style="padding-top:20px">כל המספרים בעמוד חושבו ונבדקו בקוד. <a href="./">לשיעור פונקציית הייצור</a> · <a href="../prep/">להכנה למבחן</a> · <a href="../">לכל החומרים</a></footer>
+</div>
+<script>
+(function(){
+document.querySelectorAll('[data-sim]').forEach(function(box){
+  var N=+box.dataset.n,t1=[0].concat(box.dataset.t1.split(',').map(Number)),t2=[0].concat(box.dataset.t2.split(',').map(Number)),u=box.dataset.unit;
+  var k={1:0,2:0},best=0,ba=0,bb=0;
+  for(var a=0;a<t1.length;a++)for(var b=0;b<t2.length;b++)if(a+b<=N&&(t1[a]+t2[b]>best||(t1[a]+t2[b]===best&&a+b<ba+bb))){best=t1[a]+t2[b];ba=a;bb=b;}
+  function tp(i,n){var t=i===1?t1:t2;return n<t.length?t[n]:null;}
+  function paint(){
+    [1,2].forEach(function(i){box.querySelector('[data-o="'+i+'"]').textContent=k[i];var v=tp(i,k[i]);
+      box.querySelector('[data-tp="'+i+'"]').textContent=v===null?'אין נתון בטבלה':'תפוקה: '+v+' '+u;});
+    var tot=tp(1,k[1])+tp(2,k[2]),used=k[1]+k[2],r=box.querySelector('[data-res]');
+    r.textContent='סך הכול: '+tot+' '+u+' · עובדים בשימוש: '+used+' מתוך '+N+(tot===best?' · זה המקסימום!':'');
+    r.classList.toggle('best',tot===best);
+    box.querySelectorAll('button[data-d]').forEach(function(b){var i=+b.dataset.k,d=+b.dataset.d,n=k[i]+d;
+      b.disabled=n<0||tp(i,n)===null||(d>0&&used>=N);});}
+  box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.d){k[b.dataset.k]+= +b.dataset.d;}else if(b.hasAttribute('data-best')){k[1]=ba;k[2]=bb;}else if(b.hasAttribute('data-reset')){k[1]=0;k[2]=0;}
+    paint();});
+  paint();});
+})();
+</script>
+</body>
+</html>

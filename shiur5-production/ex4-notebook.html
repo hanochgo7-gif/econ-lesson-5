@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>תרגיל 4 · תשובה למחברת</title>
+<meta name="description" content="תרגיל 4, פונקציית ייצור: תשובה מלאה לשתי השאלות כמו שכותבים במחברת, עם טבלאות וגרף להעתקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;600;700&family=Playpen+Sans+Hebrew:wght@400;600;700&display=swap">
+<style>
+:root{--page:#eef1f6;--paper:#fffdf6;--rule:#d5e1f2;--margin:#f0a8a8;--ink:#1b3a8a;--ink2:#14213d;--red:#c62828;--muted:#5b6475;--grid:#e3e9f3;--hl:#fff1a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0f131b;--paper:#1a2030;--rule:#2a3448;--margin:#6b3a42;--ink:#9cc1ff;--ink2:#e6ecf8;--red:#ff8a80;--muted:#a3adc2;--grid:#252e40;--hl:#4a4320}}
+:root[data-theme="dark"]{--page:#0f131b;--paper:#1a2030;--rule:#2a3448;--margin:#6b3a42;--ink:#9cc1ff;--ink2:#e6ecf8;--red:#ff8a80;--muted:#a3adc2;--grid:#252e40;--hl:#4a4320}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Playpen Sans Hebrew","IBM Plex Sans Hebrew",system-ui,sans-serif;font-size:17px;line-height:1.85}
+.top{max-width:760px;margin:0 auto;padding:14px 16px 4px;font-family:"IBM Plex Sans Hebrew",system-ui,sans-serif;color:var(--muted);font-size:.95rem;line-height:1.5}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+.how{margin:2px 0 0}
+.paper{max-width:760px;margin:8px auto 40px;background-color:var(--paper);
+  background-image:linear-gradient(to left,transparent 30px,var(--margin) 30px,var(--margin) 32px,transparent 32px),repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);
+  padding:24px 46px 32px 18px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.5rem;line-height:1.4;margin:0 0 2px;color:var(--ink2);text-decoration:underline;text-underline-offset:6px}
+.sub{margin:0 0 14px;color:var(--ink)}
+h2{display:inline-block;font-size:1.25rem;margin:22px 0 4px;padding:0 6px;background:var(--hl);color:var(--ink2);border-radius:3px}
+p{margin:4px 0}
+.ind{padding-inline-start:18px}
+.f{white-space:nowrap}
+@media (max-width:420px){.f{white-space:normal}}
+.red{color:var(--red);font-weight:700}
+.ans{border:2px solid var(--ink);border-radius:8px;padding:4px 10px;margin:10px 0}
+.note{color:var(--red);font-size:.95rem}
+u{text-underline-offset:4px}
+table{border-collapse:collapse;margin:8px 0 10px;font-variant-numeric:tabular-nums;background:var(--paper);max-width:100%}
+th,td{border:1.5px solid var(--ink);padding:2px 8px;text-align:center;line-height:1.6}
+thead th{font-weight:700;color:var(--ink2);font-size:.95rem;line-height:1.35;padding:4px 6px}
+tbody th{font-weight:700}
+td b{color:var(--red)}
+td,th{direction:ltr;unicode-bidi:isolate}
+thead th{direction:rtl}
+bdi.m{font-family:inherit}
+.gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+.gs.one{grid-template-columns:minmax(0,420px)}
+figure{margin:0;background:var(--paper);border:1.5px dashed var(--rule);border-radius:8px;padding:6px 6px 2px;min-width:0}
+figcaption{font-weight:700;color:var(--ink2);text-align:center;font-size:.95rem}
+svg.g{direction:ltr;display:block;width:100%;height:auto;font-family:"Playpen Sans Hebrew","IBM Plex Sans Hebrew",sans-serif}
+.ax{fill:none;stroke:var(--ink2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tk{stroke:var(--ink2);stroke-width:1.2}
+.tl{fill:var(--ink2);font-size:12px}
+.al{fill:var(--ink2);font-size:13px;font-weight:700}
+.d0{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+.d0-dot{fill:var(--ink)}
+.d0-lab{fill:var(--ink);font-size:15px;font-weight:700}
+.d1{fill:none;stroke:var(--red);stroke-width:2.6;stroke-dasharray:7 5;stroke-linejoin:round}
+.d1-dot{fill:var(--red)}
+.d1-lab{fill:var(--red);font-size:15px;font-weight:700}
+.arr{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:.85rem;margin:0;line-height:1.6}
+.leg span{display:inline-flex;align-items:center;gap:4px}.leg svg line{stroke-width:2.6}.k0{color:var(--ink)}.k1{color:var(--red)}
+@media (max-width:420px){body{font-size:16px}.paper{padding:18px 40px 24px 10px;border-radius:0}th,td{padding:2px 5px}}
+@media print{body{background:#fff}.top{display:none}.paper{box-shadow:none;margin:0;max-width:none}figure,table{break-inside:avoid}}
+
+bdi.f{white-space:nowrap!important;display:inline-block}
+.d2{fill:none;stroke:#2e7d32;stroke-width:2.6;stroke-linejoin:round}.d2-dot{fill:#2e7d32}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="ex4.html">→ חזרה לתרגיל 4</a>
+  <p class="how">להעתקה למחברת: כל מה שכתוב על דף השורות. הכחול הוא העט הרגיל, והאדום מסמן את התשובות.</p>
+</header>
+<main class="paper">
+<h1>תרגיל 4 · פונקציית ייצור</h1>
+<p class="sub">שאלה 1: הקיבוץ ושני השדות · שאלה 2: המפעל ושתי המכונות</p>
+
+<section aria-labelledby="n1a">
+<h2 id="n1a">שאלה 1 · סעיף א</h2>
+<p><bdi dir="ltr" class="f">MP = ΔTP : ΔL</bdi> (כמה העובד החדש מוסיף) · <bdi dir="ltr" class="f">AP = TP : L</bdi> (ממוצע לעובד)</p>
+<p><u>שדה א׳</u></p>
+<table><thead><tr><th scope="col">L</th><th scope="col">TP</th><th scope="col">MP</th><th scope="col">AP</th></tr></thead><tbody><tr><th scope="row">1</th><td>110</td><td><b>110</b></td><td>110 : 1 = <b>110</b></td></tr><tr><th scope="row">2</th><td>175</td><td>175 − 110 = <b>65</b></td><td>175 : 2 = <b>87.5</b></td></tr><tr><th scope="row">3</th><td>210</td><td>210 − 175 = <b>35</b></td><td>210 : 3 = <b>70</b></td></tr><tr><th scope="row">4</th><td>230</td><td>230 − 210 = <b>20</b></td><td>230 : 4 = <b>57.5</b></td></tr><tr><th scope="row">5</th><td>240</td><td>240 − 230 = <b>10</b></td><td>240 : 5 = <b>48</b></td></tr><tr><th scope="row">6</th><td>245</td><td>245 − 240 = <b>5</b></td><td>245 : 6 = <b>40.83</b></td></tr><tr><th scope="row">7</th><td>245</td><td>245 − 245 = <b>0</b></td><td>245 : 7 = <b>35</b></td></tr></tbody></table>
+<p><u>שדה ב׳</u></p>
+<table><thead><tr><th scope="col">L</th><th scope="col">TP</th><th scope="col">MP</th><th scope="col">AP</th></tr></thead><tbody><tr><th scope="row">1</th><td>80</td><td><b>80</b></td><td>80 : 1 = <b>80</b></td></tr><tr><th scope="row">2</th><td>150</td><td>150 − 80 = <b>70</b></td><td>150 : 2 = <b>75</b></td></tr><tr><th scope="row">3</th><td>210</td><td>210 − 150 = <b>60</b></td><td>210 : 3 = <b>70</b></td></tr><tr><th scope="row">4</th><td>260</td><td>260 − 210 = <b>50</b></td><td>260 : 4 = <b>65</b></td></tr><tr><th scope="row">5</th><td>300</td><td>300 − 260 = <b>40</b></td><td>300 : 5 = <b>60</b></td></tr><tr><th scope="row">6</th><td>300</td><td>300 − 300 = <b>0</b></td><td>300 : 6 = <b>50</b></td></tr><tr><th scope="row">7</th><td>290</td><td>290 − 300 = <b>−10</b></td><td>290 : 7 = <b>41.43</b></td></tr></tbody></table>
+<p class="ans"><b>מסקנה:</b> בשני השדות ה־MP יורדת ← <b>תפוקה שולית פוחתת</b>. בשדה ב׳ העובד השביעי מוריד את התפוקה (<bdi dir="ltr">MP = −10</bdi>).</p>
+</section>
+
+<section aria-labelledby="n1b">
+<h2 id="n1b">שאלה 1 · סעיף ב</h2>
+<p>כל חבר הולך לשדה שבו ה־MP של העובד הבא <u>גבוהה יותר</u>:</p>
+<table><thead><tr><th scope="col">חבר</th><th scope="col">שדה</th><th scope="col">MP</th><th scope="col">סך הכול</th></tr></thead><tbody><tr><th scope="row">1</th><td>א׳</td><td>110</td><td>110</td></tr><tr><th scope="row">2</th><td>ב׳</td><td>80</td><td>190</td></tr><tr><th scope="row">3</th><td>ב׳</td><td>70</td><td>260</td></tr><tr><th scope="row">4</th><td>א׳</td><td>65</td><td>325</td></tr><tr><th scope="row">5</th><td>ב׳</td><td>60</td><td>385</td></tr><tr><th scope="row">6</th><td>ב׳</td><td>50</td><td><b>435</b></td></tr><tr><th scope="row">7</th><td>ב׳</td><td>40</td><td>475</td></tr><tr><th scope="row">8</th><td>א׳</td><td>35</td><td>510</td></tr><tr><th scope="row">9</th><td>א׳</td><td>20</td><td><b>530</b></td></tr><tr><th scope="row">10</th><td>א׳</td><td>10</td><td>540</td></tr><tr><th scope="row">11</th><td>א׳</td><td>5</td><td>545</td></tr><tr><th scope="row">12</th><td>א׳</td><td>0</td><td>545</td></tr><tr><th scope="row">13</th><td>ב׳</td><td>0</td><td><b>545</b></td></tr></tbody></table>
+<p>6 חברים: 2 בשדה א׳ + 4 בשדה ב׳ ← <bdi dir="ltr" class="f">175 + 260 = <span class="red">435</span></bdi> טונות</p>
+<p>9 חברים: 4 בשדה א׳ + 5 בשדה ב׳ ← <bdi dir="ltr" class="f">230 + 300 = <span class="red">530</span></bdi> טונות</p>
+<p>13 חברים: 7 בשדה א׳ + 6 בשדה ב׳ ← <bdi dir="ltr" class="f">245 + 300 = <span class="red">545</span></bdi> טונות</p>
+<p class="ind">(החבר ה־12 וה־13 מוסיפים 0)</p>
+</section>
+
+<section aria-labelledby="n1c">
+<h2 id="n1c">שאלה 1 · סעיף ג</h2>
+<p><bdi dir="ltr" class="f">MP(6) = TP(6) − TP(5) = 435 − 385 = <span class="red">50</span></bdi></p>
+<p><bdi dir="ltr" class="f">MP(9) = TP(9) − TP(8) = 530 − 510 = <span class="red">20</span></bdi></p>
+<p><bdi dir="ltr" class="f">MP(13) = TP(13) − TP(12) = 545 − 545 = <span class="red">0</span></bdi></p>
+</section>
+
+<section aria-labelledby="n1d">
+<h2 id="n1d">שאלה 1 · סעיף ד</h2>
+<div class="gs one"><figure><figcaption>עקומת התפוקה השולית של החברים</figcaption><svg class="g" viewBox="0 0 360 290" role="img" aria-label="עקומת התפוקה השולית של חברי הקיבוץ, יורדת מ־110 ל־0" dir="ltr"><path class="ax" d="M44 14 L44 254 L354 254"/><line class="tk" x1="40" x2="44" y1="254.0" y2="254.0"/><text class="tl" x="37" y="258.0" text-anchor="end">0</text><line class="tk" x1="40" x2="44" y1="214.0" y2="214.0"/><text class="tl" x="37" y="218.0" text-anchor="end">20</text><line class="tk" x1="40" x2="44" y1="174.0" y2="174.0"/><text class="tl" x="37" y="178.0" text-anchor="end">40</text><line class="tk" x1="40" x2="44" y1="134.0" y2="134.0"/><text class="tl" x="37" y="138.0" text-anchor="end">60</text><line class="tk" x1="40" x2="44" y1="94.0" y2="94.0"/><text class="tl" x="37" y="98.0" text-anchor="end">80</text><line class="tk" x1="40" x2="44" y1="54.0" y2="54.0"/><text class="tl" x="37" y="58.0" text-anchor="end">100</text><line class="tk" x1="40" x2="44" y1="14.0" y2="14.0"/><text class="tl" x="37" y="18.0" text-anchor="end">120</text><line class="tk" x1="66.5" x2="66.5" y1="254" y2="258"/><text class="tl" x="66.5" y="270" text-anchor="middle">1</text><line class="tk" x1="89.0" x2="89.0" y1="254" y2="258"/><text class="tl" x="89.0" y="270" text-anchor="middle">2</text><line class="tk" x1="111.6" x2="111.6" y1="254" y2="258"/><text class="tl" x="111.6" y="270" text-anchor="middle">3</text><line class="tk" x1="134.1" x2="134.1" y1="254" y2="258"/><text class="tl" x="134.1" y="270" text-anchor="middle">4</text><line class="tk" x1="156.6" x2="156.6" y1="254" y2="258"/><text class="tl" x="156.6" y="270" text-anchor="middle">5</text><line class="tk" x1="179.1" x2="179.1" y1="254" y2="258"/><text class="tl" x="179.1" y="270" text-anchor="middle">6</text><line class="tk" x1="201.6" x2="201.6" y1="254" y2="258"/><text class="tl" x="201.6" y="270" text-anchor="middle">7</text><line class="tk" x1="224.1" x2="224.1" y1="254" y2="258"/><text class="tl" x="224.1" y="270" text-anchor="middle">8</text><line class="tk" x1="246.7" x2="246.7" y1="254" y2="258"/><text class="tl" x="246.7" y="270" text-anchor="middle">9</text><line class="tk" x1="269.2" x2="269.2" y1="254" y2="258"/><text class="tl" x="269.2" y="270" text-anchor="middle">10</text><line class="tk" x1="291.7" x2="291.7" y1="254" y2="258"/><text class="tl" x="291.7" y="270" text-anchor="middle">11</text><line class="tk" x1="314.2" x2="314.2" y1="254" y2="258"/><text class="tl" x="314.2" y="270" text-anchor="middle">12</text><line class="tk" x1="336.7" x2="336.7" y1="254" y2="258"/><text class="tl" x="336.7" y="270" text-anchor="middle">13</text><polyline class="d0" points="66.5,34.0 89.0,94.0 111.6,114.0 134.1,124.0 156.6,134.0 179.1,154.0 201.6,174.0 224.1,184.0 246.7,214.0 269.2,234.0 291.7,244.0 314.2,254.0 336.7,254.0"/><circle class="d0-dot" cx="66.5" cy="34.0" r="3.2"/><circle class="d0-dot" cx="89.0" cy="94.0" r="3.2"/><circle class="d0-dot" cx="111.6" cy="114.0" r="3.2"/><circle class="d0-dot" cx="134.1" cy="124.0" r="3.2"/><circle class="d0-dot" cx="156.6" cy="134.0" r="3.2"/><circle class="d0-dot" cx="179.1" cy="154.0" r="3.2"/><circle class="d0-dot" cx="201.6" cy="174.0" r="3.2"/><circle class="d0-dot" cx="224.1" cy="184.0" r="3.2"/><circle class="d0-dot" cx="246.7" cy="214.0" r="3.2"/><circle class="d0-dot" cx="269.2" cy="234.0" r="3.2"/><circle class="d0-dot" cx="291.7" cy="244.0" r="3.2"/><circle class="d0-dot" cx="314.2" cy="254.0" r="3.2"/><circle class="d0-dot" cx="336.7" cy="254.0" r="3.2"/><text class="al" x="50" y="22">MP</text><text class="al" x="352" y="286" text-anchor="end">חברים</text></svg></figure></div>
+<p class="ans"><b>מסקנה:</b> העקומה יורדת (תפוקה שולית פוחתת) ומגיעה ל־0 בחבר ה־12.</p>
+</section>
+
+<section aria-labelledby="n1e">
+<h2 id="n1e">שאלה 1 · סעיף ה</h2>
+<p>9 חברים, נשאר שדה אחד:</p>
+<p class="ind">רק שדה א׳ ← <bdi dir="ltr" class="f">MAX TP = 245</bdi> טונות<br>רק שדה ב׳ ← <bdi dir="ltr" class="f">MAX TP = 300</bdi> טונות (5 עובדים; השביעי מוריד)</p>
+<p><bdi dir="ltr" class="f">300 &gt; 245</bdi></p>
+<p class="ans"><b>תשובה:</b> בונים את השכונה על <span class="red">שדה א׳</span>. התפוקה יורדת מ־530 ל־300 טונות (בלי שדה ב׳ היא הייתה יורדת ל־245).</p>
+</section>
+
+<section aria-labelledby="n2a">
+<h2 id="n2a">שאלה 2 · סעיף א</h2>
+<table><thead><tr><th scope="col">עובדים</th><th scope="col">TP I</th><th scope="col">MP I</th><th scope="col">TP II</th><th scope="col">MP II</th></tr></thead><tbody><tr><th scope="row">1</th><td>10</td><td>10</td><td>14</td><td>14</td></tr><tr><th scope="row">2</th><td>18</td><td>8</td><td>21</td><td>7</td></tr><tr><th scope="row">3</th><td>25</td><td>7</td><td>26</td><td>5</td></tr><tr><th scope="row">4</th><td>31</td><td>6</td><td>30</td><td>4</td></tr><tr><th scope="row">5</th><td>34</td><td>3</td><td>32</td><td>2</td></tr></tbody></table>
+<p>כל עובד הולך למכונה שבה הוא מוסיף יותר:</p>
+<table><thead><tr><th scope="col">עובד</th><th scope="col">מכונה</th><th scope="col">MP</th><th scope="col">סך הכול</th></tr></thead><tbody><tr><th scope="row">1</th><td>II</td><td>14</td><td>14</td></tr><tr><th scope="row">2</th><td>I</td><td>10</td><td>24</td></tr><tr><th scope="row">3</th><td>I</td><td>8</td><td>32</td></tr><tr><th scope="row">4</th><td>I</td><td>7</td><td>39</td></tr><tr><th scope="row">5</th><td>II</td><td>7</td><td>46</td></tr><tr><th scope="row">6</th><td>I</td><td>6</td><td>52</td></tr><tr><th scope="row">7</th><td>II</td><td>5</td><td><b>57</b></td></tr></tbody></table>
+<p class="ans"><b>תשובה:</b> 4 עובדים במכונה I + 3 במכונה II ← <bdi dir="ltr" class="f">31 + 26 = <span class="red">57</span></bdi> יחידות</p>
+</section>
+
+<section aria-labelledby="n2b">
+<h2 id="n2b">שאלה 2 · סעיף ב</h2>
+<p>התפוקה השולית של העובדים (לפי הסדר): <bdi dir="ltr">14, 10, 8, 7, 7, 6, 5</bdi></p>
+<p class="ans"><b>תשובה:</b> העובד השביעי ← <bdi dir="ltr" class="f">MP = 57 − 52 = <span class="red">5</span></bdi> יחידות</p>
+</section>
+
+<section aria-labelledby="n2c">
+<h2 id="n2c">שאלה 2 · סעיף ג</h2>
+<p>עם שתי המכונות: 57 · בלי מכונה II (כל העובדים על מכונה I): 34</p>
+<p class="ans"><b>תשובה:</b> <bdi dir="ltr" class="f">MP(מכונה II) = 57 − 34 = <span class="red">23</span></bdi> יחידות</p>
+<p class="note">* הטבלה של מכונה I נגמרת ב־5 עובדים, ולכן העובד השישי והשביעי לא מוסיפים.</p>
+</section>
+</main>
+</body>
+</html>

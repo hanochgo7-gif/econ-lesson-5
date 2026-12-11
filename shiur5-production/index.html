@@ -2546,7 +2546,7 @@ if(tb){Object.keys(CH).forEach(c=>{const cv=byId('ch'+c);const h=document.create
     secs.filter(s=>s.dataset.ch===c).forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.dataset.id=s.id;a.dataset.ch=c;
       a.innerHTML=`<span class="pn">${num(s)}</span><span class="tt">${s.querySelector('h2').innerHTML}</span>`+(CORE.has(s.id)?'<span class="core">חובה</span>':'');
       if(seen.has(s.id))a.classList.add('seen');tb.append(a);});});
-  tb.insertAdjacentHTML('afterend','<div class="toc-out"><a href="summary.pdf">הסיכום בכתב יד (PDF)</a><a href="../shiur8-costs/">לשיעור 8: עלויות</a></div>');}
+  tb.insertAdjacentHTML('afterend','<div class="toc-out"><a href="ex4.html">תרגיל 4: פתרון מלא</a><a href="summary.pdf">הסיכום בכתב יד (PDF)</a><a href="../shiur8-costs/">לשיעור 8: עלויות</a></div>');}
 function goTo(id){const t=reveal(id);if(!t)return;if(location.hash==='#'+id)t.scrollIntoView();else location.hash='#'+id;
   const h=t.querySelector('h2')||t;if(!h.hasAttribute('tabindex'))h.tabIndex=-1;h.focus({preventScroll:true});}
 if(dlg&&dlg.showModal){
