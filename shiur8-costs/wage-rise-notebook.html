@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>השכר עולה · דף מחברת</title>
+<meta name="description" content="שכר העובדים עלה והמחיר לא השתנה: מה קורה להיצע של הפירמה, לכמות המוצעת ולפדיון. גרף, הסבר ודוגמה במספרים של המסעדה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;600;700&family=Playpen+Sans+Hebrew:wght@400;600;700&display=swap">
+<style>
+:root{--page:#eef1f6;--paper:#fffdf6;--rule:#d5e1f2;--margin:#f0a8a8;--ink:#1b3a8a;--ink2:#14213d;--red:#c62828;--muted:#5b6475;--grid:#e3e9f3;--hl:#fff1a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0f131b;--paper:#1a2030;--rule:#2a3448;--margin:#6b3a42;--ink:#9cc1ff;--ink2:#e6ecf8;--red:#ff8a80;--muted:#a3adc2;--grid:#252e40;--hl:#4a4320}}
+:root[data-theme="dark"]{--page:#0f131b;--paper:#1a2030;--rule:#2a3448;--margin:#6b3a42;--ink:#9cc1ff;--ink2:#e6ecf8;--red:#ff8a80;--muted:#a3adc2;--grid:#252e40;--hl:#4a4320}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Playpen Sans Hebrew","IBM Plex Sans Hebrew",system-ui,sans-serif;font-size:17px;line-height:1.85}
+.top{max-width:760px;margin:0 auto;padding:14px 16px 4px;font-family:"IBM Plex Sans Hebrew",system-ui,sans-serif;color:var(--muted);font-size:.95rem;line-height:1.5}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+.how{margin:2px 0 0}
+.paper{max-width:760px;margin:8px auto 40px;background-color:var(--paper);
+  background-image:linear-gradient(to left,transparent 30px,var(--margin) 30px,var(--margin) 32px,transparent 32px),repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);
+  padding:24px 46px 32px 18px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.5rem;line-height:1.4;margin:0 0 2px;color:var(--ink2);text-decoration:underline;text-underline-offset:6px}
+.sub{margin:0 0 14px;color:var(--ink)}
+h2{display:inline-block;font-size:1.25rem;margin:22px 0 4px;padding:0 6px;background:var(--hl);color:var(--ink2);border-radius:3px}
+p{margin:4px 0}
+.ind{padding-inline-start:18px}
+.f{white-space:nowrap}
+@media (max-width:420px){.f{white-space:normal}}
+.red{color:var(--red);font-weight:700}
+.ans{border:2px solid var(--ink);border-radius:8px;padding:4px 10px;margin:10px 0}
+.note{color:var(--red);font-size:.95rem}
+u{text-underline-offset:4px}
+table{border-collapse:collapse;margin:8px 0 10px;font-variant-numeric:tabular-nums;background:var(--paper);max-width:100%}
+th,td{border:1.5px solid var(--ink);padding:2px 8px;text-align:center;line-height:1.6}
+thead th{font-weight:700;color:var(--ink2);font-size:.95rem;line-height:1.35;padding:4px 6px}
+tbody th{font-weight:700}
+td b{color:var(--red)}
+td,th{direction:ltr;unicode-bidi:isolate}
+thead th{direction:rtl}
+bdi.m{font-family:inherit}
+.gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+.gs.one{grid-template-columns:minmax(0,420px)}
+figure{margin:0;background:var(--paper);border:1.5px dashed var(--rule);border-radius:8px;padding:6px 6px 2px;min-width:0}
+figcaption{font-weight:700;color:var(--ink2);text-align:center;font-size:.95rem}
+svg.g{direction:ltr;display:block;width:100%;height:auto;font-family:"Playpen Sans Hebrew","IBM Plex Sans Hebrew",sans-serif}
+.ax{fill:none;stroke:var(--ink2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tk{stroke:var(--ink2);stroke-width:1.2}
+.tl{fill:var(--ink2);font-size:12px}
+.al{fill:var(--ink2);font-size:13px;font-weight:700}
+.d0{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+.d0-dot{fill:var(--ink)}
+.d0-lab{fill:var(--ink);font-size:15px;font-weight:700}
+.d1{fill:none;stroke:var(--red);stroke-width:2.6;stroke-dasharray:7 5;stroke-linejoin:round}
+.d1-dot{fill:var(--red)}
+.d1-lab{fill:var(--red);font-size:15px;font-weight:700}
+.arr{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:.85rem;margin:0;line-height:1.6}
+.leg span{display:inline-flex;align-items:center;gap:4px}.leg svg line{stroke-width:2.6}.k0{color:var(--ink)}.k1{color:var(--red)}
+@media (max-width:420px){body{font-size:16px}.paper{padding:18px 40px 24px 10px;border-radius:0}th,td{padding:2px 5px}}
+@media print{body{background:#fff}.top{display:none}.paper{box-shadow:none;margin:0;max-width:none}figure,table{break-inside:avoid}}
+
+bdi.f{white-space:nowrap!important;display:inline-block}
+.d2{fill:none;stroke:#2e7d32;stroke-width:2.6;stroke-linejoin:round}.d2-dot{fill:#2e7d32}
+
+.why{border-inline-start:3px solid var(--red);padding-inline-start:10px;margin:8px 0;color:var(--ink2)}
+.why b{color:var(--red)}
+.step{display:inline-block;font-weight:700;color:var(--red);margin-inline-end:6px}
+.wide{overflow-x:auto;max-width:100%}
+td[dir="rtl"],th[dir="rtl"]{direction:rtl}
+thead small{display:block;font-weight:400;font-size:.72rem;line-height:1.25;color:var(--ink)}
+td .f{white-space:normal!important;display:inline}
+b.r{color:var(--red)}
+.gl{font-size:14px;font-weight:700;fill:var(--ink2)}
+.gs2{font-size:12.5px;font-weight:600}
+.qbox{border:2px solid var(--red);border-radius:10px;padding:10px 14px;margin:10px 0}
+.big{font-size:1.15em}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">→ לשיעור העלויות</a>
+  <p class="how">דף מחברת מוכן. הכחול הוא ״לפני״, והאדום הוא ״אחרי״ ומה שחשוב. <a href="wage-rise-notebook.pdf" download>הורדה כ־PDF</a></p>
+</header>
+<main class="paper">
+<h1>השכר עולה, המחיר לא משתנה</h1>
+<p class="sub">מה קורה להיצע, לכמות המוצעת ולפדיון</p>
+
+<section aria-labelledby="h-q">
+<h2 id="h-q">השאלה</h2>
+<div class="qbox"><p>נתון כי שכר העובדים עלה.</p>
+<p>א. תארו גרפית מה יקרה להיצע הפירמה, בהינתן שמחיר המוצר לא השתנה.</p>
+<p>ב. כתבו מה יקרה לכמות המוצעת.</p>
+<p>ג. מה יקרה לפדיון?</p></div>
+</section>
+
+<section aria-labelledby="h-gl">
+<h2 id="h-gl">מה כל אות אומרת</h2>
+<table><thead><tr><th scope="col">האות</th><th scope="col">באנגלית</th><th scope="col">מה זה</th></tr></thead><tbody><tr><th scope="row"><bdi dir="ltr" class="f">w</bdi></th><td>wage</td><td dir="rtl">השכר של עובד אחד. הוא זה שעולה</td></tr><tr><th scope="row"><bdi dir="ltr" class="f">MP</bdi></th><td>Marginal Product</td><td dir="rtl">תפוקה שולית: כמה יחידות מוסיף עוד עובד</td></tr><tr><th scope="row"><bdi dir="ltr" class="f">c</bdi></th><td>cost</td><td dir="rtl">הוצאה משתנה לכל יחידה (חומרי גלם). לא משתנה כאן</td></tr><tr><th scope="row"><bdi dir="ltr" class="f">VC</bdi></th><td>Variable Cost</td><td dir="rtl">הוצאה משתנה: <bdi dir="ltr" class="f">w·L + c·Q</bdi></td></tr><tr><th scope="row"><bdi dir="ltr" class="f">AVC</bdi></th><td>Average Variable Cost</td><td dir="rtl">הוצאה משתנה ממוצעת: <bdi dir="ltr" class="f">VC : Q</bdi></td></tr><tr><th scope="row"><bdi dir="ltr" class="f">MC</bdi></th><td>Marginal Cost</td><td dir="rtl">הוצאה שולית: כמה עולה עוד יחידה אחת</td></tr><tr><th scope="row"><bdi dir="ltr" class="f">S</bdi></th><td>Supply</td><td dir="rtl">עקומת ההיצע של הפירמה</td></tr><tr><th scope="row"><bdi dir="ltr" class="f">P₀</bdi></th><td>Price</td><td dir="rtl">המחיר, שלא משתנה</td></tr><tr><th scope="row"><bdi dir="ltr" class="f">Q₀ , Q₁</bdi></th><td>Quantity</td><td dir="rtl">הכמות לפני (0) ואחרי (1) עליית השכר</td></tr><tr><th scope="row"><bdi dir="ltr" class="f">TR</bdi></th><td>Total Revenue</td><td dir="rtl">פדיון: כל הכסף שנכנס. <bdi dir="ltr" class="f">TR = P·Q</bdi></td></tr><tr><th scope="row"><bdi dir="ltr" class="f">π</bdi></th><td>profit</td><td dir="rtl">רווח: <bdi dir="ltr" class="f">TR − TC</bdi></td></tr></tbody></table>
+</section>
+
+<section aria-labelledby="h-a">
+<h2 id="h-a">סעיף א · מה קורה להיצע</h2>
+<p><span class="step">שלב 1:</span> השכר הוא חלק מההוצאה המשתנה: <bdi dir="ltr" class="f">VC = w·L + c·Q</bdi>. לכן <b class="r">VC עולה</b> בכל כמות, וגם <bdi dir="ltr" class="f">AVC = VC : Q</bdi> עולה.</p>
+<p><span class="step">שלב 2:</span> השכר נכנס גם להוצאה השולית: <bdi dir="ltr" class="f">MC = (w : MP) + c</bdi>. <bdi dir="ltr" class="f">w</bdi> גדל, <bdi dir="ltr" class="f">MP</bdi> לא השתנה (אותם עובדים, אותה טכנולוגיה), ולכן <b class="r">MC עולה</b> בכל כמות.</p>
+<p><span class="step">שלב 3:</span> עקומת ההיצע של הפירמה בטווח הקצר היא החלק העולה של <bdi dir="ltr" class="f">MC</bdi>, מעל <bdi dir="ltr" class="f">min AVC</bdi>. שתיהן עלו, ולכן <b class="r">עקומת ההיצע זזה למעלה ושמאלה</b>: מ־<bdi dir="ltr" class="f">S₀</bdi> ל־<bdi dir="ltr" class="f">S₁</bdi>.</p>
+<p><span class="step">שלב 4:</span> גם <b class="r">נקודת הסגירה עולה</b> (<bdi dir="ltr" class="f">min AVC</bdi> גבוה יותר). צריך עכשיו מחיר גבוה יותר כדי שבכלל יהיה כדאי לייצר.</p>
+<div class="gs one"><figure><figcaption>השכר עולה, המחיר נשאר <bdi dir="ltr" class="f">P₀</bdi></figcaption><svg class="g" viewBox="0 0 420 320" role="img" dir="ltr" aria-label="השכר עולה: MC ו־AVC עולות. עקומת ההיצע זזה מ־S0 ל־S1, למעלה ושמאלה. במחיר P0 הכמות יורדת מ־Q0 ל־Q1. הפדיון הוא המלבן P0 כפול Q, והוא קטן: הרצועה בין Q1 ל־Q0 היא הפדיון שהלך."><defs><pattern id="hz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--red);stroke-width:2"/></pattern><marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker></defs><rect x="40.0" y="162.1" width="231.4" height="117.9" style="fill:var(--ink);opacity:.13"/><rect x="271.4" y="162.1" width="35.2" height="117.9" fill="url(#hz)" opacity=".55"/><text x="155.7" y="259.1" text-anchor="middle" class="gl" style="fill:var(--ink)">TR₁ = P₀·Q₁</text><path class="ax" d="M40 18 L40 280 L416 280"/><text class="gl" x="32" y="24" text-anchor="end">P</text><text class="gl" x="412" y="302">Q</text><path d="M71.0 223.9 L72.5 224.3 L74.1 224.8 L75.7 225.2 L77.2 225.6 L78.8 226.0 L80.3 226.4 L81.9 226.7 L83.4 227.1 L85.0 227.5 L86.5 227.9 L88.1 228.2 L89.6 228.6 L91.2 228.9 L92.7 229.3 L94.3 229.6 L95.8 230.0 L97.4 230.3 L98.9 230.6 L100.5 231.0 L102.0 231.3 L103.6 231.6 L105.1 231.9 L106.7 232.2 L108.2 232.5 L109.8 232.8 L111.3 233.1 L112.8 233.3 L114.4 233.6 L115.9 233.9 L117.5 234.1 L119.0 234.4 L120.6 234.7 L122.1 234.9 L123.7 235.2 L125.2 235.4 L126.8 235.6 L128.3 235.9 L129.9 236.1 L131.4 236.3 L133.0 236.5 L134.5 236.7 L136.1 236.9 L137.6 237.1 L139.2 237.3 L140.7 237.5 L142.3 237.7 L143.8 237.8 L145.4 238.0 L146.9 238.2 L148.5 238.3 L150.0 238.5 L151.6 238.6 L153.1 238.8 L154.7 238.9 L156.2 239.1 L157.8 239.2 L159.3 239.3 L160.9 239.4 L162.4 239.5 L164.0 239.7 L165.5 239.8 L167.1 239.9 L168.6 239.9 L170.2 240.0 L171.7 240.1 L173.3 240.2 L174.8 240.3 L176.4 240.3 L177.9 240.4 L179.5 240.4 L181.0 240.5 L182.6 240.5 L184.1 240.6 L185.7 240.6 L187.2 240.6 L188.8 240.7 L190.3 240.7 L191.9 240.7 L193.4 240.7 L195.0 240.7 L196.5 240.7 L198.1 240.7 L199.6 240.7 L201.2 240.7 L202.7 240.6 L204.3 240.6 L205.8 240.6 L207.4 240.5 L208.9 240.5 L210.5 240.4 L212.0 240.4 L213.6 240.3 L215.1 240.3 L216.7 240.2 L218.2 240.1 L219.8 240.0 L221.3 239.9 L222.9 239.9 L224.4 239.8 L226.0 239.7 L227.5 239.5 L229.1 239.4 L230.6 239.3 L232.2 239.2 L233.7 239.1 L235.3 238.9 L236.8 238.8 L238.4 238.6 L239.9 238.5 L241.5 238.3 L243.0 238.2 L244.6 238.0 L246.1 237.8 L247.7 237.7 L249.2 237.5 L250.8 237.3 L252.3 237.1 L253.9 236.9 L255.4 236.7 L257.0 236.5 L258.5 236.3 L260.1 236.1 L261.6 235.9 L263.2 235.6 L264.7 235.4 L266.3 235.2 L267.8 234.9 L269.4 234.7 L270.9 234.4 L272.5 234.2 L274.0 233.9 L275.6 233.6 L277.1 233.3 L278.7 233.1 L280.2 232.8 L281.8 232.5 L283.3 232.2 L284.9 231.9 L286.4 231.6 L288.0 231.3 L289.5 231.0 L291.1 230.6 L292.6 230.3 L294.2 230.0 L295.7 229.6 L297.3 229.3 L298.8 228.9 L300.4 228.6 L301.9 228.2 L303.5 227.9 L305.0 227.5 L306.6 227.1 L308.1 226.7 L309.7 226.4 L311.2 226.0 L312.8 225.6 L314.3 225.2 L315.9 224.8 L317.4 224.3 L319.0 223.9 L320.5 223.5 L322.1 223.1 L323.6 222.7 L325.2 222.2 L326.7 221.8 L328.3 221.3 L329.8 220.9 L331.4 220.4 L332.9 219.9 L334.5 219.5 L336.1 219.0 L337.6 218.5 L339.2 218.0 L340.7 217.5 L342.3 217.1 L343.8 216.6 L345.4 216.0 L346.9 215.5 L348.5 215.0 L350.0 214.5" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 5"/><path d="M63.2 228.5 L64.8 229.3 L66.3 230.0 L67.9 230.8 L69.5 231.6 L71.0 232.3 L72.6 233.0 L74.1 233.8 L75.7 234.4 L77.2 235.1 L78.8 235.8 L80.3 236.4 L81.9 237.1 L83.4 237.7 L85.0 238.3 L86.5 238.9 L88.1 239.4 L89.6 240.0 L91.2 240.5 L92.7 241.0 L94.3 241.6 L95.8 242.0 L97.4 242.5 L98.9 243.0 L100.5 243.4 L102.0 243.8 L103.6 244.3 L105.1 244.7 L106.7 245.0 L108.2 245.4 L109.8 245.7 L111.3 246.1 L112.8 246.4 L114.4 246.7 L115.9 247.0 L117.5 247.2 L119.0 247.5 L120.6 247.7 L122.1 248.0 L123.7 248.2 L125.2 248.4 L126.8 248.5 L128.3 248.7 L129.9 248.8 L131.4 249.0 L133.0 249.1 L134.5 249.2 L136.1 249.3 L137.6 249.3 L139.2 249.4 L140.7 249.4 L142.3 249.4 L143.8 249.4 L145.4 249.4 L146.9 249.4 L148.5 249.3 L150.0 249.3 L151.6 249.2 L153.1 249.1 L154.7 249.0 L156.2 248.9 L157.8 248.7 L159.3 248.6 L160.9 248.4 L162.4 248.2 L164.0 248.0 L165.5 247.8 L167.1 247.6 L168.6 247.3 L170.2 247.1 L171.7 246.8 L173.3 246.5 L174.8 246.2 L176.4 245.9 L177.9 245.5 L179.5 245.2 L181.0 244.8 L182.6 244.4 L184.1 244.0 L185.7 243.6 L187.2 243.1 L188.8 242.7 L190.3 242.2 L191.9 241.7 L193.4 241.2 L195.0 240.7" style="fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.45"/><path d="M195.0 240.7 L196.6 240.2 L198.1 239.6 L199.6 239.1 L201.2 238.5 L202.7 237.9 L204.3 237.3 L205.8 236.6 L207.4 236.0 L208.9 235.3 L210.5 234.7 L212.0 234.0 L213.6 233.3 L215.1 232.6 L216.7 231.8 L218.2 231.1 L219.8 230.3 L221.3 229.5 L222.9 228.7 L224.4 227.9 L226.0 227.1 L227.5 226.2 L229.1 225.4 L230.6 224.5 L232.2 223.6 L233.7 222.7 L235.3 221.8 L236.8 220.8 L238.4 219.9 L239.9 218.9 L241.5 217.9 L243.0 216.9 L244.6 215.9 L246.1 214.8 L247.7 213.8 L249.2 212.7 L250.8 211.6 L252.3 210.6 L253.9 209.4 L255.4 208.3 L257.0 207.2 L258.5 206.0 L260.1 204.8 L261.6 203.6 L263.2 202.4 L264.7 201.2 L266.3 200.0 L267.8 198.7 L269.4 197.4 L270.9 196.2 L272.5 194.9 L274.0 193.5 L275.6 192.2 L277.1 190.8 L278.7 189.5 L280.2 188.1 L281.8 186.7 L283.3 185.3 L284.9 183.9 L286.4 182.4 L288.0 181.0 L289.5 179.5 L291.1 178.0 L292.6 176.5 L294.2 175.0 L295.7 173.4 L297.3 171.9 L298.8 170.3 L300.4 168.7 L301.9 167.1 L303.5 165.5 L305.0 163.9 L306.6 162.2 L308.1 160.6 L309.7 158.9 L311.2 157.2 L312.8 155.5 L314.4 153.8 L315.9 152.0 L317.5 150.2 L319.0 148.5 L320.6 146.7 L322.1 144.9 L323.7 143.1 L325.2 141.2 L326.8 139.4 L328.3 137.5 L329.9 135.6 L331.4 133.7 L333.0 131.8 L334.5 129.9 L336.1 127.9 L337.6 126.0 L339.2 124.0 L340.7 122.0 L342.3 120.0 L343.8 118.0 L345.4 115.9 L346.9 113.9 L348.5 111.8 L350.0 109.7" style="fill:none;stroke:var(--ink);stroke-width:3.4"/><line x1="40" y1="280.0" x2="40" y2="240.7" style="stroke:var(--ink);stroke-width:5;opacity:.75"/><circle cx="195.0" cy="240.7" r="4" style="fill:var(--ink)"/><path d="M71.0 201.5 L72.5 202.1 L74.1 202.7 L75.7 203.2 L77.2 203.8 L78.8 204.3 L80.3 204.9 L81.9 205.4 L83.4 206.0 L85.0 206.5 L86.5 207.0 L88.1 207.5 L89.6 208.0 L91.2 208.5 L92.7 209.0 L94.3 209.5 L95.8 210.0 L97.4 210.4 L98.9 210.9 L100.5 211.3 L102.0 211.8 L103.6 212.2 L105.1 212.6 L106.7 213.1 L108.2 213.5 L109.8 213.9 L111.3 214.3 L112.8 214.7 L114.4 215.1 L115.9 215.4 L117.5 215.8 L119.0 216.2 L120.6 216.5 L122.1 216.9 L123.7 217.2 L125.2 217.6 L126.8 217.9 L128.3 218.2 L129.9 218.5 L131.4 218.8 L133.0 219.1 L134.5 219.4 L136.1 219.7 L137.6 220.0 L139.2 220.2 L140.7 220.5 L142.3 220.7 L143.8 221.0 L145.4 221.2 L146.9 221.5 L148.5 221.7 L150.0 221.9 L151.6 222.1 L153.1 222.3 L154.7 222.5 L156.2 222.7 L157.8 222.9 L159.3 223.0 L160.9 223.2 L162.4 223.4 L164.0 223.5 L165.5 223.7 L167.1 223.8 L168.6 223.9 L170.2 224.0 L171.7 224.2 L173.3 224.3 L174.8 224.4 L176.4 224.5 L177.9 224.5 L179.5 224.6 L181.0 224.7 L182.6 224.7 L184.1 224.8 L185.7 224.8 L187.2 224.9 L188.8 224.9 L190.3 224.9 L191.9 225.0 L193.4 225.0 L195.0 225.0 L196.5 225.0 L198.1 225.0 L199.6 224.9 L201.2 224.9 L202.7 224.9 L204.3 224.8 L205.8 224.8 L207.4 224.7 L208.9 224.7 L210.5 224.6 L212.0 224.5 L213.6 224.5 L215.1 224.4 L216.7 224.3 L218.2 224.2 L219.8 224.0 L221.3 223.9 L222.9 223.8 L224.4 223.7 L226.0 223.5 L227.5 223.4 L229.1 223.2 L230.6 223.0 L232.2 222.9 L233.7 222.7 L235.3 222.5 L236.8 222.3 L238.4 222.1 L239.9 221.9 L241.5 221.7 L243.0 221.5 L244.6 221.2 L246.1 221.0 L247.7 220.7 L249.2 220.5 L250.8 220.2 L252.3 220.0 L253.9 219.7 L255.4 219.4 L257.0 219.1 L258.5 218.8 L260.1 218.5 L261.6 218.2 L263.2 217.9 L264.7 217.6 L266.3 217.2 L267.8 216.9 L269.4 216.5 L270.9 216.2 L272.5 215.8 L274.0 215.4 L275.6 215.1 L277.1 214.7 L278.7 214.3 L280.2 213.9 L281.8 213.5 L283.3 213.1 L284.9 212.6 L286.4 212.2 L288.0 211.8 L289.5 211.3 L291.1 210.9 L292.6 210.4 L294.2 210.0 L295.7 209.5 L297.3 209.0 L298.8 208.5 L300.4 208.0 L301.9 207.5 L303.5 207.0 L305.0 206.5 L306.6 206.0 L308.1 205.4 L309.7 204.9 L311.2 204.3 L312.8 203.8 L314.3 203.2 L315.9 202.7 L317.4 202.1 L319.0 201.5 L320.5 200.9 L322.1 200.3 L323.6 199.7 L325.2 199.1 L326.7 198.5 L328.3 197.9 L329.8 197.2 L331.4 196.6 L332.9 195.9 L334.5 195.3 L336.1 194.6 L337.6 193.9 L339.2 193.3 L340.7 192.6 L342.3 191.9 L343.8 191.2 L345.4 190.5 L346.9 189.8 L348.5 189.0 L350.0 188.3" style="fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:6 5"/><path d="M63.2 207.8 L64.8 209.0 L66.3 210.1 L67.9 211.1 L69.5 212.2 L71.0 213.2 L72.6 214.3 L74.1 215.3 L75.7 216.2 L77.2 217.2 L78.8 218.1 L80.3 219.0 L81.9 219.9 L83.4 220.8 L85.0 221.6 L86.5 222.4 L88.1 223.2 L89.6 224.0 L91.2 224.7 L92.7 225.5 L94.3 226.2 L95.8 226.9 L97.4 227.5 L98.9 228.2 L100.5 228.8 L102.0 229.4 L103.6 230.0 L105.1 230.5 L106.7 231.0 L108.2 231.6 L109.8 232.0 L111.3 232.5 L112.8 233.0 L114.4 233.4 L115.9 233.8 L117.5 234.2 L119.0 234.5 L120.6 234.8 L122.1 235.2 L123.7 235.4 L125.2 235.7 L126.8 236.0 L128.3 236.2 L129.9 236.4 L131.4 236.6 L133.0 236.7 L134.5 236.9 L136.1 237.0 L137.6 237.1 L139.2 237.1 L140.7 237.2 L142.3 237.2 L143.8 237.2 L145.4 237.2 L146.9 237.1 L148.5 237.1 L150.0 237.0 L151.6 236.9 L153.1 236.8 L154.7 236.6 L156.2 236.4 L157.8 236.2 L159.3 236.0 L160.9 235.8 L162.4 235.5 L164.0 235.3 L165.5 234.9 L167.1 234.6 L168.6 234.3 L170.2 233.9 L171.7 233.5 L173.3 233.1 L174.8 232.7 L176.4 232.2 L177.9 231.7 L179.5 231.2 L181.0 230.7 L182.6 230.1 L184.1 229.6 L185.7 229.0 L187.2 228.4 L188.8 227.7 L190.3 227.1 L191.9 226.4 L193.4 225.7 L195.0 225.0" style="fill:none;stroke:var(--red);stroke-width:1.6;opacity:.45"/><path d="M195.0 225.0 L196.6 224.2 L198.1 223.5 L199.6 222.7 L201.2 221.9 L202.7 221.0 L204.3 220.2 L205.8 219.3 L207.4 218.4 L208.9 217.5 L210.5 216.5 L212.0 215.6 L213.6 214.6 L215.1 213.6 L216.7 212.6 L218.2 211.5 L219.8 210.4 L221.3 209.3 L222.9 208.2 L224.4 207.1 L226.0 205.9 L227.5 204.7 L229.1 203.5 L230.6 202.3 L232.2 201.0 L233.7 199.8 L235.3 198.5 L236.8 197.2 L238.4 195.8 L239.9 194.5 L241.5 193.1 L243.0 191.7 L244.6 190.2 L246.1 188.8 L247.7 187.3 L249.2 185.8 L250.8 184.3 L252.3 182.8 L253.9 181.2 L255.4 179.6 L257.0 178.0 L258.5 176.4 L260.1 174.8 L261.6 173.1 L263.2 171.4 L264.7 169.7 L266.3 167.9 L267.8 166.2 L269.4 164.4 L270.9 162.6 L272.5 160.8 L274.0 158.9 L275.6 157.1 L277.1 155.2 L278.7 153.3 L280.2 151.3 L281.8 149.4 L283.3 147.4 L284.9 145.4 L286.4 143.4 L288.0 141.3 L289.5 139.3 L291.1 137.2 L292.6 135.1 L294.2 133.0 L295.7 130.8 L297.3 128.6 L298.8 126.4 L300.4 124.2 L301.9 122.0 L303.5 119.7 L305.0 117.4 L306.6 115.1 L308.1 112.8 L309.7 110.4 L311.2 108.1 L312.8 105.7 L314.4 103.3 L315.9 100.8 L317.5 98.3 L319.0 95.9 L320.6 93.4 L322.1 90.8 L323.7 88.3 L325.2 85.7 L326.8 83.1 L328.3 80.5 L329.9 77.9 L331.4 75.2 L333.0 72.5 L334.5 69.8 L336.1 67.1 L337.6 64.4 L339.2 61.6 L340.7 58.8 L342.3 56.0 L343.8 53.1 L345.4 50.3 L346.9 47.4 L348.5 44.5 L350.0 41.6" style="fill:none;stroke:var(--red);stroke-width:3.4"/><line x1="40" y1="280.0" x2="40" y2="225.0" style="stroke:var(--red);stroke-width:5;opacity:.75"/><circle cx="195.0" cy="225.0" r="4" style="fill:var(--red)"/><text class="gl" x="355.0" y="114.7" style="fill:var(--ink)">S₀ = MC₀</text><text class="gl" x="355.0" y="46.6" style="fill:var(--red)">S₁ = MC₁</text><text class="gs2" x="355.0" y="219.5" style="fill:var(--ink)">AVC₀</text><text class="gs2" x="355.0" y="193.3" style="fill:var(--red)">AVC₁</text><line x1="40" y1="162.1" x2="350.0" y2="162.1" style="stroke:var(--ink2);stroke-width:1.8"/><text class="gl" x="34" y="167.1" text-anchor="end">P₀</text><line x1="306.6" y1="162.1" x2="306.6" y2="280.0" style="stroke:var(--ink);stroke-width:1.3;stroke-dasharray:4 4"/><circle cx="306.6" cy="162.1" r="5" style="fill:var(--paper);stroke:var(--ink);stroke-width:2.5"/><text class="gl" x="306.6" y="300.0" text-anchor="middle" style="fill:var(--ink)">Q₀</text><text class="gl" x="316.6" y="153.1" style="fill:var(--ink)">A</text><line x1="271.4" y1="162.1" x2="271.4" y2="280.0" style="stroke:var(--red);stroke-width:1.3;stroke-dasharray:4 4"/><circle cx="271.4" cy="162.1" r="5" style="fill:var(--paper);stroke:var(--red);stroke-width:2.5"/><text class="gl" x="271.4" y="300.0" text-anchor="middle" style="fill:var(--red)">Q₁</text><text class="gl" x="253.4" y="153.1" style="fill:var(--red)">B</text><line x1="302.6" y1="250.0" x2="277.4" y2="250.0" style="stroke:#2e7d32;stroke-width:2.5" marker-end="url(#mg)"/><line x1="339.1" y1="118.0" x2="320.6" y2="73.6" style="stroke:#2e7d32;stroke-width:2.5" marker-end="url(#mg)"/></svg>
+<p class="leg"><span class="k0">כחול = לפני</span> · <span class="k1">אדום = אחרי</span> · <span>קו עבה = עקומת ההיצע</span></p></figure></div>
+<p class="why"><b>מה לסמן בשרטוט:</b> צירים <bdi dir="ltr" class="f">P</bdi> ו־<bdi dir="ltr" class="f">Q</bdi>. שתי עקומות <bdi dir="ltr" class="f">MC</bdi> ושתי עקומות <bdi dir="ltr" class="f">AVC</bdi>. ההיצע הוא החלק העבה: <bdi dir="ltr" class="f">MC</bdi> מעל הנקודה הנמוכה של <bdi dir="ltr" class="f">AVC</bdi>, ו־0 מתחת לה (הקטע על ציר המחיר). קו אופקי ב־<bdi dir="ltr" class="f">P₀</bdi>, הנקודות A ו־B, וחץ מ־<bdi dir="ltr" class="f">S₀</bdi> ל־<bdi dir="ltr" class="f">S₁</bdi>.</p>
+</section>
+
+<section aria-labelledby="h-b">
+<h2 id="h-b">סעיף ב · מה קורה לכמות המוצעת</h2>
+<p class="ans big"><b>הכמות המוצעת יורדת:</b> <bdi dir="ltr" class="f">Q₁ < Q₀</bdi>.</p>
+<p><span class="step">למה:</span> הפירמה מייצרת עד שהמחיר שווה להוצאה השולית, <bdi dir="ltr" class="f">P = MC</bdi>, בחלק העולה של <bdi dir="ltr" class="f">MC</bdi>. המחיר נשאר <bdi dir="ltr" class="f">P₀</bdi>, אבל <bdi dir="ltr" class="f">MC</bdi> עלתה. לכן קו המחיר פוגש את <bdi dir="ltr" class="f">MC₁</bdi> בכמות קטנה יותר: מנקודה A לנקודה B.</p>
+<p class="why"><b>במילים פשוטות:</b> היחידות האחרונות שבין <bdi dir="ltr" class="f">Q₁</bdi> ל־<bdi dir="ltr" class="f">Q₀</bdi> עלו קודם פחות מהמחיר. אחרי עליית השכר הן עולות יותר מהמחיר, ולכן כבר לא כדאי לייצר אותן.</p>
+<p class="why"><b>שימו לב:</b> זו תזוזה של העקומה, לא תנועה לאורכה. המחיר לא זז, ההוצאה זזה.</p>
+</section>
+
+<section aria-labelledby="h-c">
+<h2 id="h-c">סעיף ג · מה קורה לפדיון</h2>
+<p class="ans big"><b>הפדיון יורד.</b></p>
+<p class="ind"><bdi dir="ltr" class="f">TR = P · Q</bdi><br>
+<bdi dir="ltr" class="f">TR₀ = P₀ · Q₀</bdi> ← לפני<br>
+<bdi dir="ltr" class="f">TR₁ = P₀ · Q₁</bdi> ← אחרי<br>
+המחיר זהה, ו־<bdi dir="ltr" class="f">Q₁ < Q₀</bdi>, ולכן <bdi dir="ltr" class="f">TR₁ < TR₀</bdi>.</p>
+<p class="why"><b>בגרף:</b> הפדיון הוא המלבן שגובהו <bdi dir="ltr" class="f">P₀</bdi> ורוחבו <bdi dir="ltr" class="f">Q</bdi>. לפני: כל המלבן עד <bdi dir="ltr" class="f">Q₀</bdi>. אחרי: רק המלבן הכחול עד <bdi dir="ltr" class="f">Q₁</bdi>. הרצועה המקווקוות באדום, בין <bdi dir="ltr" class="f">Q₁</bdi> ל־<bdi dir="ltr" class="f">Q₀</bdi>, היא הפדיון שהלך: <bdi dir="ltr" class="f">P₀ · (Q₀ − Q₁)</bdi>.</p>
+<p class="why"><b>ומה עם הרווח?</b> גם הוא יורד: הפדיון קטן, וההוצאה על כל יחידה גדלה.</p>
+<p class="why"><b>מקרה קצה:</b> אם <bdi dir="ltr" class="f">P₀</bdi> נמוך מנקודת הסגירה החדשה (<bdi dir="ltr" class="f">P₀ < min AVC₁</bdi>), הפירמה נסגרת בטווח הקצר: <bdi dir="ltr" class="f">Q₁ = 0</bdi>, ולכן גם <bdi dir="ltr" class="f">TR₁ = 0</bdi>. ההפסד שווה אז ל־<bdi dir="ltr" class="f">FC</bdi>.</p>
+</section>
+
+<section aria-labelledby="h-n">
+<h2 id="h-n">דוגמה במספרים: המסעדה מהשיעור</h2>
+<p>אותה מסעדה: <bdi dir="ltr" class="f">FC = 50</bdi>, <bdi dir="ltr" class="f">c = 2</bdi>. השכר עולה מ־<bdi dir="ltr" class="f">w = 90</bdi> ל־<b class="r"><bdi dir="ltr" class="f">w = 120</bdi></b>. מחיר ארוחה נשאר <bdi dir="ltr" class="f">P = 11</bdi>.</p>
+<p><span class="step">שלב 1:</span> ההוצאה השולית, לפני ואחרי:</p>
+<div class="wide"><table><thead><tr><th scope="col">L<br><small>עובדים</small></th><th scope="col">Q<br><small>ארוחות</small></th><th scope="col">MP<br><small>תפוקה שולית</small></th><th scope="col">MC לפני<br><small>w = 90</small></th><th scope="col">MC אחרי<br><small>w = 120</small></th></tr></thead><tbody><tr><th scope="row">1</th><td>15</td><td>15</td><td><bdi dir="ltr" class="f">90 : 15 + 2 = 8</bdi></td><td><bdi dir="ltr" class="f">120 : 15 + 2 = 10</bdi></td></tr><tr><th scope="row">2</th><td>29</td><td>14</td><td><bdi dir="ltr" class="f">90 : 14 + 2 = 8.43</bdi></td><td><bdi dir="ltr" class="f">120 : 14 + 2 = 10.57</bdi></td></tr><tr><th scope="row">3</th><td>42</td><td>13</td><td><bdi dir="ltr" class="f">90 : 13 + 2 = 8.92</bdi></td><td><bdi dir="ltr" class="f">120 : 13 + 2 = 11.23</bdi></td></tr><tr><th scope="row">4</th><td>54</td><td>12</td><td><bdi dir="ltr" class="f">90 : 12 + 2 = 9.5</bdi></td><td><bdi dir="ltr" class="f">120 : 12 + 2 = 12</bdi></td></tr><tr><th scope="row">5</th><td>63</td><td>9</td><td><bdi dir="ltr" class="f">90 : 9 + 2 = 12</bdi></td><td><bdi dir="ltr" class="f">120 : 9 + 2 = 15.33</bdi></td></tr><tr><th scope="row">6</th><td>70</td><td>7</td><td><bdi dir="ltr" class="f">90 : 7 + 2 = 14.86</bdi></td><td><bdi dir="ltr" class="f">120 : 7 + 2 = 19.14</bdi></td></tr></tbody></table></div>
+<p><span class="step">שלב 2:</span> ההוצאות הממוצעות, לפני ואחרי:</p>
+<div class="wide"><table><thead><tr><th scope="col">L</th><th scope="col">Q</th><th scope="col">AVC לפני</th><th scope="col">AVC אחרי</th><th scope="col">ATC לפני</th><th scope="col">ATC אחרי</th></tr></thead><tbody><tr><th scope="row">1</th><td>15</td><td>8</td><td>10</td><td>11.33</td><td>13.33</td></tr><tr><th scope="row">2</th><td>29</td><td>8.21</td><td>10.28</td><td>9.93</td><td>12</td></tr><tr><th scope="row">3</th><td>42</td><td>8.43</td><td>10.57</td><td>9.62</td><td>11.76</td></tr><tr><th scope="row">4</th><td>54</td><td>8.67</td><td>10.89</td><td>9.59</td><td>11.81</td></tr><tr><th scope="row">5</th><td>63</td><td>9.14</td><td>11.52</td><td>9.94</td><td>12.32</td></tr><tr><th scope="row">6</th><td>70</td><td>9.71</td><td>12.29</td><td>10.43</td><td>13</td></tr></tbody></table></div>
+<p class="why"><b>נקודת הסגירה עלתה:</b> <bdi dir="ltr" class="f">min AVC</bdi> מ־8 ל־10. <b class="r">נקודת האיזון עלתה</b>: <bdi dir="ltr" class="f">min ATC</bdi> מ־9.59 ל־11.76.</p>
+<p><span class="step">שלב 3:</span> כמה ארוחות במחיר 11? מוסיפים ארוחות כל עוד <bdi dir="ltr" class="f">MC ≤ P</bdi>:</p>
+<div class="wide"><table><thead><tr><th scope="col">L</th><th scope="col">Q</th><th scope="col">לפני (w = 90)</th><th scope="col">אחרי (w = 120)</th></tr></thead><tbody><tr><th scope="row">1</th><td>15</td><td>✓ <bdi dir="ltr" class="f">8 ≤ 11</bdi></td><td>✓ <bdi dir="ltr" class="f">10 ≤ 11</bdi></td></tr><tr><th scope="row">2</th><td>29</td><td>✓ <bdi dir="ltr" class="f">8.43 ≤ 11</bdi></td><td>✓ <bdi dir="ltr" class="f">10.57 ≤ 11</bdi></td></tr><tr><th scope="row">3</th><td>42</td><td>✓ <bdi dir="ltr" class="f">8.92 ≤ 11</bdi></td><td>✗ <bdi dir="ltr" class="f">11.23 > 11</bdi></td></tr><tr><th scope="row">4</th><td>54</td><td>✓ <bdi dir="ltr" class="f">9.5 ≤ 11</bdi></td><td>✗ <bdi dir="ltr" class="f">12 > 11</bdi></td></tr><tr><th scope="row">5</th><td>63</td><td>✗ <bdi dir="ltr" class="f">12 > 11</bdi></td><td>✗ <bdi dir="ltr" class="f">15.33 > 11</bdi></td></tr><tr><th scope="row">6</th><td>70</td><td>✗ <bdi dir="ltr" class="f">14.86 > 11</bdi></td><td>✗ <bdi dir="ltr" class="f">19.14 > 11</bdi></td></tr></tbody></table></div>
+<p><span class="step">שלב 4:</span> מסכמים:</p>
+<table><thead><tr><th scope="col"></th><th scope="col">לפני</th><th scope="col">אחרי</th></tr></thead><tbody><tr><th scope="row" dir="rtl">כמות מוצעת</th><td><bdi dir="ltr" class="f">54</bdi></td><td><b class="r"><bdi dir="ltr" class="f">29</bdi></b></td></tr><tr><th scope="row" dir="rtl">פדיון <bdi dir="ltr" class="f">TR = P·Q</bdi></th><td><bdi dir="ltr" class="f">11 · 54 = 594</bdi></td><td><b class="r"><bdi dir="ltr" class="f">11 · 29 = 319</bdi></b></td></tr><tr><th scope="row" dir="rtl">הוצאה כוללת <bdi dir="ltr" class="f">TC</bdi></th><td><bdi dir="ltr" class="f">518</bdi></td><td><bdi dir="ltr" class="f">348</bdi></td></tr><tr><th scope="row" dir="rtl">רווח <bdi dir="ltr" class="f">π = TR − TC</bdi></th><td><bdi dir="ltr" class="f">594 − 518 = 76</bdi></td><td><b class="r"><bdi dir="ltr" class="f">319 − 348 = −29</bdi></b></td></tr></tbody></table>
+<p class="why"><b>הכמות ירדה מ־54 ל־29, והפדיון ירד מ־594 ל־319.</b></p>
+<p class="why"><b>למה בכל זאת מייצרים, אם יש הפסד?</b> המחיר (11) גבוה מנקודת הסגירה החדשה (10), אבל נמוך מנקודת האיזון החדשה (11.76). הפסד של 29 קטן מ־50, שזה מה שמפסידים בסגירה.</p>
+</section>
+
+<section aria-labelledby="h-x">
+<h2 id="h-x">במבחן כותבים</h2>
+<p class="ans">עליית השכר מעלה את <bdi dir="ltr" class="f">VC</bdi>, ולכן גם את <bdi dir="ltr" class="f">AVC</bdi> ואת <bdi dir="ltr" class="f">MC = (w : MP) + c</bdi>. עקומת ההיצע של הפירמה (<bdi dir="ltr" class="f">MC</bdi> מעל <bdi dir="ltr" class="f">min AVC</bdi>) זזה למעלה ושמאלה, ונקודת הסגירה עולה. במחיר <bdi dir="ltr" class="f">P₀</bdi> שלא השתנה, הפירמה מייצרת עד <bdi dir="ltr" class="f">P₀ = MC₁</bdi>, ולכן <b>הכמות המוצעת יורדת</b> מ־<bdi dir="ltr" class="f">Q₀</bdi> ל־<bdi dir="ltr" class="f">Q₁</bdi>. הפדיון <bdi dir="ltr" class="f">TR = P₀ · Q</bdi> <b>יורד</b> מ־<bdi dir="ltr" class="f">P₀·Q₀</bdi> ל־<bdi dir="ltr" class="f">P₀·Q₁</bdi>, כי המחיר זהה והכמות קטנה. אם <bdi dir="ltr" class="f">P₀ < min AVC₁</bdi>, הפירמה נסגרת: <bdi dir="ltr" class="f">Q = 0</bdi> ו־<bdi dir="ltr" class="f">TR = 0</bdi>.</p>
+<p class="why"><b>הערה:</b> לפי המרצים, ״עקומת ההיצע״ עצמה לא תהיה במבחן. אבל אותה שאלה יכולה להופיע כך: ״השכר עלה, כמה תייצר הפירמה במחיר הזה?״ והתשובה זהה.</p>
+</section>
+</main>
+</body>
+</html>
